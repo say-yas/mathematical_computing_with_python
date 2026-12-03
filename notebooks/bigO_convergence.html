@@ -336,6 +336,10 @@
 <li class="toctree-l1"><a class="reference internal" href="optimization_intro.html">Introduction to Optimization: Max and Min</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimization_several_variables.html">Optimization in Several Variables</a></li>
 </ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Model discovery</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="pysr_basics.html">Discovering formulas with PySR</a></li>
+</ul>
 
     </div>
 </nav></div>
@@ -784,7 +788,7 @@ It looks at large inputs and ignores constant factors.</p>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[    100     464    2154   10000   46415  215443 1000000]
 </pre></div>
 </div>
-<img alt="../_images/2ebf37b1964a87e37dbfd3c6191224675f7f86364817eeabaeea3d503f63da09.png" src="../_images/2ebf37b1964a87e37dbfd3c6191224675f7f86364817eeabaeea3d503f63da09.png" />
+<img alt="../_images/d35eec7c870bab48463c4cf832c2f3653b1a263fce4675a9fabb0694f1df8bc6.png" src="../_images/d35eec7c870bab48463c4cf832c2f3653b1a263fce4675a9fabb0694f1df8bc6.png" />
 </div>
 </div>
 <p>The slopes come out close to <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(2\)</span>, which <strong>agrees</strong> with the predictions. Two things to keep in mind:</p>
@@ -852,10 +856,10 @@ slope for large n: 1.9777525854559215
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>slope: 0.684648351407128   growth factor b = e^slope: 1.9830743676016105
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>slope: 0.6959651042299173   growth factor b = e^slope: 2.0056437954977677
 </pre></div>
 </div>
-<img alt="../_images/dd483a2348e38d8fe0926a54e3e9a6fe3893b6c731e5e10e00a1cfa2b46febbf.png" src="../_images/dd483a2348e38d8fe0926a54e3e9a6fe3893b6c731e5e10e00a1cfa2b46febbf.png" />
+<img alt="../_images/dfb3cbc3136a3b738c241e9b26ee9db8013b64eeeabfe5c2e9b6220e977f5f36.png" src="../_images/dfb3cbc3136a3b738c241e9b26ee9db8013b64eeeabfe5c2e9b6220e977f5f36.png" />
 </div>
 </div>
 </section>
@@ -966,7 +970,7 @@ quadratic: 1.9999999999999998
 sublinear: nan
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/tmp/ipykernel_2265/2372519777.py:4: RuntimeWarning: divide by zero encountered in log
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/tmp/ipykernel_2272/2372519777.py:4: RuntimeWarning: divide by zero encountered in log
   y = np.log(np.abs(np.diff(np.log(eps))))
 </pre></div>
 </div>
