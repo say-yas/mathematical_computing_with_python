@@ -54,6 +54,7 @@ parts:
     - file: notebooks/svd-eigenspaces
     - file: notebooks/svd_image_compression 
     - file: notebooks/fast_fourier_transform
+    - file: notebooks/fft_2d
 
   - caption: optimization
     chapters:
