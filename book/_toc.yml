@@ -60,3 +60,7 @@ parts:
     chapters:
     - file: notebooks/optimization_intro
     - file: notebooks/optimization_several_variables
+
+  - caption: Model discovery
+    chapters:
+    - file: notebooks/pysr_basics
