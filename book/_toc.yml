@@ -64,3 +64,4 @@ parts:
   - caption: Model discovery
     chapters:
     - file: notebooks/pysr_basics
+    - file: notebooks/pysr_choosing_models
