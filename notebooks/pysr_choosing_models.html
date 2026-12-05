@@ -1,0 +1,1451 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>PySR, part 2: choosing a formula and extrapolating &#8212; Mathematical Computing with Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/collapsible-captions.css?v=a2f12b8d" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/pysr_choosing_models';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/collapsible-captions.js?v=a30ef615"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="Discovering formulas with PySR" href="pysr_basics.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Mathematical Computing with Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Mathematical Computing with Python
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="starting_with_python.html">Using Python in Jupyter Notebooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="starting_with_github.html">Using GitHub: Repositories, Commits, Push/Pull, and Forks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction to Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="intro_pythonI.html">Introduction to Python, Part I</a></li>
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="intro_pythonII.html">Introduction to Python, Part II</a></li>
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="intro_pythonIII.html">Introduction to Python, Part III</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="intro_pythonIV_numpy.html">Introduction to Python, Part IV: NumPy</a></li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="intro_pythonV_matplotlib.html">Introduction to Python, Part V: Plotting with Matplotlib</a></li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Convergence and Symbolic Math</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="bigO_convergence_solved.html">Big-O and Convergence of Algorithms</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="limits_convergence.html">Limits and Convergence of Algorithms</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="sympy_intro.html">Symbolic Computation with SymPy</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Root Finding</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="bracketing_methods_solutions.html">Root Finding I: Bracketing Methods (solutions)</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="newton_method.html">Root Finding II: Newton’s Method</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="scipy_root_finding.html">Root finding with <code class="docutils literal notranslate"><span class="pre">scipy.optimize.root_scalar</span></code></a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Interpolation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="scipy_interpolation.html">Interpolation with <code class="docutils literal notranslate"><span class="pre">scipy.interpolate</span></code> (1-D)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scipy_interpolation_2d.html">Interpolation with <code class="docutils literal notranslate"><span class="pre">scipy.interpolate</span></code> (2-D)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpolation_extrapolation.html">Extrapolation (1-D) and scattered data (2-D) with <code class="docutils literal notranslate"><span class="pre">scipy.interpolate</span></code></a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Differentiation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="symbolic_finite_differences.html">Derivatives on the computer: symbolic differentiation and finite differences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="derivatives_from_data.html">Derivatives from data</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Solving ODEs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="ivp_with_sympy.html">Initial value problems with SymPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solve_ivp_scipy.html">Solving initial value problems numerically with SciPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solve_systems_ivp.html">Systems of differential equations and phase portraits</a></li>
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Integration</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="integration_with_sympy_scipy.html">Integration with SymPy and SciPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="double_integrals_and_monte_carlo.html">Double Integrals and Monte Carlo Integration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Linear algebra</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="decompositions.html">Matrix Decompositions: LU, QR, and SVD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="svd-eigenspaces.html">SVD and Eigenspaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="svd_image_compression.html">Image Compression with the SVD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fast_fourier_transform.html">The Fast Fourier Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fft_2d.html">The 2D Fast Fourier Transform</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">optimization</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="optimization_intro.html">Introduction to Optimization: Max and Min</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimization_several_variables.html">Optimization in Several Variables</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Model discovery</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="pysr_basics.html">Discovering formulas with PySR</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">PySR, part 2: choosing a formula and extrapolating</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/say-yas/mathematical_computing_with_python/blob/main/book/notebooks/pysr_choosing_models.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/say-yas/mathematical_computing_with_python" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/say-yas/mathematical_computing_with_python/edit/main/book/notebooks/pysr_choosing_models.ipynb" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/say-yas/mathematical_computing_with_python/issues/new?title=Issue%20on%20page%20%2Fnotebooks/pysr_choosing_models.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/notebooks/pysr_choosing_models.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>PySR, part 2: choosing a formula and extrapolating</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-from-a-hidden-formula">1. Data from a hidden formula</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#search-for-the-formula">2. Search for the formula</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-table-complexity-loss-score">3. The table: complexity, loss, score</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-pick-one-formula">4. How to pick one formula</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-formula-in-sympy">5. The formula in SymPy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extrapolation-predicting-outside-the-data">6. Extrapolation: predicting outside the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#help-for-the-exercise">Help for the exercise</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-a-cooling-cup-of-coffee">Exercise: a cooling cup of coffee</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="pysr-part-2-choosing-a-formula-and-extrapolating">
+<h1>PySR, part 2: choosing a formula and extrapolating<a class="headerlink" href="#pysr-part-2-choosing-a-formula-and-extrapolating" title="Link to this heading">#</a></h1>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">pip</span> install pysr
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: pysr in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (2.7.3)
+Requirement already satisfied: click&lt;9.0.0,&gt;=7.0.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pysr) (8.5.1)
+Requirement already satisfied: juliacall&lt;0.9.37,&gt;=0.9.36 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pysr) (0.9.36)
+Requirement already satisfied: numpy&lt;3.0.0,&gt;=1.13.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pysr) (2.4.6)
+Requirement already satisfied: pandas&lt;4.0.0,&gt;=0.21.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pysr) (3.1.2)
+Requirement already satisfied: scikit-learn&lt;2.0.0,&gt;=1.0.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pysr) (1.9.1)
+Requirement already satisfied: sympy&lt;2.0.0,&gt;=1.14.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pysr) (1.14.0)
+Requirement already satisfied: typing-extensions&lt;5.0.0,&gt;=4.0.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pysr) (4.16.0)
+Requirement already satisfied: juliapkg&lt;0.2,&gt;=0.1.26 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (0.1.28)
+Requirement already satisfied: filelock&lt;5.0,&gt;=3.16 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (4.3.3)
+Requirement already satisfied: semver&lt;4.0,&gt;=3.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (3.2.0)
+Requirement already satisfied: tomli&lt;3.0,&gt;=2.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (2.5.0)
+Requirement already satisfied: tomlkit&lt;0.16,&gt;=0.13.3 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (0.15.3)
+Requirement already satisfied: python-dateutil&gt;=2.9.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pandas&lt;4.0.0,&gt;=0.21.0-&gt;pysr) (4.0.0)
+Requirement already satisfied: scipy&gt;=1.10.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from scikit-learn&lt;2.0.0,&gt;=1.0.0-&gt;pysr) (1.17.1)
+Requirement already satisfied: joblib&gt;=1.4.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from scikit-learn&lt;2.0.0,&gt;=1.0.0-&gt;pysr) (1.6.0)
+Requirement already satisfied: narwhals&gt;=2.0.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from scikit-learn&lt;2.0.0,&gt;=1.0.0-&gt;pysr) (2.30.0)
+Requirement already satisfied: threadpoolctl&gt;=3.5.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from scikit-learn&lt;2.0.0,&gt;=1.0.0-&gt;pysr) (3.8.0)
+Requirement already satisfied: mpmath&lt;1.4,&gt;=1.1.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from sympy&lt;2.0.0,&gt;=1.14.0-&gt;pysr) (1.3.0)
+Requirement already satisfied: cloudpickle&gt;=3.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from joblib&gt;=1.4.0-&gt;scikit-learn&lt;2.0.0,&gt;=1.0.0-&gt;pysr) (3.1.3)
+Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from python-dateutil&gt;=2.9.0-&gt;pandas&lt;4.0.0,&gt;=0.21.0-&gt;pysr) (2026.6)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Note: you may need to restart the kernel to use updated packages.
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysr</span><span class="w"> </span><span class="kn">import</span> <span class="n">PySRRegressor</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="data-from-a-hidden-formula">
+<h2>1. Data from a hidden formula<a class="headerlink" href="#data-from-a-hidden-formula" title="Link to this heading">#</a></h2>
+<div class="math notranslate nohighlight">
+\[y = 2\sin(2x) + x^{3/2}\]</div>
+<p><span class="math notranslate nohighlight">\(x^{3/2}\)</span> is a <strong>fractional power</strong>. It only makes sense for <span class="math notranslate nohighlight">\(x \ge 0\)</span>, so we use <span class="math notranslate nohighlight">\(x\)</span> from 0 to 5.
+PySR has no “power 1.5” block, but <span class="math notranslate nohighlight">\(x^{3/2} = x\sqrt{x}\)</span>, so we give it <code class="docutils literal notranslate"><span class="pre">sqrt</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">f_true</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="n">x</span><span class="o">**</span><span class="mf">1.5</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>            <span class="c1"># shape (100,) -&gt; (100, 1)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">f_true</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="s2">"k."</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"y"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/62a2dfb5704e53c7428a7dea0672ce8c80305da5beb6727dd32771f2f8dd71e6.png" src="../_images/62a2dfb5704e53c7428a7dea0672ce8c80305da5beb6727dd32771f2f8dd71e6.png" />
+</div>
+</div>
+</section>
+<section id="search-for-the-formula">
+<h2>2. Search for the formula<a class="headerlink" href="#search-for-the-formula" title="Link to this heading">#</a></h2>
+<p>This takes a few minutes.</p>
+<p>New: <code class="docutils literal notranslate"><span class="pre">variable_names=[&quot;x&quot;]</span></code> makes PySR write <code class="docutils literal notranslate"><span class="pre">x</span></code> instead of <code class="docutils literal notranslate"><span class="pre">x0</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">PySRRegressor</span><span class="p">(</span>
+    <span class="n">binary_operators</span><span class="o">=</span><span class="p">[</span><span class="s2">"+"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="s2">"*"</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">],</span>
+    <span class="n">unary_operators</span><span class="o">=</span><span class="p">[</span><span class="s2">"sin"</span><span class="p">,</span> <span class="s2">"sqrt"</span><span class="p">],</span>
+    <span class="n">niterations</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">variable_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"x"</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Compiling Julia backend...
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Started!
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Expressions evaluated per second: 5.140e+05
+Progress: 81 / 100 total iterations (81.355%)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+───────────────────────────────────────────────────────────────────────────────────────────────────
+<span class=" -Color -Color-Bold">Complexity</span>  <span class=" -Color -Color-Bold">Loss</span>       <span class=" -Color -Color-Bold">Score</span>      <span class=" -Color -Color-Bold">Equation</span>
+1           1.122e+01  0.000e+00  y = x
+3           2.664e+00  7.191e-01  y = x * 2.0108
+4           1.896e+00  3.400e-01  y = x * sqrt(x)
+6           1.700e+00  5.457e-02  y = (x - sin(x)) / 0.53294
+7           1.504e+00  1.226e-01  y = ((x * 0.45178) * x) - -1.058
+8           5.646e-01  9.796e-01  y = (x + sin(x * 1.9338)) * 1.9144
+9           2.397e-01  8.565e-01  y = sqrt(x) * (sin(x / 0.50002) + x)
+10          1.415e-01  5.269e-01  y = ((sin(x * 1.9491) + x) + -0.56818) * 2.2752
+11          1.352e-13  2.768e+01  y = (sin(x / 0.5) / 0.5) + (x * sqrt(x))
+15          1.240e-13  2.170e-02  y = (((sin(x / 0.5) / 0.5) + -0.55693) + (x * sqrt(x))) - ...
+                                      -0.55693
+17          1.239e-13  3.943e-04  y = (((sqrt(x) * x) + 0) + ((sin(x / 0.5) / 0.5) + -0.5569...
+                                      3)) - -0.55693
+18          1.068e-13  1.485e-01  y = (x * sqrt(x)) + (sin(x / 0.5) + (x + (sin(x / 0.5) - x...
+                                      )))
+20          1.050e-13  8.505e-03  y = ((((x * sqrt(x)) + (sin(x + x) - x)) + sin(x + x)) + 1...
+                                      .5309e-08) + x
+22          9.970e-14  2.571e-02  y = (((sin(x / 0.5) - x) + (sqrt(x) * x)) + ((sin(x / 0.5)...
+                                       - x) + x)) + x
+24          9.593e-14  1.929e-02  y = ((x * sqrt(x)) - x) + (((((sin(x / 0.5) - x) + x) + si...
+                                      n(x / 0.5)) + 1.5309e-08) + x)
+28          9.024e-14  1.527e-02  y = ((x * sqrt(x)) - x) + (x + (((((x + (sin(x / 0.5) - x)...
+                                      ) + x) - x) + sin(x / 0.5)) + 1.5309e-08))
+───────────────────────────────────────────────────────────────────────────────────────────────────
+════════════════════════════════════════════════════════════════════════════════════════════════════
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Final population:
+<span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Results saved to:
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>───────────────────────────────────────────────────────────────────────────────────────────────────
+<span class=" -Color -Color-Bold">Complexity</span>  <span class=" -Color -Color-Bold">Loss</span>       <span class=" -Color -Color-Bold">Score</span>      <span class=" -Color -Color-Bold">Equation</span>
+1           1.122e+01  0.000e+00  y = x
+3           2.664e+00  7.191e-01  y = x * 2.0108
+4           1.896e+00  3.400e-01  y = x * sqrt(x)
+6           1.700e+00  5.457e-02  y = (x - sin(x)) / 0.53294
+7           1.504e+00  1.226e-01  y = ((x * 0.45178) * x) - -1.058
+8           5.646e-01  9.796e-01  y = (x + sin(x * 1.9338)) * 1.9144
+9           2.397e-01  8.565e-01  y = (x + sin(x * 1.9999)) * sqrt(x)
+10          1.415e-01  5.269e-01  y = ((sin(x * 1.9491) + x) + -0.56818) * 2.2752
+11          1.352e-13  2.768e+01  y = (sin(x / 0.5) / 0.5) + (x * sqrt(x))
+15          1.240e-13  2.170e-02  y = (((sin(x / 0.5) / 0.5) + -0.55693) + (x * sqrt(x))) - ...
+                                      -0.55693
+17          1.239e-13  3.943e-04  y = (((sqrt(x) * x) + 0) + ((sin(x / 0.5) / 0.5) + -0.5569...
+                                      3)) - -0.55693
+18          1.068e-13  1.485e-01  y = (x * sqrt(x)) + (sin(x / 0.5) + (x + (sin(x / 0.5) - x...
+                                      )))
+20          1.050e-13  8.505e-03  y = ((sin(x + x) + ((x * sqrt(x)) + (sin(x + x) - x))) + 1...
+                                      .5178e-08) + x
+22          9.970e-14  2.571e-02  y = (((sin(x / 0.5) - x) + (sqrt(x) * x)) + ((sin(x / 0.5)...
+                                       - x) + x)) + x
+24          9.593e-14  1.929e-02  y = ((x * sqrt(x)) - x) + (((((sin(x / 0.5) - x) + x) + si...
+                                      n(x / 0.5)) + 1.5309e-08) + x)
+26          9.587e-14  2.875e-04  y = ((x * sqrt(x)) - x) + ((x + 1.5309e-08) + ((((sin(x / ...
+                                      0.5) - x) + x) + sin(x / 0.5)) + 1.5309e-08))
+28          9.024e-14  3.027e-02  y = ((x * sqrt(x)) - x) + (x + (((((x + (sin(x / 0.5) - x)...
+                                      ) + x) - x) + sin(x / 0.5)) + 1.0192e-09))
+30          8.857e-14  9.326e-03  y = ((((((x + x) + (sin(x / 0.5) - x)) - x) + sin(x / 0.5)...
+                                      ) + 1.5309e-08) + x) + (((x * sqrt(x)) - x) + -1.3815e-08)
+───────────────────────────────────────────────────────────────────────────────────────────────────
+  - outputs/20261205_211810_4KTRjP/hall_of_fame.csv
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PySRRegressor.equations_ = [
+	    pick      score                                           equation  \
+	0          0.000000                                                  x   
+	1          0.719096                                        x * 2.01085   
+	2          0.340002                                        x * sqrt(x)   
+	3          0.054569                           (x - sin(x)) / 0.5329425   
+	4          0.122629                 ((x * 0.4517805) * x) - -1.0580033   
+	5          0.979619               (x + sin(x * 1.9338325)) * 1.9143757   
+	6          0.856477                 (x + sin(x * 1.9999108)) * sqrt(x)   
+	7          0.526943  ((sin(x * 1.9490615) + x) + -0.5681822) * 2.27...   
+	8         27.676941        (sin(x / 0.5) / 0.49999997) + (x * sqrt(x))   
+	9          0.021696  (((sin(x / 0.5) / 0.5) + -0.55692655) + (x * s...   
+	10         0.000394  (((sqrt(x) * x) + 0.0) + ((sin(x / 0.5) / 0.5)...   
+	11  &gt;&gt;&gt;&gt;   0.148549  (x * sqrt(x)) + (sin(x / 0.5) + (x + (sin(x / ...   
+	12         0.008505  ((sin(x + x) + ((x * sqrt(x)) + (sin(x + x) - ...   
+	13         0.025709  (((sin(x / 0.5) - x) + (sqrt(x) * x)) + ((sin(...   
+	14         0.019286  ((x * sqrt(x)) - x) + (((((sin(x / 0.5) - x) +...   
+	15         0.000287  ((x * sqrt(x)) - x) + ((x + 1.5308615e-8) + ((...   
+	16         0.030269  ((x * sqrt(x)) - x) + (x + (((((x + (sin(x / 0...   
+	17         0.009326  ((((((x + x) + (sin(x / 0.5) - x)) - x) + sin(...   
+	
+	            loss  complexity  
+	0   1.122179e+01           1  
+	1   2.663568e+00           3  
+	2   1.895845e+00           4  
+	3   1.699828e+00           6  
+	4   1.503654e+00           7  
+	5   5.645533e-01           8  
+	6   2.397406e-01           9  
+	7   1.415446e-01          10  
+	8   1.351919e-13          11  
+	9   1.239542e-13          15  
+	10  1.238565e-13          17  
+	11  1.067590e-13          18  
+	12  1.049583e-13          20  
+	13  9.969803e-14          22  
+	14  9.592561e-14          24  
+	15  9.587047e-14          26  
+	16  9.023893e-14          28  
+	17  8.857139e-14          30  
+]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-table-complexity-loss-score">
+<h2>3. The table: complexity, loss, score<a class="headerlink" href="#the-table-complexity-loss-score" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">complexity</span></code>: number of nodes (operators, variables and numbers) in the formula.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loss</span></code>: mean squared error. Smaller means a better fit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">score</span></code>: <strong>how much the loss dropped</strong> compared with the previous, smaller formula.
+A big score means “a few extra nodes bought a much better fit”.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">eqs</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">equations_</span>
+<span class="n">eqs</span><span class="p">[[</span><span class="s2">"complexity"</span><span class="p">,</span> <span class="s2">"loss"</span><span class="p">,</span> <span class="s2">"score"</span><span class="p">,</span> <span class="s2">"equation"</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>complexity</th>
+      <th>loss</th>
+      <th>score</th>
+      <th>equation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>1.122179e+01</td>
+      <td>0.000000</td>
+      <td>x</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>3</td>
+      <td>2.663568e+00</td>
+      <td>0.719096</td>
+      <td>x * 2.01085</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>4</td>
+      <td>1.895845e+00</td>
+      <td>0.340002</td>
+      <td>x * sqrt(x)</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>6</td>
+      <td>1.699828e+00</td>
+      <td>0.054569</td>
+      <td>(x - sin(x)) / 0.5329425</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>7</td>
+      <td>1.503654e+00</td>
+      <td>0.122629</td>
+      <td>((x * 0.4517805) * x) - -1.0580033</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>8</td>
+      <td>5.645533e-01</td>
+      <td>0.979619</td>
+      <td>(x + sin(x * 1.9338325)) * 1.9143757</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>9</td>
+      <td>2.397406e-01</td>
+      <td>0.856477</td>
+      <td>(x + sin(x * 1.9999108)) * sqrt(x)</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>10</td>
+      <td>1.415446e-01</td>
+      <td>0.526943</td>
+      <td>((sin(x * 1.9490615) + x) + -0.5681822) * 2.27...</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>11</td>
+      <td>1.351919e-13</td>
+      <td>27.676941</td>
+      <td>(sin(x / 0.5) / 0.49999997) + (x * sqrt(x))</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>15</td>
+      <td>1.239542e-13</td>
+      <td>0.021696</td>
+      <td>(((sin(x / 0.5) / 0.5) + -0.55692655) + (x * s...</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>17</td>
+      <td>1.238565e-13</td>
+      <td>0.000394</td>
+      <td>(((sqrt(x) * x) + 0.0) + ((sin(x / 0.5) / 0.5)...</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>18</td>
+      <td>1.067590e-13</td>
+      <td>0.148549</td>
+      <td>(x * sqrt(x)) + (sin(x / 0.5) + (x + (sin(x / ...</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>20</td>
+      <td>1.049583e-13</td>
+      <td>0.008505</td>
+      <td>((sin(x + x) + ((x * sqrt(x)) + (sin(x + x) - ...</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>22</td>
+      <td>9.969803e-14</td>
+      <td>0.025709</td>
+      <td>(((sin(x / 0.5) - x) + (sqrt(x) * x)) + ((sin(...</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>24</td>
+      <td>9.592561e-14</td>
+      <td>0.019286</td>
+      <td>((x * sqrt(x)) - x) + (((((sin(x / 0.5) - x) +...</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>26</td>
+      <td>9.587047e-14</td>
+      <td>0.000287</td>
+      <td>((x * sqrt(x)) - x) + ((x + 1.5308615e-8) + ((...</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>28</td>
+      <td>9.023893e-14</td>
+      <td>0.030269</td>
+      <td>((x * sqrt(x)) - x) + (x + (((((x + (sin(x / 0...</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>30</td>
+      <td>8.857139e-14</td>
+      <td>0.009326</td>
+      <td>((((((x + x) + (sin(x / 0.5) - x)) - x) + sin(...</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>The table is easier to read as a plot. We use a <strong>log scale</strong> for the loss, because it goes from about 10 down to about 0.000000000001.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax1</span><span class="p">,</span> <span class="n">ax2</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="n">ax1</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">eqs</span><span class="p">[</span><span class="s2">"complexity"</span><span class="p">],</span> <span class="n">eqs</span><span class="p">[</span><span class="s2">"loss"</span><span class="p">],</span> <span class="s2">"o-"</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"complexity"</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"loss (log scale)"</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Loss gets smaller as formulas grow"</span><span class="p">)</span>
+
+<span class="n">ax2</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">eqs</span><span class="p">[</span><span class="s2">"complexity"</span><span class="p">],</span> <span class="n">eqs</span><span class="p">[</span><span class="s2">"score"</span><span class="p">])</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"complexity"</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"score"</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Score: the big drop"</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/99aaf147e0e5ce4b1b0bf9c773881f3b957807fc93b2726c3820452cb27fca1b.png" src="../_images/99aaf147e0e5ce4b1b0bf9c773881f3b957807fc93b2726c3820452cb27fca1b.png" />
+</div>
+</div>
+<p>Look for the <strong>elbow</strong> in the left plot: the point where the loss falls off a cliff and then stays flat.
+Formulas after the elbow are bigger but hardly better. The tall bar on the right is the same point.</p>
+</section>
+<section id="how-to-pick-one-formula">
+<h2>4. How to pick one formula<a class="headerlink" href="#how-to-pick-one-formula" title="Link to this heading">#</a></h2>
+<p>There are several reasonable rules:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>rule</p></th>
+<th class="head"><p>idea</p></th>
+<th class="head"><p>code</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>accuracy</strong></p></td>
+<td><p>smallest loss, whatever the size</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eqs[&quot;loss&quot;].idxmin()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>score</strong></p></td>
+<td><p>the biggest drop (the elbow)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eqs[&quot;score&quot;].idxmax()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>best</strong> (PySR’s default)</p></td>
+<td><p>biggest score among formulas with loss at most 1.5 × the smallest loss</p></td>
+<td><p>see below</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>good enough</strong></p></td>
+<td><p>the <em>simplest</em> formula whose loss is below a target you choose</p></td>
+<td><p>see below</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">row_accuracy</span> <span class="o">=</span> <span class="n">eqs</span><span class="p">[</span><span class="s2">"loss"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmin</span><span class="p">()</span>
+<span class="n">row_score</span> <span class="o">=</span> <span class="n">eqs</span><span class="p">[</span><span class="s2">"score"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span>
+
+<span class="n">threshold</span> <span class="o">=</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">eqs</span><span class="p">[</span><span class="s2">"loss"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+<span class="n">row_best</span> <span class="o">=</span> <span class="n">eqs</span><span class="p">[</span><span class="n">eqs</span><span class="p">[</span><span class="s2">"loss"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">threshold</span><span class="p">][</span><span class="s2">"score"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span>
+
+<span class="n">target</span> <span class="o">=</span> <span class="mf">1e-6</span>                        <span class="c1"># "good enough" loss</span>
+<span class="n">good</span> <span class="o">=</span> <span class="n">eqs</span><span class="p">[</span><span class="n">eqs</span><span class="p">[</span><span class="s2">"loss"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">target</span><span class="p">]</span>     <span class="c1"># all rows below the target</span>
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">good</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">row_enough</span> <span class="o">=</span> <span class="n">good</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>       <span class="c1"># the first one is the simplest</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"No formula reached the target. Using the most accurate one instead."</span><span class="p">)</span>
+    <span class="n">row_enough</span> <span class="o">=</span> <span class="n">row_accuracy</span>
+
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"accuracy"</span><span class="p">,</span> <span class="n">row_accuracy</span><span class="p">),</span> <span class="p">(</span><span class="s2">"score"</span><span class="p">,</span> <span class="n">row_score</span><span class="p">),</span>
+                  <span class="p">(</span><span class="s2">"best"</span><span class="p">,</span> <span class="n">row_best</span><span class="p">),</span> <span class="p">(</span><span class="s2">"good enough"</span><span class="p">,</span> <span class="n">row_enough</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">12s</span><span class="si">}</span><span class="s2"> row </span><span class="si">{</span><span class="n">row</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">  complexity </span><span class="si">{</span><span class="n">eqs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="s1">'complexity'</span><span class="p">]</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">eqs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="s1">'equation'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>accuracy     row 17  complexity 30  ((((((x + x) + (sin(x / 0.5) - x)) - x) + sin(x / 0.5)) + 1.5308615e-8) + x) + (((x * sqrt(x)) - x) + -1.3815489e-8)
+score        row  8  complexity 11  (sin(x / 0.5) / 0.49999997) + (x * sqrt(x))
+best         row 11  complexity 18  (x * sqrt(x)) + (sin(x / 0.5) + (x + (sin(x / 0.5) - x)))
+good enough  row  8  complexity 11  (sin(x / 0.5) / 0.49999997) + (x * sqrt(x))
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">model.sympy()</span></code> uses the <strong>best</strong> rule. You can change the rule when you create the model,
+e.g. <code class="docutils literal notranslate"><span class="pre">PySRRegressor(...,</span> <span class="pre">model_selection=&quot;accuracy&quot;)</span></code>.</p>
+<p><strong>Why “best” can go wrong:</strong> with perfect data, many rows have a loss near <span class="math notranslate nohighlight">\(10^{-13}\)</span>. These tiny numbers are just
+rounding error, so “1.5 × the smallest loss” picks among them almost at random.
+The <strong>good enough</strong> rule avoids this: you decide what “small” means.
+If no formula reaches the target, the search did not find the exact formula: try a larger <code class="docutils literal notranslate"><span class="pre">niterations</span></code>.</p>
+<p>From now on we use one row. Change it to try another.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">row</span> <span class="o">=</span> <span class="n">row_enough</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-formula-in-sympy">
+<h2>5. The formula in SymPy<a class="headerlink" href="#the-formula-in-sympy" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">model.sympy(row)</span></code> gives a SymPy expression. Then we can:</p>
+<ul class="simple">
+<li><p><strong>clean</strong> them into exact numbers with <code class="docutils literal notranslate"><span class="pre">sp.nsimplify</span></code> (1.9999998 → 2, 0.5 → 1/2),</p></li>
+<li><p><strong>compare</strong> with the true formula: if <code class="docutils literal notranslate"><span class="pre">simplify(found</span> <span class="pre">-</span> <span class="pre">true)</span></code> is 0, they are the same.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">found</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">sympy</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+<span class="n">found</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle x^{\frac{3}{2}} + 2.00000012000001 \sin{\left(2.0 x \right)}\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">clean</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">nsimplify</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">,</span> <span class="n">rational</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">clean</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle x^{\frac{3}{2}} + 2 \sin{\left(2 x \right)}\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xs</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>                                    <span class="c1"># the same name we gave PySR</span>
+<span class="n">true_expr</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">xs</span><span class="p">)</span> <span class="o">+</span> <span class="n">xs</span><span class="o">**</span><span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"found - true ="</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">clean</span> <span class="o">-</span> <span class="n">true_expr</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>found - true = 0
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">model.predict(X,</span> <span class="pre">index=row)</span></code> evaluates the formula in row <code class="docutils literal notranslate"><span class="pre">row</span></code>. We plot three of them:
+one <strong>just before</strong> the elbow, the <strong>chosen</strong> one, and the <strong>most accurate</strong> one.
+The legend shows each formula, written in LaTeX with <code class="docutils literal notranslate"><span class="pre">model.latex(r)</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rows_to_plot</span> <span class="o">=</span> <span class="p">[</span><span class="nb">max</span><span class="p">(</span><span class="n">row_score</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">row</span><span class="p">,</span> <span class="n">row_accuracy</span><span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="s2">"k."</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"data"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows_to_plot</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">r</span><span class="p">),</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"c=</span><span class="si">{</span><span class="n">eqs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="s1">'complexity'</span><span class="p">]</span><span class="si">}</span><span class="s2">: "</span> <span class="o">+</span> <span class="s2">"$"</span> <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"$"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"y"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/b463a4972c5fdc3c03d21d7d44006143d2282bfbe16ec09216770cb070b36192.png" src="../_images/b463a4972c5fdc3c03d21d7d44006143d2282bfbe16ec09216770cb070b36192.png" />
+</div>
+</div>
+<p>Inside the data, the last two curves look <strong>identical</strong>. So how do we tell them apart? Look outside the data.</p>
+</section>
+<section id="extrapolation-predicting-outside-the-data">
+<h2>6. Extrapolation: predicting outside the data<a class="headerlink" href="#extrapolation-predicting-outside-the-data" title="Link to this heading">#</a></h2>
+<p>We trained on <span class="math notranslate nohighlight">\(0 \le x \le 5\)</span>. What happens at <span class="math notranslate nohighlight">\(x = 12\)</span>?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x_far</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
+<span class="n">X_far</span> <span class="o">=</span> <span class="n">x_far</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="n">coeffs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.9"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"training data range"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="s2">"k."</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"data"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_far</span><span class="p">,</span> <span class="n">f_true</span><span class="p">(</span><span class="n">x_far</span><span class="p">),</span> <span class="s2">"k-"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"true: "</span> <span class="o">+</span> <span class="s2">"$"</span> <span class="o">+</span> <span class="n">sp</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="n">true_expr</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"$"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_far</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_far</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">row</span><span class="p">),</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"PySR: "</span> <span class="o">+</span> <span class="s2">"$"</span> <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"$"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_far</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_far</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">row_score</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="s2">":"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"PySR, too simple"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"y"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/c065d1115d66f747b52a8947e174421c6d06b67808c83edf8dfc71a948918126.png" src="../_images/c065d1115d66f747b52a8947e174421c6d06b67808c83edf8dfc71a948918126.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">10.0</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"true      :"</span><span class="p">,</span> <span class="n">f_true</span><span class="p">(</span><span class="mf">10.0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"PySR      :"</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">x_test</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">row</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"polynomial:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">polyval</span><span class="p">(</span><span class="n">coeffs</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>true      : 33.448667103139044
+PySR      : 33.448667212692484
+polynomial: 3157.803935588999
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <strong>right formula</strong> keeps working
+far away, because it captured the <em>rule</em>, not just the shape of the points. This is the main reason to search for formulas.</p>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>task</p></th>
+<th class="head"><p>code</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name the variables</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model.fit(X,</span> <span class="pre">y,</span> <span class="pre">variable_names=[&quot;x&quot;])</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>table with scores</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model.equations_[[&quot;complexity&quot;,</span> <span class="pre">&quot;loss&quot;,</span> <span class="pre">&quot;score&quot;,</span> <span class="pre">&quot;equation&quot;]]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>loss against complexity</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ax.semilogy(eqs[&quot;complexity&quot;],</span> <span class="pre">eqs[&quot;loss&quot;],</span> <span class="pre">&quot;o-&quot;)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>row with smallest loss</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eqs[&quot;loss&quot;].idxmin()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>row at the elbow</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eqs[&quot;score&quot;].idxmax()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>simplest row that is good enough</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eqs[eqs[&quot;loss&quot;]</span> <span class="pre">&lt;</span> <span class="pre">target].index[0]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>change PySR’s rule</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PySRRegressor(...,</span> <span class="pre">model_selection=&quot;accuracy&quot;)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>evaluate a given row</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model.predict(X,</span> <span class="pre">index=row)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>clean up the numbers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.nsimplify(model.sympy(row),</span> <span class="pre">tolerance=1e-3,</span> <span class="pre">rational=True)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>formula as a legend label</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;$&quot;</span> <span class="pre">+</span> <span class="pre">model.latex(row)</span> <span class="pre">+</span> <span class="pre">&quot;$&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>compare with the truth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.simplify(found</span> <span class="pre">-</span> <span class="pre">true_expr)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="help-for-the-exercise">
+<h2>Help for the exercise<a class="headerlink" href="#help-for-the-exercise" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>task</p></th>
+<th class="head"><p>code</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>data</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">np.linspace(0,</span> <span class="pre">30,</span> <span class="pre">100)</span></code>, <code class="docutils literal notranslate"><span class="pre">temp</span> <span class="pre">=</span> <span class="pre">20</span> <span class="pre">+</span> <span class="pre">70</span> <span class="pre">*</span> <span class="pre">np.exp(-0.05</span> <span class="pre">*</span> <span class="pre">t)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>one column per variable</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">T_in</span> <span class="pre">=</span> <span class="pre">t.reshape(-1,</span> <span class="pre">1)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>building blocks</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PySRRegressor(binary_operators=[&quot;+&quot;,</span> <span class="pre">&quot;-&quot;,</span> <span class="pre">&quot;*&quot;,</span> <span class="pre">&quot;/&quot;],</span> <span class="pre">unary_operators=[&quot;exp&quot;],</span> <span class="pre">niterations=100)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>run the search</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model.fit(T_in,</span> <span class="pre">temp,</span> <span class="pre">variable_names=[&quot;t&quot;])</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>table</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eqs</span> <span class="pre">=</span> <span class="pre">model.equations_</span></code>, <code class="docutils literal notranslate"><span class="pre">eqs[[&quot;complexity&quot;,</span> <span class="pre">&quot;loss&quot;,</span> <span class="pre">&quot;score&quot;,</span> <span class="pre">&quot;equation&quot;]]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>loss against complexity</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ax.semilogy(eqs[&quot;complexity&quot;],</span> <span class="pre">eqs[&quot;loss&quot;],</span> <span class="pre">&quot;o-&quot;)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>pick a row</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eqs[&quot;loss&quot;].idxmin()</span></code>, <code class="docutils literal notranslate"><span class="pre">eqs[&quot;score&quot;].idxmax()</span></code>, <code class="docutils literal notranslate"><span class="pre">eqs[eqs[&quot;loss&quot;]</span> <span class="pre">&lt;</span> <span class="pre">target].index[0]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>clean formula</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.nsimplify(model.sympy(row),</span> <span class="pre">tolerance=1e-3,</span> <span class="pre">rational=True)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>true formula in SymPy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ts</span> <span class="pre">=</span> <span class="pre">sp.Symbol(&quot;t&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">true_expr</span> <span class="pre">=</span> <span class="pre">20</span> <span class="pre">+</span> <span class="pre">70</span> <span class="pre">*</span> <span class="pre">sp.exp(-sp.Rational(1,</span> <span class="pre">20)</span> <span class="pre">*</span> <span class="pre">ts)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>compare</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sp.simplify(clean</span> <span class="pre">-</span> <span class="pre">true_expr)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>plot with formula label</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ax.plot(t,</span> <span class="pre">model.predict(T_in,</span> <span class="pre">index=row),</span> <span class="pre">label=&quot;$&quot;</span> <span class="pre">+</span> <span class="pre">model.latex(row)</span> <span class="pre">+</span> <span class="pre">&quot;$&quot;)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>extrapolate</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">t_far</span> <span class="pre">=</span> <span class="pre">np.linspace(0,</span> <span class="pre">120,</span> <span class="pre">300)</span></code>, <code class="docutils literal notranslate"><span class="pre">model.predict(t_far.reshape(-1,</span> <span class="pre">1),</span> <span class="pre">index=row)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>value after 2 hours</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model.predict(np.array([[120.0]]),</span> <span class="pre">index=row)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>when is it 40 °C?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">t_far[np.argmin(np.abs(model.predict(t_far.reshape(-1,</span> <span class="pre">1),</span> <span class="pre">index=row)</span> <span class="pre">-</span> <span class="pre">40))]</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="exercise-a-cooling-cup-of-coffee">
+<h2>Exercise: a cooling cup of coffee<a class="headerlink" href="#exercise-a-cooling-cup-of-coffee" title="Link to this heading">#</a></h2>
+<p>A cup of coffee at 90 °C cools down in a room at 20 °C. Its temperature after <span class="math notranslate nohighlight">\(t\)</span> minutes is</p>
+<div class="math notranslate nohighlight">
+\[T(t) = 20 + 70 e^{-0.05 t}\]</div>
+<ul class="simple">
+<li><p>Make 100 points for the first 30 minutes and plot the data.</p></li>
+<li><p>Run PySR with <code class="docutils literal notranslate"><span class="pre">exp</span></code> as a building block and <code class="docutils literal notranslate"><span class="pre">variable_names=[&quot;t&quot;]</span></code>.</p></li>
+<li><p>Plot loss and score against complexity. Which row would you pick with each rule (accuracy, score, best, good enough)?</p></li>
+<li><p>Write your formula with <code class="docutils literal notranslate"><span class="pre">sp.nsimplify</span></code>. Is it the same as <span class="math notranslate nohighlight">\(20 + 70 e^{-0.05 t}\)</span>? What do the numbers 20, 70 and 0.05 mean for the coffee?</p></li>
+<li><p>Plot your formula against the true curve, with the formula as the legend label.</p></li>
+<li><p><strong>Extrapolate:</strong> plot up to <span class="math notranslate nohighlight">\(t = 120\)</span> minutes. What temperature does your formula predict after 2 hours? When does the coffee reach 40 °C?</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Your solution</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="pysr_basics.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Discovering formulas with PySR</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-from-a-hidden-formula">1. Data from a hidden formula</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#search-for-the-formula">2. Search for the formula</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-table-complexity-loss-score">3. The table: complexity, loss, score</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-pick-one-formula">4. How to pick one formula</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-formula-in-sympy">5. The formula in SymPy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extrapolation-predicting-outside-the-data">6. Extrapolation: predicting outside the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#help-for-the-exercise">Help for the exercise</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-a-cooling-cup-of-coffee">Exercise: a cooling cup of coffee</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Sharareh Sayyad
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

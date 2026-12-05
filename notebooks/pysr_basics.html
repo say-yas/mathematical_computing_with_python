@@ -68,6 +68,7 @@
     <script src="../_static/collapsible-captions.js?v=a30ef615"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="PySR, part 2: choosing a formula and extrapolating" href="pysr_choosing_models.html" />
     <link rel="prev" title="Optimization in Several Variables" href="optimization_several_variables.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -338,6 +339,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Model discovery</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Discovering formulas with PySR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysr_choosing_models.html">PySR, part 2: choosing a formula and extrapolating</a></li>
 </ul>
 
     </div>
@@ -614,7 +616,7 @@ Requirement already satisfied: scikit-learn&lt;2.0.0,&gt;=1.0.0 in /opt/hostedto
 Requirement already satisfied: sympy&lt;2.0.0,&gt;=1.14.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pysr) (1.14.0)
 Requirement already satisfied: typing-extensions&lt;5.0.0,&gt;=4.0.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pysr) (4.16.0)
 Requirement already satisfied: juliapkg&lt;0.2,&gt;=0.1.26 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (0.1.28)
-Requirement already satisfied: filelock&lt;5.0,&gt;=3.16 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (4.3.2)
+Requirement already satisfied: filelock&lt;5.0,&gt;=3.16 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (4.3.3)
 Requirement already satisfied: semver&lt;4.0,&gt;=3.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (3.2.0)
 Requirement already satisfied: tomli&lt;3.0,&gt;=2.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (2.5.0)
 Requirement already satisfied: tomlkit&lt;0.16,&gt;=0.13.3 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (0.15.3)
@@ -643,12 +645,14 @@ Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[juliapkg] Found dependencies: /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/juliapkg/juliapkg.json
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[juliapkg] Found dependencies: /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pysr/juliapkg.json
+[juliapkg] Found dependencies: /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/juliapkg/juliapkg.json
 [juliapkg] Found dependencies: /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/juliacall/juliapkg.json
-[juliapkg] Found dependencies: /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pysr/juliapkg.json
 [juliapkg] Locating Julia ^1.10.3
 [juliapkg] Querying Julia versions from https://julialang-s3.julialang.org/bin/versions.json
-[juliapkg] WARNING: About to install Julia 1.13.4 to /home/runner/.julia/environments/pyjuliapkg/pyjuliapkg/install.
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[juliapkg] WARNING: About to install Julia 1.13.4 to /home/runner/.julia/environments/pyjuliapkg/pyjuliapkg/install.
 [juliapkg]   If you use juliapkg in more than one environment, you are likely to
 [juliapkg]   have Julia installed in multiple locations. It is recommended to
 [juliapkg]   install JuliaUp (https://github.com/JuliaLang/juliaup) or Julia
@@ -668,16 +672,16 @@ Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64
 [juliapkg] Using Julia project at /home/runner/.julia/environments/pyjuliapkg
 [juliapkg] Writing Project.toml:
            | [deps]
-           | PythonCall = "6099a3de-0909-46bc-b1f4-468b9a2dfc0d"
-           | OpenSSL_jll = "458c3c95-2e84-50aa-8efc-19380b2a3a95"
            | SymbolicRegression = "8254be44-1295-4e6a-a16d-46603ac705cb"
            | Serialization = "9e88b42a-f829-5b0c-bbe9-9e923198166b"
+           | PythonCall = "6099a3de-0909-46bc-b1f4-468b9a2dfc0d"
+           | OpenSSL_jll = "458c3c95-2e84-50aa-8efc-19380b2a3a95"
            | 
            | [compat]
-           | PythonCall = "=0.9.36"
-           | OpenSSL_jll = "3.0.0 - 3.5"
            | SymbolicRegression = "~2.7.2"
            | Serialization = "^1"
+           | PythonCall = "=0.9.36"
+           | OpenSSL_jll = "3.0.0 - 3.5"
            | 
            | [preferences.SymbolicRegression]
            | precompile_float64 = false
@@ -685,10 +689,10 @@ Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64
            | import Pkg
            | Pkg.Registry.update()
            | Pkg.add([
-           |   Pkg.PackageSpec(name="PythonCall", uuid="6099a3de-0909-46bc-b1f4-468b9a2dfc0d"),
-           |   Pkg.PackageSpec(name="OpenSSL_jll", uuid="458c3c95-2e84-50aa-8efc-19380b2a3a95"),
            |   Pkg.PackageSpec(name="SymbolicRegression", uuid="8254be44-1295-4e6a-a16d-46603ac705cb"),
            |   Pkg.PackageSpec(name="Serialization", uuid="9e88b42a-f829-5b0c-bbe9-9e923198166b"),
+           |   Pkg.PackageSpec(name="PythonCall", uuid="6099a3de-0909-46bc-b1f4-468b9a2dfc0d"),
+           |   Pkg.PackageSpec(name="OpenSSL_jll", uuid="458c3c95-2e84-50aa-8efc-19380b2a3a95"),
            | ])
            | Pkg.resolve()
            | Pkg.precompile()
@@ -703,83 +707,83 @@ Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Resolving</span> package versions...
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DiffResults ───────────────── v1.1.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DataStructures ────────────── v0.19.7
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> MacroTools ────────────────── v0.5.17
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Tricks ────────────────────── v0.1.13
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Adapt ─────────────────────── v4.8.1
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DiffResults ───────────────── v1.1.0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ConstructionBase ──────────── v1.6.1
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> FillArrays ────────────────── v1.19.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DataStructures ────────────── v0.19.7
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ForwardDiff ───────────────── v1.5.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> MacroTools ────────────────── v0.5.17
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Tricks ────────────────────── v0.1.13
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> AliasTables ───────────────── v1.1.3
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ArrayInterface ────────────── v7.31.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> micromamba_jll ────────────── v2.3.1+0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Compat ────────────────────── v4.18.1
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> OrderedCollections ────────── v2.0.3
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> AliasTables ───────────────── v1.1.3
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StatsBase ─────────────────── v0.34.14
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> IteratorInterfaceExtensions ─ v1.0.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DataAPI ───────────────────── v1.16.0
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> IteratorInterfaceExtensions ─ v1.0.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DataAPI ───────────────────── v1.16.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Statistics ────────────────── v1.11.5
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Statistics ────────────────── v1.11.5
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> PrecompileTools ───────────── v1.4.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> UnsafePointers ────────────── v1.0.0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StatsAPI ──────────────────── v1.8.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> SymbolicRegression ────────── v2.7.2
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Optim ─────────────────────── v2.2.2
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> micromamba_jll ────────────── v2.3.1+0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DataValueInterfaces ───────── v1.0.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Optim ─────────────────────── v2.2.2
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> CondaPkg ──────────────────── v0.2.38
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> SymbolicRegression ────────── v2.7.2
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> CommonSubexpressions ──────── v0.3.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> MicroMamba ────────────────── v0.1.15
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> PositiveFactorizations ────── v0.2.4
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DispatchDoctor ────────────── v0.4.29
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StaticArraysCore ──────────── v1.4.5
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StructUtils ───────────────── v2.12.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ChainRulesCore ────────────── v1.26.8
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> MicroMamba ────────────────── v0.1.15
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StructUtils ───────────────── v2.12.1
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ChainRulesCore ────────────── v1.26.10
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> UnsafePointers ────────────── v1.0.0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> NaNMath ───────────────────── v1.1.5
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> IrrationalConstants ───────── v0.2.7
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> OpenSpecFun_jll ───────────── v0.5.6+0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DynamicQuantities ─────────── v1.14.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ProgressMeter ─────────────── v1.11.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DiffRules ─────────────────── v1.18.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Interfaces ────────────────── v0.3.2
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DynamicDiff ───────────────── v0.3.2
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> OpenSpecFun_jll ───────────── v0.5.6+0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> LogExpFunctions ───────────── v1.0.6
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DynamicQuantities ─────────── v1.14.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DiffRules ─────────────────── v1.18.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ProgressMeter ─────────────── v1.11.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Interfaces ────────────────── v0.3.2
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> JSON ──────────────────────── v1.13.4
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> FiniteDiff ────────────────── v2.33.0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Parsers ───────────────────── v3.0.6
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Tables ────────────────────── v1.14.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> LossFunctions ─────────────── v1.2.2
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> PtrArrays ─────────────────── v1.4.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> PtrArrays ─────────────────── v1.4.0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> EnumX ─────────────────────── v1.0.7
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DynamicDiff ───────────────── v0.3.2
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> NLSolversBase ─────────────── v8.0.1
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Scratch ───────────────────── v1.3.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Setfield ──────────────────── v1.2.0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> SpecialFunctions ──────────── v2.9.2
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> InverseFunctions ──────────── v0.1.18
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Setfield ──────────────────── v1.2.0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Reexport ──────────────────── v1.2.2
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Preferences ───────────────── v1.6.1
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Missings ──────────────────── v1.2.1
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> InverseFunctions ──────────── v0.1.18
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ScientificTypesBase ───────── v3.1.0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> pixi_jll ──────────────────── v0.84.2+0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> TestItems ─────────────────── v1.1.0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> JLLWrappers ───────────────── v1.8.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> TableTraits ───────────────── v1.0.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> LineSearches ──────────────── v7.8.2
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> SortingAlgorithms ─────────── v1.2.3
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ADTypes ───────────────────── v1.24.0
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> TableTraits ───────────────── v1.0.1
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> LossFunctions ─────────────── v1.2.2
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> SortingAlgorithms ─────────── v1.2.3
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> LineSearches ──────────────── v7.8.2
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StatisticalTraits ─────────── v4.0.0
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ADTypes ───────────────────── v1.24.0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DocStringExtensions ───────── v0.10.2
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DifferentiationInterface ──── v0.7.22
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DynamicExpressions ────────── v2.13.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StatisticalTraits ─────────── v4.0.0
 <span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> PythonCall ────────────────── v0.9.36
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> MLJModelInterface ─────────── v1.12.2
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> MLJModelInterface ─────────── v1.12.2
 </pre></div>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">  Installing</span> 1 artifacts
@@ -796,7 +800,7 @@ Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64
   [79e6a3ab] + Adapt v4.8.1
   [66dad0bd] + AliasTables v1.1.3
   [4fba245c] + ArrayInterface v7.31.0
-  [d360d2e6] + ChainRulesCore v1.26.8
+  [d360d2e6] + ChainRulesCore v1.26.10
   [bbf7d656] + CommonSubexpressions v0.3.1
   [34da2185] + Compat v4.18.1
   [992eb4ea] + CondaPkg v0.2.38
@@ -913,133 +917,141 @@ Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">Precompiling</span> packages...
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.3 s<span class=" -Color -Color-Green">  ✓ </span>TestItems
-   0.4 s<span class=" -Color -Color-Green">  ✓ </span>Interfaces
-   0.5 s<span class=" -Color -Color-Green">  ✓ </span>Reexport
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.3 s<span class=" -Color -Color-Green">  ✓ </span>Reexport
+   0.4 s<span class=" -Color -Color-Green">  ✓ </span>TestItems
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>Adapt
-   0.4 s<span class=" -Color -Color-Green">  ✓ </span>DataAPI
-   0.5 s<span class=" -Color -Color-Green">  ✓ </span>Statistics
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>Adapt
+   0.6 s<span class=" -Color -Color-Green">  ✓ </span>Interfaces
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>PositiveFactorizations
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>PositiveFactorizations
+   0.6 s<span class=" -Color -Color-Green">  ✓ </span>DataAPI
+   0.4 s<span class=" -Color -Color-Green">  ✓ </span>ConstructionBase
+   0.8 s<span class=" -Color -Color-Green">  ✓ </span>Statistics
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>Tricks
-   0.6 s<span class=" -Color -Color-Green">  ✓ </span>ConstructionBase
-   0.4 s<span class=" -Color -Color-Green">  ✓ </span>UnsafePointers
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.3 s<span class=" -Color -Color-Green">  ✓ </span>Tricks
+   0.3 s<span class=" -Color -Color-Green">  ✓ </span>DataValueInterfaces
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>DataValueInterfaces
-   0.5 s<span class=" -Color -Color-Green">  ✓ </span>StaticArraysCore
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>UnsafePointers
+   0.4 s<span class=" -Color -Color-Green">  ✓ </span>StaticArraysCore
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>StatsAPI
-   1.4 s<span class=" -Color -Color-Green">  ✓ </span>IrrationalConstants
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>StatsAPI
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>OrderedCollections
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>OrderedCollections
    0.7 s<span class=" -Color -Color-Green">  ✓ </span>InverseFunctions
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3.0 s<span class=" -Color -Color-Green">  ✓ </span>MacroTools
-   0.4 s<span class=" -Color -Color-Green">  ✓ </span>EnumX
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.7 s<span class=" -Color -Color-Green">  ✓ </span>IrrationalConstants
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.5 s<span class=" -Color -Color-Green">  ✓ </span>ChainRulesCore
-   0.3 s<span class=" -Color -Color-Green">  ✓ </span>IteratorInterfaceExtensions
-   0.4 s<span class=" -Color -Color-Green">  ✓ </span>PtrArrays
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.4 s<span class=" -Color -Color-Green">  ✓ </span>ChainRulesCore
+   2.9 s<span class=" -Color -Color-Green">  ✓ </span>MacroTools
+   0.5 s<span class=" -Color -Color-Green">  ✓ </span>EnumX
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.3 s<span class=" -Color -Color-Green">  ✓ </span>DocStringExtensions
-   0.4 s<span class=" -Color -Color-Green">  ✓ </span>NaNMath
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.3 s<span class=" -Color -Color-Green">  ✓ </span>PtrArrays
+   1.0 s<span class=" -Color -Color-Green">  ✓ </span>DocStringExtensions
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>Scratch
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>IteratorInterfaceExtensions
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.2 s<span class=" -Color -Color-Green">  ✓ </span>FillArrays
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>NaNMath
+   1.1 s<span class=" -Color -Color-Green">  ✓ </span>FillArrays
+   0.5 s<span class=" -Color -Color-Green">  ✓ </span>Scratch
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>Compat
-   1.0 s<span class=" -Color -Color-Green">  ✓ </span>ProgressMeter
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>ProgressMeter
+   0.5 s<span class=" -Color -Color-Green">  ✓ </span>Compat
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>ScientificTypesBase
-   0.8 s<span class=" -Color -Color-Green">  ✓ </span>Preferences
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>ScientificTypesBase
+   0.5 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>Missings
-   0.6 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.0 s<span class=" -Color -Color-Green">  ✓ </span>Preferences
    0.7 s<span class=" -Color -Color-Green">  ✓ </span>Adapt → AdaptSparseArraysExt
+   1.4 s<span class=" -Color -Color-Green">  ✓ </span>StructUtils
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>ConstructionBase → ConstructionBaseLinearAlgebraExt
-   0.4 s<span class=" -Color -Color-Green">  ✓ </span>DiffResults
-   1.9 s<span class=" -Color -Color-Green">  ✓ </span>StructUtils
-   0.8 s<span class=" -Color -Color-Green">  ✓ </span>Statistics → SparseArraysExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>Missings
+   0.5 s<span class=" -Color -Color-Green">  ✓ </span>ConstructionBase → ConstructionBaseLinearAlgebraExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.8 s<span class=" -Color -Color-Green">  ✓ </span>LossFunctions
-   0.5 s<span class=" -Color -Color-Green">  ✓ </span>InverseFunctions → InverseFunctionsDatesExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>DiffResults
+   0.5 s<span class=" -Color -Color-Green">  ✓ </span>Statistics → SparseArraysExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>CommonSubexpressions
-   0.4 s<span class=" -Color -Color-Green">  ✓ </span>TableTraits
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>InverseFunctions → InverseFunctionsDatesExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>ChainRulesCore → ChainRulesCoreSparseArraysExt
-   0.5 s<span class=" -Color -Color-Green">  ✓ </span>AliasTables
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>LossFunctions
+   0.6 s<span class=" -Color -Color-Green">  ✓ </span>ChainRulesCore → ChainRulesCoreSparseArraysExt
+   0.3 s<span class=" -Color -Color-Green">  ✓ </span>AliasTables
+   0.6 s<span class=" -Color -Color-Green">  ✓ </span>CommonSubexpressions
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>LogExpFunctions
-   0.3 s<span class=" -Color -Color-Green">  ✓ </span>Compat → CompatLinearAlgebraExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>TableTraits
+   0.5 s<span class=" -Color -Color-Green">  ✓ </span>LogExpFunctions
+   0.4 s<span class=" -Color -Color-Green">  ✓ </span>FillArrays → FillArraysStatisticsExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>StatisticalTraits
-   0.7 s<span class=" -Color -Color-Green">  ✓ </span>FillArrays → FillArraysStatisticsExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>Compat → CompatLinearAlgebraExt
+   0.3 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceFillArraysExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>FillArrays → FillArraysSparseArraysExt
-   0.5 s<span class=" -Color -Color-Green">  ✓ </span>JLLWrappers
-   1.9 s<span class=" -Color -Color-Green">  ✓ </span>DataStructures
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.0 s<span class=" -Color -Color-Green">  ✓ </span>FillArrays → FillArraysSparseArraysExt
+   0.7 s<span class=" -Color -Color-Green">  ✓ </span>StatisticalTraits
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>PrecompileTools
-   0.4 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceStaticArraysCoreExt
-   0.4 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceChainRulesCoreExt
-   0.6 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceFillArraysExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceStaticArraysCoreExt
+   2.1 s<span class=" -Color -Color-Green">  ✓ </span>DataStructures
+   0.6 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceChainRulesCoreExt
 </pre></div>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceSparseArraysExt
+   0.6 s<span class=" -Color -Color-Green">  ✓ </span>PrecompileTools
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.8 s<span class=" -Color -Color-Green">  ✓ </span>StructUtils → StructUtilsStaticArraysCoreExt
-   0.4 s<span class=" -Color -Color-Green">  ✓ </span>LogExpFunctions → LogExpFunctionsInverseFunctionsExt
-   1.0 s<span class=" -Color -Color-Green">  ✓ </span>Setfield
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>StructUtils → StructUtilsStaticArraysCoreExt
+   0.9 s<span class=" -Color -Color-Green">  ✓ </span>JLLWrappers
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.6 s<span class=" -Color -Color-Green">  ✓ </span>Tables
-   2.3 s<span class=" -Color -Color-Green">  ✓ </span>DispatchDoctor
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>LogExpFunctions → LogExpFunctionsInverseFunctionsExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.1 s<span class=" -Color -Color-Green">  ✓ </span>MLJModelInterface
-   1.2 s<span class=" -Color -Color-Green">  ✓ </span>LogExpFunctions → LogExpFunctionsChainRulesCoreExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.0 s<span class=" -Color -Color-Green">  ✓ </span>Setfield
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.4 s<span class=" -Color -Color-Green">  ✓ </span>micromamba_jll
-   0.9 s<span class=" -Color -Color-Green">  ✓ </span>OpenSpecFun_jll
-   0.6 s<span class=" -Color -Color-Green">  ✓ </span>SortingAlgorithms
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.8 s<span class=" -Color -Color-Green">  ✓ </span>DispatchDoctor
+   1.3 s<span class=" -Color -Color-Green">  ✓ </span>Tables
+   0.5 s<span class=" -Color -Color-Green">  ✓ </span>SortingAlgorithms
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>ADTypes
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.5 s<span class=" -Color -Color-Green">  ✓ </span>LogExpFunctions → LogExpFunctionsChainRulesCoreExt
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.3 s<span class=" -Color -Color-Green">  ✓ </span>MLJModelInterface
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.0 s<span class=" -Color -Color-Green">  ✓ </span>micromamba_jll
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>OpenSpecFun_jll
+   1.4 s<span class=" -Color -Color-Green">  ✓ </span>ADTypes
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>FiniteDiff
+   0.5 s<span class=" -Color -Color-Green">  ✓ </span>DispatchDoctor → DispatchDoctorChainRulesCoreExt
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.6 s<span class=" -Color -Color-Green">  ✓ </span>pixi_jll
    0.5 s<span class=" -Color -Color-Green">  ✓ </span>StructUtils → StructUtilsTablesExt
-   1.6 s<span class=" -Color -Color-Green">  ✓ </span>pixi_jll
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>FiniteDiff
-   0.6 s<span class=" -Color -Color-Green">  ✓ </span>DispatchDoctor → DispatchDoctorChainRulesCoreExt
 </pre></div>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green"> Downloading</span> artifact: micromamba
@@ -1048,90 +1060,88 @@ Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.2 s<span class=" -Color -Color-Green">  ✓ </span>MicroMamba
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.2 s<span class=" -Color -Color-Green">  ✓ </span>StatsBase
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.8 s<span class=" -Color -Color-Green">  ✓ </span>StatsBase
+   2.6 s<span class=" -Color -Color-Green">  ✓ </span>SpecialFunctions
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.8 s<span class=" -Color -Color-Green">  ✓ </span>SpecialFunctions
-   0.5 s<span class=" -Color -Color-Green">  ✓ </span>ADTypes → ADTypesConstructionBaseExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.4 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>ADTypes → ADTypesConstructionBaseExt
    0.6 s<span class=" -Color -Color-Green">  ✓ </span>ADTypes → ADTypesChainRulesCoreExt
-   0.6 s<span class=" -Color -Color-Green">  ✓ </span>FiniteDiff → FiniteDiffSparseArraysExt
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>FiniteDiff → FiniteDiffSparseArraysExt
+   1.8 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface
 </pre></div>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.8 s<span class=" -Color -Color-Green">  ✓ </span>DiffRules
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.1 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceSparseArraysExt
-   2.1 s<span class=" -Color -Color-Green">  ✓ </span>SpecialFunctions → SpecialFunctionsChainRulesCoreExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceSparseArraysExt
+   6.1 s<span class=" -Color -Color-Green">  ✓ </span>DynamicQuantities
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceChainRulesCoreExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceChainRulesCoreExt
+   0.5 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceFiniteDiffExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceFiniteDiffExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   6.9 s<span class=" -Color -Color-Green">  ✓ </span>DynamicQuantities
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.3 s<span class=" -Color -Color-Green">  ✓ </span>SpecialFunctions → SpecialFunctionsChainRulesCoreExt
 </pre></div>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.8 s<span class=" -Color -Color-Green">  ✓ </span>NLSolversBase
+   1.1 s<span class=" -Color -Color-Green">  ✓ </span>DynamicQuantities → DynamicQuantitiesLinearAlgebraExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.3 s<span class=" -Color -Color-Green">  ✓ </span>DynamicQuantities → DynamicQuantitiesLinearAlgebraExt
-   0.8 s<span class=" -Color -Color-Green">  ✓ </span>LineSearches
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.8 s<span class=" -Color -Color-Green">  ✓ </span>LineSearches
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3.8 s<span class=" -Color -Color-Green">  ✓ </span>ForwardDiff
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.8 s<span class=" -Color -Color-Green">  ✓ </span>ForwardDiff
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceForwardDiffExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.7 s<span class=" -Color -Color-Green">  ✓ </span>Optim
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceForwardDiffExt
    0.9 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceForwardDiffExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  22.8 s<span class=" -Color -Color-Green">  ✓ </span>Parsers
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.4 s<span class=" -Color -Color-Green">  ✓ </span>Optim
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  19.3 s<span class=" -Color -Color-Green">  ✓ </span>DynamicExpressions
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  21.9 s<span class=" -Color -Color-Green">  ✓ </span>Parsers
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.8 s<span class=" -Color -Color-Green">  ✓ </span>DynamicExpressions → DynamicExpressionsDistributedExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  18.2 s<span class=" -Color -Color-Green">  ✓ </span>DynamicExpressions
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.0 s<span class=" -Color -Color-Green">  ✓ </span>DynamicExpressions → DynamicExpressionsOptimExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>DynamicExpressions → DynamicExpressionsDistributedExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.5 s<span class=" -Color -Color-Green">  ✓ </span>DynamicDiff
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>DynamicExpressions → DynamicExpressionsOptimExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  11.1 s<span class=" -Color -Color-Green">  ✓ </span>JSON
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.3 s<span class=" -Color -Color-Green">  ✓ </span>DynamicDiff
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>JSON → JSONSerializationExt
-<span class=" -Color -Color-Bold -Color-Bold-Green"> Downloading</span> artifact: pixi
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  10.4 s<span class=" -Color -Color-Green">  ✓ </span>JSON
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.0 s<span class=" -Color -Color-Green">  ✓ </span>CondaPkg
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.3 s<span class=" -Color -Color-Green">  ✓ </span>JSON → JSONSerializationExt
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  10.6 s<span class=" -Color -Color-Green">  ✓ </span>PythonCall
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green"> Downloading</span> artifact: pixi
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  46.5 s<span class=" -Color -Color-Green">  ✓ </span>SymbolicRegression
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.9 s<span class=" -Color -Color-Green">  ✓ </span>CondaPkg
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.5 s<span class=" -Color -Color-Green">  ✓ </span>SymbolicRegression → SymbolicRegressionTablesExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  10.3 s<span class=" -Color -Color-Green">  ✓ </span>PythonCall
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.7 s<span class=" -Color -Color-Green">  ✓ </span>SymbolicRegression → SymbolicRegressionJSONExt
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  44.8 s<span class=" -Color -Color-Green">  ✓ </span>SymbolicRegression
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  12.6 s<span class=" -Color -Color-Green">  ✓ </span>SymbolicRegression → SymbolicRegressionPythonCallExt
-  102 dependencies successfully precompiled in 94 seconds. 38 already precompiled.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.6 s<span class=" -Color -Color-Green">  ✓ </span>SymbolicRegression → SymbolicRegressionTablesExt
+   1.8 s<span class=" -Color -Color-Green">  ✓ </span>SymbolicRegression → SymbolicRegressionJSONExt
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  11.5 s<span class=" -Color -Color-Green">  ✓ </span>SymbolicRegression → SymbolicRegressionPythonCallExt
+  102 dependencies successfully precompiled in 90 seconds. 38 already precompiled.
 
   <span class=" -Color -Color-Yellow">2</span> dependencies had output during precompilation:
 <span class=" -Color -Color-Yellow">┌ </span>MicroMamba
@@ -1200,63 +1210,52 @@ Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64
 <span class=" -Color -Color-Bold">Complexity</span>  <span class=" -Color -Color-Bold">Loss</span>       <span class=" -Color -Color-Bold">Score</span>      <span class=" -Color -Color-Bold">Equation</span>
 1           1.313e+00  0.000e+00  y = 3.1523
 4           5.234e-01  3.066e-01  y = 3.1889 - cos(x₀)
-6           4.736e-01  5.000e-02  y = (cos(x₀) * -1.322) + 3.2007
-7           1.898e-01  9.143e-01  y = (x₀ * (x₀ * 0.38724)) + 1.9671
+6           2.046e-01  4.697e-01  y = -5.6561 / (-2.0341 - cos(x₀))
+7           1.898e-01  7.496e-02  y = (x₀ * (x₀ * 0.38724)) + 1.967
 8           8.640e-14  2.842e+01  y = (x₀ * x₀) + (cos(x₀) * 2.5)
-10          7.390e-14  7.817e-02  y = ((cos(x₀) * 2.5) - 9.0713e-08) + (x₀ * x₀)
-11          6.480e-14  1.313e-01  y = ((x₀ * x₀) + (cos(x₀) * 1.5)) + cos(x₀)
-12          4.547e-14  3.542e-01  y = ((cos(x₀) * 2.5) + ((x₀ * x₀) - -2.7982e-05)) - 2.8072...
-                                      e-05
-15          4.320e-14  1.710e-02  y = ((cos(x₀) + ((x₀ * x₀) + -6.3103e-06)) + (cos(x₀) * 1....
-                                      5)) + 6.2834e-06
-18          4.093e-14  1.802e-02  y = ((cos(x₀) + ((x₀ * x₀) + -4.9957e-07)) + (cos(x₀) + (c...
-                                      os(x₀) * 0.5))) + 4.7513e-07
-20          3.411e-14  9.116e-02  y = ((x₀ * x₀) * -3.302e-08) + (cos(x₀) + ((cos(x₀) * 0.5)...
-                                       + ((x₀ * x₀) + cos(x₀))))
-22          2.956e-14  7.155e-02  y = (x₀ * (x₀ * -3.302e-08)) + (cos(x₀) + (((cos(x₀) * 0.5...
-                                      ) + ((x₀ * x₀) + cos(x₀))) + 7.5446e-08))
-26          2.899e-14  4.855e-03  y = (x₀ * (x₀ * -3.302e-08)) + (cos(x₀) + (((cos(x₀ + -3.3...
-                                      02e-08) * 0.5) + ((x₀ * x₀) + cos(x₀ + -3.302e-08))) + 7.5...
-                                      446e-08))
-27          2.842e-14  1.980e-02  y = (cos(x₀) + ((((cos(x₀) * 0.5) + (cos(x₀) * -3.302e-08)...
-                                      ) + ((x₀ * x₀) + cos(x₀))) + 7.5446e-08)) + (x₀ * (x₀ * -3...
-                                      .302e-08))
+10          7.503e-14  7.054e-02  y = ((cos(x₀) * 2.5) + -1.1921e-07) + (x₀ * x₀)
+11          6.480e-14  1.466e-01  y = cos(x₀) + ((x₀ * x₀) + (cos(x₀) * 1.5))
+12          4.661e-14  3.295e-01  y = ((cos(x₀) * 2.5) + ((x₀ * x₀) - 0.29114)) + 0.29114
+15          3.752e-14  7.235e-02  y = (cos(x₀) * 1.6746) + (((cos(x₀) * 0.82536) + -1.2029e-...
+                                      07) + (x₀ * x₀))
+17          3.638e-14  1.539e-02  y = ((cos(x₀) * 1.6746) + 2.8451e-08) + ((x₀ * x₀) + ((cos...
+                                      (x₀) * 0.82536) + -1.2318e-07))
+19          3.524e-14  1.587e-02  y = (cos(x₀) * 1.6746) + ((x₀ * x₀) + ((cos(x₀) * 0.82536)...
+                                       + (-6.6553e-08 / cos(cos(x₀)))))
+21          3.411e-14  1.639e-02  y = ((x₀ * x₀) + ((cos(x₀) * 0.82536) + (-6.6553e-08 / cos...
+                                      (cos(x₀))))) + ((cos(x₀) * 1.6746) + 2.8451e-08)
 ───────────────────────────────────────────────────────────────────────────────────────────────────
-  - outputs/20261203_195307_6wzhJn/hall_of_fame.csv
+  - outputs/20261205_211757_s4gv9j/hall_of_fame.csv
 </pre></div>
 </div>
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PySRRegressor.equations_ = [
 	    pick      score                                           equation  \
 	0          0.000000                                          3.1522791   
-	1          0.306625                                3.1889348 - cos(x0)   
-	2          0.050001                 (cos(x0) * -1.3219993) + 3.2006881   
-	3          0.914267                (x0 * (x0 * 0.3872396)) + 1.9670619   
+	1          0.306625                                3.1888695 - cos(x0)   
+	2          0.469653                  -5.6560574 / (-2.03408 - cos(x0))   
+	3          0.074964               (x0 * (x0 * 0.38724235)) + 1.9670482   
 	4         28.418121                        (x0 * x0) + (cos(x0) * 2.5)   
-	5          0.078173    ((cos(x0) * 2.5000002) - 9.0713e-8) + (x0 * x0)   
-	6          0.131336            ((x0 * x0) + (cos(x0) * 1.5)) + cos(x0)   
-	7          0.354172  ((cos(x0) * 2.5000002) + ((x0 * x0) - -2.79815...   
-	8          0.017098  ((cos(x0) + ((x0 * x0) + -6.310302e-6)) + (cos...   
-	9          0.018022  ((cos(x0) + ((x0 * x0) + -4.9957e-7)) + (cos(x...   
-	10  &gt;&gt;&gt;&gt;   0.091161  ((x0 * x0) * -3.3020235e-8) + (cos(x0) + ((cos...   
-	11         0.071550  (x0 * (x0 * -3.3020235e-8)) + (cos(x0) + (((co...   
-	12         0.004855  (x0 * (x0 * -3.3020235e-8)) + (cos(x0) + (((co...   
-	13         0.019803  (cos(x0) + ((((cos(x0) * 0.4999999) + (cos(x0)...   
+	5          0.070539      ((cos(x0) * 2.5) + -1.1920929e-7) + (x0 * x0)   
+	6          0.146603            cos(x0) + ((x0 * x0) + (cos(x0) * 1.5))   
+	7   &gt;&gt;&gt;&gt;   0.329479  ((cos(x0) * 2.5000002) + ((x0 * x0) - 0.291143...   
+	8          0.072355  (cos(x0) * 1.674638) + (((cos(x0) * 0.8253621)...   
+	9          0.015386  ((cos(x0) * 1.674638) + 2.8451442e-8) + ((x0 *...   
+	10         0.015874  (cos(x0) * 1.674638) + ((x0 * x0) + ((cos(x0) ...   
+	11         0.016395  ((x0 * x0) + ((cos(x0) * 0.8253621) + (-6.6553...   
 	
 	            loss  complexity  
 	0   1.313242e+00           1  
 	1   5.234174e-01           4  
-	2   4.736068e-01           6  
+	2   2.046035e-01           6  
 	3   1.898265e-01           7  
 	4   8.640200e-14           8  
-	5   7.389644e-14          10  
+	5   7.503332e-14          10  
 	6   6.480150e-14          11  
-	7   4.547474e-14          12  
-	8   4.320100e-14          15  
-	9   4.092726e-14          18  
-	10  3.410605e-14          20  
-	11  2.955858e-14          22  
-	12  2.899014e-14          26  
-	13  2.842171e-14          27  
+	7   4.661160e-14          12  
+	8   3.751666e-14          15  
+	9   3.637979e-14          17  
+	10  3.524292e-14          19  
+	11  3.410605e-14          21  
 ]
 </pre></div>
 </div>
@@ -1307,19 +1306,19 @@ Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64
       <th>1</th>
       <td>4</td>
       <td>5.234174e-01</td>
-      <td>3.1889348 - cos(x0)</td>
+      <td>3.1888695 - cos(x0)</td>
     </tr>
     <tr>
       <th>2</th>
       <td>6</td>
-      <td>4.736068e-01</td>
-      <td>(cos(x0) * -1.3219993) + 3.2006881</td>
+      <td>2.046035e-01</td>
+      <td>-5.6560574 / (-2.03408 - cos(x0))</td>
     </tr>
     <tr>
       <th>3</th>
       <td>7</td>
       <td>1.898265e-01</td>
-      <td>(x0 * (x0 * 0.3872396)) + 1.9670619</td>
+      <td>(x0 * (x0 * 0.38724235)) + 1.9670482</td>
     </tr>
     <tr>
       <th>4</th>
@@ -1330,56 +1329,44 @@ Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64
     <tr>
       <th>5</th>
       <td>10</td>
-      <td>7.389644e-14</td>
-      <td>((cos(x0) * 2.5000002) - 9.0713e-8) + (x0 * x0)</td>
+      <td>7.503332e-14</td>
+      <td>((cos(x0) * 2.5) + -1.1920929e-7) + (x0 * x0)</td>
     </tr>
     <tr>
       <th>6</th>
       <td>11</td>
       <td>6.480150e-14</td>
-      <td>((x0 * x0) + (cos(x0) * 1.5)) + cos(x0)</td>
+      <td>cos(x0) + ((x0 * x0) + (cos(x0) * 1.5))</td>
     </tr>
     <tr>
       <th>7</th>
       <td>12</td>
-      <td>4.547474e-14</td>
-      <td>((cos(x0) * 2.5000002) + ((x0 * x0) - -2.79815...</td>
+      <td>4.661160e-14</td>
+      <td>((cos(x0) * 2.5000002) + ((x0 * x0) - 0.291143...</td>
     </tr>
     <tr>
       <th>8</th>
       <td>15</td>
-      <td>4.320100e-14</td>
-      <td>((cos(x0) + ((x0 * x0) + -6.310302e-6)) + (cos...</td>
+      <td>3.751666e-14</td>
+      <td>(cos(x0) * 1.674638) + (((cos(x0) * 0.8253621)...</td>
     </tr>
     <tr>
       <th>9</th>
-      <td>18</td>
-      <td>4.092726e-14</td>
-      <td>((cos(x0) + ((x0 * x0) + -4.9957e-7)) + (cos(x...</td>
+      <td>17</td>
+      <td>3.637979e-14</td>
+      <td>((cos(x0) * 1.674638) + 2.8451442e-8) + ((x0 *...</td>
     </tr>
     <tr>
       <th>10</th>
-      <td>20</td>
-      <td>3.410605e-14</td>
-      <td>((x0 * x0) * -3.3020235e-8) + (cos(x0) + ((cos...</td>
+      <td>19</td>
+      <td>3.524292e-14</td>
+      <td>(cos(x0) * 1.674638) + ((x0 * x0) + ((cos(x0) ...</td>
     </tr>
     <tr>
       <th>11</th>
-      <td>22</td>
-      <td>2.955858e-14</td>
-      <td>(x0 * (x0 * -3.3020235e-8)) + (cos(x0) + (((co...</td>
-    </tr>
-    <tr>
-      <th>12</th>
-      <td>26</td>
-      <td>2.899014e-14</td>
-      <td>(x0 * (x0 * -3.3020235e-8)) + (cos(x0) + (((co...</td>
-    </tr>
-    <tr>
-      <th>13</th>
-      <td>27</td>
-      <td>2.842171e-14</td>
-      <td>(cos(x0) + ((((cos(x0) * 0.4999999) + (cos(x0)...</td>
+      <td>21</td>
+      <td>3.410605e-14</td>
+      <td>((x0 * x0) + ((cos(x0) * 0.8253621) + (-6.6553...</td>
     </tr>
   </tbody>
 </table>
@@ -1394,7 +1381,7 @@ Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64
 </div>
 <div class="cell_output docutils container">
 <div class="output text_latex math notranslate nohighlight">
-\[\displaystyle x_{0} x_{0} \left(-3.3020235 \cdot 10^{-8}\right) + x_{0} x_{0} + \cos{\left(x_{0} \right)} 0.4999999 + \cos{\left(x_{0} \right)} + \cos{\left(x_{0} \right)}\]</div>
+\[\displaystyle x_{0} x_{0} + \cos{\left(x_{0} \right)} 2.5000002 - 0.29114398 + 0.2911439\]</div>
 </div>
 </div>
 <div class="cell docutils container">
@@ -1406,11 +1393,11 @@ Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(x0 * (x0 * 0.3872396)) + 1.9670619
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(x0 * (x0 * 0.38724235)) + 1.9670482
 </pre></div>
 </div>
 <div class="output text_latex math notranslate nohighlight">
-\[\displaystyle x_{0} x_{0} \cdot 0.3872396 + 1.9670619\]</div>
+\[\displaystyle x_{0} x_{0} \cdot 0.38724235 + 1.9670482\]</div>
 </div>
 </div>
 <p>You can also pick a formula by its <strong>complexity</strong> (number of nodes) instead of its row:</p>
@@ -1459,32 +1446,40 @@ Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64
 <span class=" -Color -Color-Bold">Complexity</span>  <span class=" -Color -Color-Bold">Loss</span>       <span class=" -Color -Color-Bold">Score</span>      <span class=" -Color -Color-Bold">Equation</span>
 1           7.357e+01  0.000e+00  y = x₀
 3           4.387e+00  1.410e+00  y = x₀ * 2.8444
-4           2.109e-05  1.225e+01  y = sqrt(x₀) * x₀
-6           1.817e-05  7.466e-02  y = (sqrt(x₀) * x₀) * 1.0001
-8           1.816e-05  6.938e-05  y = ((sqrt(x₀) * x₀) * 0.76703) / 0.76693
-10          1.816e-05  4.125e-05  y = (((sqrt(x₀) / 0.76295) / 0.94457) * x₀) * 0.72075
-12          1.816e-05  5.523e-05  y = ((((sqrt(x₀) * x₀) / 1.1597) * 0.91546) * 1.4693) / 1....
-                                      1597
-14          1.816e-05  4.974e-05  y = (((((x₀ * sqrt(x₀)) * 1.4695) / 1.1599) / 1.267) * 1.1...
-                                      599) / 1.1597
-16          1.816e-05  4.909e-05  y = (((0.24824 * (x₀ * ((sqrt(x₀) / 0.76295) / 0.94457))) ...
-                                      / 1.2844) / 0.73402) * 2.7373
-18          1.816e-05  3.702e-05  y = ((((((1.4695 * (sqrt(x₀) * x₀)) / 1.1599) / 1.267) / 1...
-                                      .1597) * 0.91546) * 1.4693) / 1.1597
-22          1.815e-05  1.358e-05  y = x₀ / (sqrt(x₀ / 1.4825) / ((sqrt(x₀) / ((x₀ / 1.5624) ...
-                                      / ((sqrt(x₀) * x₀) * 0.8211))) / 1.5618))
-26          1.815e-05  7.675e-05  y = (sqrt(x₀) * sqrt(x₀)) / (sqrt(x₀ / 1.4825) / ((sqrt(x₀...
-                                      ) / ((x₀ / 1.5624) / ((sqrt(x₀) * x₀) * 0.8211))) / 1.5618...
-                                      ))
-30          1.814e-05  9.965e-05  y = (sqrt(x₀) * sqrt(x₀)) / (sqrt(x₀ / 2.0279) / ((sqrt(x₀...
-                                      ) / ((x₀ / 1.5712) / (((sqrt(x₀) * sqrt(x₀)) * sqrt(x₀)) *...
-                                       1.7259))) / 3.8612))
+4           2.109e-05  1.225e+01  y = x₀ * sqrt(x₀)
+6           1.817e-05  7.469e-02  y = sqrt(x₀) * (x₀ * 1.0001)
+8           1.817e-05  5.960e-08  y = ((x₀ * 1.0002) * sqrt(x₀)) / 1
+10          1.816e-05  1.179e-04  y = sqrt(x₀) * ((sqrt(x₀) * sqrt(x₀)) * 1.0001)
+12          1.816e-05  1.979e-05  y = (sqrt(x₀) * (sqrt(x₀) * 0.99975)) * sqrt(x₀ * 1.0008)
+14          1.816e-05  1.529e-05  y = sqrt(x₀) * (sqrt((sqrt(x₀) * sqrt(x₀)) * 1.0003) * sqr...
+                                      t(x₀))
+15          1.816e-05  1.569e-04  y = (sqrt(x₀) * 1.0001) * (sqrt(sqrt(x₀)) * (sqrt(x₀) * sq...
+                                      rt(sqrt(x₀))))
+16          1.157e-05  4.503e-01  y = sqrt(x₀ * sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(x₀ *...
+                                       0.12324))))))))) * x₀
+17          4.899e-06  8.597e-01  y = sqrt(x₀ * sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt...
+                                      (x₀ * 0.13177)))))))))) * x₀
+18          4.898e-06  3.553e-04  y = (sqrt(x₀) * x₀) * sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(s...
+                                      qrt(sqrt(sqrt(x₀ * 0.13178))))))))))
+21          4.897e-06  1.542e-05  y = sqrt(x₀ * sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt...
+                                      (x₀ * 0.13177)))))))))) * (sqrt(x₀) * sqrt(x₀))
+22          4.700e-06  4.121e-02  y = (sqrt(x₀) * x₀) * sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(s...
+                                      qrt(sqrt(sqrt((x₀ * sqrt(sqrt(x₀))) * 0.076799))))))))))
+23          4.643e-06  1.218e-02  y = (sqrt(x₀) * x₀) * sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(s...
+                                      qrt(sqrt(sqrt((sqrt(sqrt(sqrt(x₀))) * 0.10055) * x₀)))))))...
+                                      )))
+28          4.634e-06  3.932e-04  y = sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(x₀ *...
+                                       (sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(x₀))) * x₀))) * 0.097301))...
+                                      ))))))))) * (sqrt(x₀) * x₀)
+29          4.628e-06  1.193e-03  y = sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(sqrt(x₀ *...
+                                       (sqrt(sqrt(sqrt(sqrt(sqrt(x₀)) * (x₀ * 0.7808)))) * 0.097...
+                                      119))))))))))) * (sqrt(x₀) * x₀)
 ───────────────────────────────────────────────────────────────────────────────────────────────────
-  - outputs/20261203_195313_lFWRCA/hall_of_fame.csv
+  - outputs/20261205_211803_hulYHG/hall_of_fame.csv
 </pre></div>
 </div>
 <div class="output text_latex math notranslate nohighlight">
-\[\displaystyle x_{0}^{\frac{3}{2}}\]</div>
+\[\displaystyle 0.998022782554906 x_{0} \sqrt{x_{0}^{\frac{513}{512}}}\]</div>
 </div>
 </div>
 <div class="cell docutils container">
@@ -1496,7 +1491,7 @@ Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64
 </div>
 <div class="cell_output docutils container">
 <div class="output text_latex math notranslate nohighlight">
-\[\displaystyle 1.00013052106722 x_{0}^{\frac{3}{2}}\]</div>
+\[\displaystyle 1.00013179472821 x_{0}^{\frac{3}{2}}\]</div>
 </div>
 </div>
 <p><span class="math notranslate nohighlight">\(x_0\sqrt{x_0}\)</span> is <span class="math notranslate nohighlight">\(a^{3/2}\)</span>.</p>
@@ -1591,6 +1586,15 @@ Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">Optimization in Several Variables</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="pysr_choosing_models.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">PySR, part 2: choosing a formula and extrapolating</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>

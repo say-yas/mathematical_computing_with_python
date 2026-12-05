@@ -339,6 +339,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Model discovery</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="pysr_basics.html">Discovering formulas with PySR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysr_choosing_models.html">PySR, part 2: choosing a formula and extrapolating</a></li>
 </ul>
 
     </div>
@@ -788,7 +789,7 @@ It looks at large inputs and ignores constant factors.</p>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[    100     464    2154   10000   46415  215443 1000000]
 </pre></div>
 </div>
-<img alt="../_images/f456c1907aecc3959ff64661b311fab4755a09bc5f17f6686b9c1bfcbf14218f.png" src="../_images/f456c1907aecc3959ff64661b311fab4755a09bc5f17f6686b9c1bfcbf14218f.png" />
+<img alt="../_images/0d0cc6fef5b022a1ba64a333e50f5cd141082aa5f8f69fe78e9a11f6a7057f05.png" src="../_images/0d0cc6fef5b022a1ba64a333e50f5cd141082aa5f8f69fe78e9a11f6a7057f05.png" />
 </div>
 </div>
 <p>The slopes come out close to <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(2\)</span>, which <strong>agrees</strong> with the predictions. Two things to keep in mind:</p>
@@ -856,10 +857,10 @@ slope for large n: 1.9777525854559215
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>slope: 0.6893874437986317   growth factor b = e^slope: 1.992494644399122
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>slope: 0.6893358382237702   growth factor b = e^slope: 1.992391823220685
 </pre></div>
 </div>
-<img alt="../_images/23a86089c3317048d4f6311b8c5c7fb6375982d1cbf0bf428990bce17ea351bb.png" src="../_images/23a86089c3317048d4f6311b8c5c7fb6375982d1cbf0bf428990bce17ea351bb.png" />
+<img alt="../_images/a120a14355206edb43e10500900853ec07b330d80f53d7154c1532bb8aa35346.png" src="../_images/a120a14355206edb43e10500900853ec07b330d80f53d7154c1532bb8aa35346.png" />
 </div>
 </div>
 </section>
@@ -970,7 +971,7 @@ quadratic: 1.9999999999999998
 sublinear: nan
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/tmp/ipykernel_2297/2372519777.py:4: RuntimeWarning: divide by zero encountered in log
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/tmp/ipykernel_2293/2372519777.py:4: RuntimeWarning: divide by zero encountered in log
   y = np.log(np.abs(np.diff(np.log(eps))))
 </pre></div>
 </div>
@@ -1159,11 +1160,11 @@ has_duplicate_sorted([3, 1, 4, 5]) = False    (expected: False)
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>slope nested: 2.1644801290674645
-slope sorted: 1.2489499791158363
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>slope nested: 2.080644934953297
+slope sorted: 1.1796077138774692
 </pre></div>
 </div>
-<img alt="../_images/a7fbd9c5faa31a9e8fc677f5bf1abf74cf75e71fbf18603964b7cccef1e98a40.png" src="../_images/a7fbd9c5faa31a9e8fc677f5bf1abf74cf75e71fbf18603964b7cccef1e98a40.png" />
+<img alt="../_images/e31bed628ddbded1953ab977fa4f9b449f94cc13a52a4b32954b2d1dcbd8c087.png" src="../_images/e31bed628ddbded1953ab977fa4f9b449f94cc13a52a4b32954b2d1dcbd8c087.png" />
 </div>
 </div>
 <p><strong>Questions:</strong></p>
