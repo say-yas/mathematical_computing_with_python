@@ -65,3 +65,4 @@ parts:
     chapters:
     - file: notebooks/pysr_basics
     - file: notebooks/pysr_choosing_models
+    - file: notebooks/pysr_constraints
