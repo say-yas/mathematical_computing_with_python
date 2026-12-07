@@ -68,6 +68,7 @@
     <script src="../_static/collapsible-captions.js?v=a30ef615"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="PySR: rules for the building blocks" href="pysr_constraints.html" />
     <link rel="prev" title="Discovering formulas with PySR" href="pysr_basics.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -339,6 +340,7 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="pysr_basics.html">Discovering formulas with PySR</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">PySR, part 2: choosing a formula and extrapolating</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysr_constraints.html">PySR: rules for the building blocks</a></li>
 </ul>
 
     </div>
@@ -618,7 +620,7 @@ Requirement already satisfied: sympy&lt;2.0.0,&gt;=1.14.0 in /opt/hostedtoolcach
 Requirement already satisfied: typing-extensions&lt;5.0.0,&gt;=4.0.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pysr) (4.16.0)
 Requirement already satisfied: juliapkg&lt;0.2,&gt;=0.1.26 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (0.1.28)
 Requirement already satisfied: filelock&lt;5.0,&gt;=3.16 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (4.3.3)
-Requirement already satisfied: semver&lt;4.0,&gt;=3.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (3.2.0)
+Requirement already satisfied: semver&lt;4.0,&gt;=3.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (3.2.1)
 Requirement already satisfied: tomli&lt;3.0,&gt;=2.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (2.5.0)
 Requirement already satisfied: tomlkit&lt;0.16,&gt;=0.13.3 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (0.15.3)
 Requirement already satisfied: python-dateutil&gt;=2.9.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pandas&lt;4.0.0,&gt;=0.21.0-&gt;pysr) (4.0.0)
@@ -642,6 +644,199 @@ Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pysr</span><span class="w"> </span><span class="kn">import</span> <span class="n">PySRRegressor</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[juliapkg] Found dependencies: /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/juliacall/juliapkg.json
+[juliapkg] Found dependencies: /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/juliapkg/juliapkg.json
+[juliapkg] Found dependencies: /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pysr/juliapkg.json
+[juliapkg] Locating Julia ^1.10.3
+[juliapkg] Querying Julia versions from https://julialang-s3.julialang.org/bin/versions.json
+[juliapkg] Using Julia 1.13.4 at /home/runner/.julia/environments/pyjuliapkg/pyjuliapkg/install/bin/julia
+[juliapkg] Finding libjulia and bindir:
+           | using Libdl
+           | print(abspath(Libdl.dlpath("libjulia")), '\0', Sys.BINDIR)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[juliapkg] Using Julia project at /home/runner/.julia/environments/pyjuliapkg
+[juliapkg] Writing Project.toml:
+           | [deps]
+           | PythonCall = "6099a3de-0909-46bc-b1f4-468b9a2dfc0d"
+           | OpenSSL_jll = "458c3c95-2e84-50aa-8efc-19380b2a3a95"
+           | SymbolicRegression = "8254be44-1295-4e6a-a16d-46603ac705cb"
+           | Serialization = "9e88b42a-f829-5b0c-bbe9-9e923198166b"
+           | 
+           | [compat]
+           | PythonCall = "=0.9.36"
+           | OpenSSL_jll = "3.0.0 - 3.5"
+           | SymbolicRegression = "~2.7.2"
+           | Serialization = "^1"
+           | 
+           | [preferences.SymbolicRegression]
+           | precompile_float64 = false
+[juliapkg] Installing packages:
+           | import Pkg
+           | Pkg.Registry.update()
+           | Pkg.add([
+           |   Pkg.PackageSpec(name="PythonCall", uuid="6099a3de-0909-46bc-b1f4-468b9a2dfc0d"),
+           |   Pkg.PackageSpec(name="OpenSSL_jll", uuid="458c3c95-2e84-50aa-8efc-19380b2a3a95"),
+           |   Pkg.PackageSpec(name="SymbolicRegression", uuid="8254be44-1295-4e6a-a16d-46603ac705cb"),
+           |   Pkg.PackageSpec(name="Serialization", uuid="9e88b42a-f829-5b0c-bbe9-9e923198166b"),
+           | ])
+           | Pkg.resolve()
+           | Pkg.precompile()
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">    Updating</span> registry at `~/.julia/registries/General.toml`
+<span class=" -Color -Color-Bold -Color-Bold-Green">   Resolving</span> package versions...
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">    Updating</span> `~/.julia/environments/pyjuliapkg/Project.toml`
+<span class=" -Color -Color-Yellow">⌅</span> [6099a3de] + PythonCall v0.9.36
+  [8254be44] + SymbolicRegression v2.7.2
+  [9e88b42a] ~ Serialization ⇒ v1.11.0
+  [458c3c95] ~ OpenSSL_jll ⇒ v3.5.8+0
+<span class=" -Color -Color-Bold -Color-Bold-Green">    Updating</span> `~/.julia/environments/pyjuliapkg/Manifest.toml`
+  [47edcb42] + ADTypes v1.24.0
+  [79e6a3ab] + Adapt v4.8.1
+  [66dad0bd] + AliasTables v1.1.3
+  [4fba245c] + ArrayInterface v7.31.0
+  [d360d2e6] + ChainRulesCore v1.26.10
+  [bbf7d656] + CommonSubexpressions v0.3.1
+  [34da2185] + Compat v4.18.1
+  [992eb4ea] + CondaPkg v0.2.38
+  [187b0558] + ConstructionBase v1.6.1
+  [9a962f9c] + DataAPI v1.16.0
+  [864edb3b] + DataStructures v0.19.7
+  [e2d170a0] + DataValueInterfaces v1.0.0
+  [163ba53b] + DiffResults v1.1.0
+  [b552c78f] + DiffRules v1.18.0
+  [a0c0ee7d] + DifferentiationInterface v0.7.22
+  [8d63f2c5] + DispatchDoctor v0.4.29
+  [ffbed154] + DocStringExtensions v0.10.2
+  [7317a516] + DynamicDiff v0.3.2
+<span class=" -Color -Color-Yellow">⌅</span> [a40a106e] + DynamicExpressions v2.13.0
+  [06fc5a27] + DynamicQuantities v1.14.0
+  [4e289a0a] + EnumX v1.0.7
+  [1a297f60] + FillArrays v1.19.0
+  [6a86dc24] + FiniteDiff v2.33.0
+  [f6369f11] + ForwardDiff v1.5.0
+  [85a1e053] + Interfaces v0.3.2
+  [3587e190] + InverseFunctions v0.1.18
+  [92d709cd] + IrrationalConstants v0.2.7
+  [82899510] + IteratorInterfaceExtensions v1.0.0
+  [692b3bcd] + JLLWrappers v1.8.0
+  [682c06a0] + JSON v1.13.4
+  [d3d80556] + LineSearches v7.8.2
+  [2ab3a3ac] + LogExpFunctions v1.0.6
+  [30fc2ffe] + LossFunctions v1.2.2
+  [e80e1ace] + MLJModelInterface v1.12.2
+  [1914dd2f] + MacroTools v0.5.17
+  [0b3b1443] + MicroMamba v0.1.15
+  [e1d29d7a] + Missings v1.2.1
+  [d41bc354] + NLSolversBase v8.0.1
+  [77ba4419] + NaNMath v1.1.5
+<span class=" -Color -Color-Yellow">⌅</span> [429524aa] + Optim v2.2.2
+  [bac558e1] + OrderedCollections v2.0.3
+  [69de0a69] + Parsers v3.0.6
+  [85a6dd25] + PositiveFactorizations v0.2.4
+  [aea7be01] + PrecompileTools v1.4.0
+  [21216c6a] + Preferences v1.6.1
+<span class=" -Color -Color-Yellow">⌅</span> [92933f4c] + ProgressMeter v1.11.0
+  [43287f4e] + PtrArrays v1.4.0
+<span class=" -Color -Color-Yellow">⌅</span> [6099a3de] + PythonCall v0.9.36
+  [189a3867] + Reexport v1.2.2
+  [30f210dd] + ScientificTypesBase v3.1.0
+  [6c6a2e73] + Scratch v1.3.0
+  [efcf1570] + Setfield v1.2.0
+  [a2af1166] + SortingAlgorithms v1.2.3
+  [276daf66] + SpecialFunctions v2.9.2
+  [1e83bf80] + StaticArraysCore v1.4.5
+  [64bff920] + StatisticalTraits v4.0.0
+  [10745b16] + Statistics v1.11.5
+  [82ae8749] + StatsAPI v1.8.0
+  [2913bbd2] + StatsBase v0.34.14
+  [ec057cc2] + StructUtils v2.12.1
+  [8254be44] + SymbolicRegression v2.7.2
+  [3783bdb8] + TableTraits v1.0.1
+  [bd369af6] + Tables v1.14.0
+  [1c621080] + TestItems v1.1.0
+  [410a4b4d] + Tricks v0.1.13
+  [e17b2a0c] + UnsafePointers v1.0.0
+  [efe28fd5] + OpenSpecFun_jll v0.5.6+0
+  [f8abcde7] + micromamba_jll v2.3.1+0
+  [4d7b5844] + pixi_jll v0.84.2+0
+  [0dad84c5] + ArgTools v1.1.2
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [8ba89e20] + Distributed v1.11.0
+  [f43a241f] + Downloads v1.7.0
+  [7b1f6079] + FileWatching v1.11.0
+  [9fa8497b] + Future v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+  [4af54fe1] + LazyArtifacts v1.11.0
+  [b27032c2] + LibCURL v1.0.0
+  [76f85450] + LibGit2 v1.11.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] + LinearAlgebra v1.13.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [ca575930] + NetworkOptions v1.3.0
+  [44cfe95a] + Pkg v1.13.0
+  [de0858da] + Printf v1.11.0
+  [3fa0cd96] + REPL v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v1.0.0
+  [9e88b42a] ~ Serialization ⇒ v1.11.0
+  [6462fe0b] + Sockets v1.11.0
+  [2f01184e] + SparseArrays v1.13.0
+  [f489334b] + StyledStrings v1.11.0
+  [fa267f1f] + TOML v1.0.3
+  [a4e569a6] + Tar v1.10.0
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.5.5+2
+  [deac9b47] + LibCURL_jll v8.22.0+0
+  [e37daf67] + LibGit2_jll v1.9.7+0
+  [29816b5a] + LibSSH2_jll v1.11.104+0
+  [14a3606d] + MozillaCACerts_jll v2026.11.5
+  [4536629a] + OpenBLAS_jll v0.3.30+1
+  [05823500] + OpenLibm_jll v0.8.7+0
+  [458c3c95] ~ OpenSSL_jll ⇒ v3.5.8+0
+  [efcefdf7] + PCRE2_jll v10.47.0+0
+  [bea87d4a] + SuiteSparse_jll v7.10.1+0
+  [83775a58] + Zlib_jll v1.3.2+0
+  [3161d3a3] + Zstd_jll v1.5.7+1
+  [8e850b90] + libblastrampoline_jll v5.15.0+0
+  [8e850ede] + nghttp2_jll v1.70.0+0
+  [3f19e933] + p7zip_jll v17.8.5+0
+<span class=" -Color -Color-Bold -Color-Bold-Cyan">        Info</span> Packages marked with <span class=" -Color -Color-Yellow">⌅</span> have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">Precompiling</span> packages...
+<span class=" -Color -Color-Bold -Color-Bold-Yellow">┌ Warning: </span>attempting to remove probably stale pidfile
+<span class=" -Color -Color-Bold -Color-Bold-Yellow">│ </span>  path = "/home/runner/.julia/compiled/v1.13/SymbolicRegression/X2eIS_5ShAj.ji.pidfile"
+<span class=" -Color -Color-Bold -Color-Bold-Yellow">└ </span>@ FileWatching.Pidfile ~/.julia/environments/pyjuliapkg/pyjuliapkg/install/share/julia/stdlib/v1.13/FileWatching/src/pidfile.jl:251
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  61.1 s<span class=" -Color -Color-Green">  ✓ </span>SymbolicRegression
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.1 s<span class=" -Color -Color-Green">  ✓ </span>SymbolicRegression → SymbolicRegressionTablesExt
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.7 s<span class=" -Color -Color-Green">  ✓ </span>SymbolicRegression → SymbolicRegressionJSONExt
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  16.7 s<span class=" -Color -Color-Green">  ✓ </span>SymbolicRegression → SymbolicRegressionPythonCallExt
+  4 dependencies successfully precompiled in 78 seconds. 136 already precompiled.
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Cyan">     Project</span> No packages added to or removed from `~/.julia/environments/pyjuliapkg/Project.toml`
+<span class=" -Color -Color-Bold -Color-Bold-Cyan">    Manifest</span> No packages added to or removed from `~/.julia/environments/pyjuliapkg/Manifest.toml`
 </pre></div>
 </div>
 </div>
@@ -696,34 +891,36 @@ PySR has no “power 1.5” block, but <span class="math notranslate nohighlight
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Started!
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Expressions evaluated per second: 5.140e+05
-Progress: 81 / 100 total iterations (81.355%)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Expressions evaluated per second: 3.830e+05
+Progress: 61 / 100 total iterations (61.710%)
 ════════════════════════════════════════════════════════════════════════════════════════════════════
-───────────────────────────────────────────────────────────────────────────────────────────────────
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>───────────────────────────────────────────────────────────────────────────────────────────────────
 <span class=" -Color -Color-Bold">Complexity</span>  <span class=" -Color -Color-Bold">Loss</span>       <span class=" -Color -Color-Bold">Score</span>      <span class=" -Color -Color-Bold">Equation</span>
 1           1.122e+01  0.000e+00  y = x
-3           2.664e+00  7.191e-01  y = x * 2.0108
-4           1.896e+00  3.400e-01  y = x * sqrt(x)
-6           1.700e+00  5.457e-02  y = (x - sin(x)) / 0.53294
-7           1.504e+00  1.226e-01  y = ((x * 0.45178) * x) - -1.058
-8           5.646e-01  9.796e-01  y = (x + sin(x * 1.9338)) * 1.9144
-9           2.397e-01  8.565e-01  y = sqrt(x) * (sin(x / 0.50002) + x)
-10          1.415e-01  5.269e-01  y = ((sin(x * 1.9491) + x) + -0.56818) * 2.2752
-11          1.352e-13  2.768e+01  y = (sin(x / 0.5) / 0.5) + (x * sqrt(x))
-15          1.240e-13  2.170e-02  y = (((sin(x / 0.5) / 0.5) + -0.55693) + (x * sqrt(x))) - ...
-                                      -0.55693
-17          1.239e-13  3.943e-04  y = (((sqrt(x) * x) + 0) + ((sin(x / 0.5) / 0.5) + -0.5569...
-                                      3)) - -0.55693
-18          1.068e-13  1.485e-01  y = (x * sqrt(x)) + (sin(x / 0.5) + (x + (sin(x / 0.5) - x...
-                                      )))
-20          1.050e-13  8.505e-03  y = ((((x * sqrt(x)) + (sin(x + x) - x)) + sin(x + x)) + 1...
-                                      .5309e-08) + x
-22          9.970e-14  2.571e-02  y = (((sin(x / 0.5) - x) + (sqrt(x) * x)) + ((sin(x / 0.5)...
-                                       - x) + x)) + x
-24          9.593e-14  1.929e-02  y = ((x * sqrt(x)) - x) + (((((sin(x / 0.5) - x) + x) + si...
-                                      n(x / 0.5)) + 1.5309e-08) + x)
-28          9.024e-14  1.527e-02  y = ((x * sqrt(x)) - x) + (x + (((((x + (sin(x / 0.5) - x)...
-                                      ) + x) - x) + sin(x / 0.5)) + 1.5309e-08))
+3           2.664e+00  7.191e-01  y = x / 0.49728
+4           1.896e+00  3.400e-01  y = sqrt(x) * x
+6           1.700e+00  5.457e-02  y = (x - sin(x)) / 0.53291
+7           1.504e+00  1.226e-01  y = (x * (x * 0.45179)) + 1.0579
+8           5.646e-01  9.796e-01  y = (sin(x / 0.51715) + x) / 0.52238
+9           2.397e-01  8.565e-01  y = sqrt(x) * (sin(x + x) + x)
+10          1.415e-01  5.269e-01  y = ((sin(x / 0.51308) + x) + -0.56779) / 0.43962
+11          5.496e-02  9.460e-01  y = ((x + sin(x + x)) / 0.53477) - sin(x)
+12          1.151e-02  1.563e+00  y = ((x - 0.56234) + sin((x / 0.55061) - -0.45097)) / 0.44...
+                                      318
+14          1.440e-13  1.255e+01  y = (sin(x + x) + sin(x + x)) + (sqrt(x) * x)
+16          9.042e-14  2.327e-01  y = (sin(x + x) + sin(x + x)) + sqrt((x * x) * x)
+18          8.414e-14  3.596e-02  y = sqrt((x * x) * x) + (sin(x + x) + (sin(x + x) + 1.4918...
+                                      e-08))
+20          6.652e-14  1.175e-01  y = (sqrt((x * x) * x) - x) + ((x + sin(x + x)) + sin(x + ...
+                                      x))
+22          6.346e-14  2.348e-02  y = ((x + sin(x + x)) + sin(x + x)) + ((sqrt(x * (x * x)) ...
+                                      - x) + 6.3331e-08)
+24          5.309e-14  8.921e-02  y = ((((sin(x + x) + -7.3261e-08) + (x + sin(x + x))) - x)...
+                                       + 4.4618e-08) + sqrt((x * x) * x)
+26          5.166e-14  1.371e-02  y = (((((sin(x + x) + -7.3261e-08) + (x + sin(x + x))) + -...
+                                      5.1666e-08) - x) + 4.4618e-08) + sqrt((x * x) * x)
 ───────────────────────────────────────────────────────────────────────────────────────────────────
 ════════════════════════════════════════════════════════════════════════════════════════════════════
 </pre></div>
@@ -735,56 +932,51 @@ Progress: 81 / 100 total iterations (81.355%)
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>───────────────────────────────────────────────────────────────────────────────────────────────────
 <span class=" -Color -Color-Bold">Complexity</span>  <span class=" -Color -Color-Bold">Loss</span>       <span class=" -Color -Color-Bold">Score</span>      <span class=" -Color -Color-Bold">Equation</span>
 1           1.122e+01  0.000e+00  y = x
-3           2.664e+00  7.191e-01  y = x * 2.0108
-4           1.896e+00  3.400e-01  y = x * sqrt(x)
-6           1.700e+00  5.457e-02  y = (x - sin(x)) / 0.53294
-7           1.504e+00  1.226e-01  y = ((x * 0.45178) * x) - -1.058
-8           5.646e-01  9.796e-01  y = (x + sin(x * 1.9338)) * 1.9144
-9           2.397e-01  8.565e-01  y = (x + sin(x * 1.9999)) * sqrt(x)
-10          1.415e-01  5.269e-01  y = ((sin(x * 1.9491) + x) + -0.56818) * 2.2752
-11          1.352e-13  2.768e+01  y = (sin(x / 0.5) / 0.5) + (x * sqrt(x))
-15          1.240e-13  2.170e-02  y = (((sin(x / 0.5) / 0.5) + -0.55693) + (x * sqrt(x))) - ...
-                                      -0.55693
-17          1.239e-13  3.943e-04  y = (((sqrt(x) * x) + 0) + ((sin(x / 0.5) / 0.5) + -0.5569...
-                                      3)) - -0.55693
-18          1.068e-13  1.485e-01  y = (x * sqrt(x)) + (sin(x / 0.5) + (x + (sin(x / 0.5) - x...
-                                      )))
-20          1.050e-13  8.505e-03  y = ((sin(x + x) + ((x * sqrt(x)) + (sin(x + x) - x))) + 1...
-                                      .5178e-08) + x
-22          9.970e-14  2.571e-02  y = (((sin(x / 0.5) - x) + (sqrt(x) * x)) + ((sin(x / 0.5)...
-                                       - x) + x)) + x
-24          9.593e-14  1.929e-02  y = ((x * sqrt(x)) - x) + (((((sin(x / 0.5) - x) + x) + si...
-                                      n(x / 0.5)) + 1.5309e-08) + x)
-26          9.587e-14  2.875e-04  y = ((x * sqrt(x)) - x) + ((x + 1.5309e-08) + ((((sin(x / ...
-                                      0.5) - x) + x) + sin(x / 0.5)) + 1.5309e-08))
-28          9.024e-14  3.027e-02  y = ((x * sqrt(x)) - x) + (x + (((((x + (sin(x / 0.5) - x)...
-                                      ) + x) - x) + sin(x / 0.5)) + 1.0192e-09))
-30          8.857e-14  9.326e-03  y = ((((((x + x) + (sin(x / 0.5) - x)) - x) + sin(x / 0.5)...
-                                      ) + 1.5309e-08) + x) + (((x * sqrt(x)) - x) + -1.3815e-08)
+3           2.664e+00  7.191e-01  y = x / 0.49728
+4           1.896e+00  3.400e-01  y = sqrt(x) * x
+6           1.700e+00  5.457e-02  y = (x - sin(x)) / 0.53291
+7           1.504e+00  1.226e-01  y = (x * (x * 0.45179)) + 1.0579
+8           5.646e-01  9.796e-01  y = (sin(x / 0.51711) + x) / 0.52241
+9           2.397e-01  8.565e-01  y = sqrt(x) * (x + sin(x * 1.9999))
+10          1.415e-01  5.269e-01  y = ((sin(x / 0.51308) + x) + -0.56779) / 0.43962
+11          1.353e-13  2.768e+01  y = (sin(x + x) * 2) + (x * sqrt(x))
+13          9.042e-14  2.017e-01  y = sqrt(x * (x * x)) + (sin(x + x) * 2)
+15          8.419e-14  3.567e-02  y = ((sin(x + x) - -1.4952e-08) * 2) + sqrt((x * x) * x)
+17          8.417e-14  1.359e-04  y = (((sin(x + x) - -1.4944e-08) * 2) + sqrt(x * (x * x)))...
+                                       - 1.7177e-08
+18          8.399e-14  2.158e-03  y = sqrt((x * x) * x) + (sin(x + x) + (sin(x + x) + 2.4058...
+                                      e-10))
+20          6.652e-14  1.166e-01  y = (sqrt((x * x) * x) - x) + ((x + sin(x + x)) + sin(x + ...
+                                      x))
+22          6.346e-14  2.348e-02  y = ((x + sin(x + x)) + sin(x + x)) + ((sqrt(x * (x * x)) ...
+                                      - x) + 6.3331e-08)
+24          5.309e-14  8.921e-02  y = ((((sin(x + x) + -7.3261e-08) + (x + sin(x + x))) - x)...
+                                       + 4.4618e-08) + sqrt((x * x) * x)
+26          5.166e-14  1.371e-02  y = (((((sin(x + x) + -7.3261e-08) + (x + sin(x + x))) + -...
+                                      5.1666e-08) - x) + 4.4618e-08) + sqrt((x * x) * x)
 ───────────────────────────────────────────────────────────────────────────────────────────────────
-  - outputs/20261205_211810_4KTRjP/hall_of_fame.csv
+  - outputs/20261207_154502_UhZKo9/hall_of_fame.csv
 </pre></div>
 </div>
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PySRRegressor.equations_ = [
 	    pick      score                                           equation  \
 	0          0.000000                                                  x   
-	1          0.719096                                        x * 2.01085   
-	2          0.340002                                        x * sqrt(x)   
-	3          0.054569                           (x - sin(x)) / 0.5329425   
-	4          0.122629                 ((x * 0.4517805) * x) - -1.0580033   
-	5          0.979619               (x + sin(x * 1.9338325)) * 1.9143757   
-	6          0.856477                 (x + sin(x * 1.9999108)) * sqrt(x)   
-	7          0.526943  ((sin(x * 1.9490615) + x) + -0.5681822) * 2.27...   
-	8         27.676941        (sin(x / 0.5) / 0.49999997) + (x * sqrt(x))   
-	9          0.021696  (((sin(x / 0.5) / 0.5) + -0.55692655) + (x * s...   
-	10         0.000394  (((sqrt(x) * x) + 0.0) + ((sin(x / 0.5) / 0.5)...   
-	11  &gt;&gt;&gt;&gt;   0.148549  (x * sqrt(x)) + (sin(x / 0.5) + (x + (sin(x / ...   
-	12         0.008505  ((sin(x + x) + ((x * sqrt(x)) + (sin(x + x) - ...   
-	13         0.025709  (((sin(x / 0.5) - x) + (sqrt(x) * x)) + ((sin(...   
-	14         0.019286  ((x * sqrt(x)) - x) + (((((sin(x / 0.5) - x) +...   
-	15         0.000287  ((x * sqrt(x)) - x) + ((x + 1.5308615e-8) + ((...   
-	16         0.030269  ((x * sqrt(x)) - x) + (x + (((((x + (sin(x / 0...   
-	17         0.009326  ((((((x + x) + (sin(x / 0.5) - x)) - x) + sin(...   
+	1          0.719096                                      x / 0.4972789   
+	2          0.340002                                        sqrt(x) * x   
+	3          0.054569                          (x - sin(x)) / 0.53290516   
+	4          0.122629                   (x * (x * 0.451786)) + 1.0579236   
+	5          0.979618              (sin(x / 0.5171119) + x) / 0.52241194   
+	6          0.856478                 sqrt(x) * (x + sin(x * 1.9999118))   
+	7          0.526937  ((sin(x / 0.51308495) + x) + -0.5677878) / 0.4...   
+	8         27.675896           (sin(x + x) * 1.9999999) + (x * sqrt(x))   
+	9          0.201659             sqrt(x * (x * x)) + (sin(x + x) * 2.0)   
+	10         0.035673  ((sin(x + x) - -1.4952168e-8) * 2.0) + sqrt((x...   
+	11         0.000136  (((sin(x + x) - -1.4944277e-8) * 2.0) + sqrt(x...   
+	12         0.002158  sqrt((x * x) * x) + (sin(x + x) + (sin(x + x) ...   
+	13  &gt;&gt;&gt;&gt;   0.116607  (sqrt((x * x) * x) - x) + ((x + sin(x + x)) + ...   
+	14         0.023475  ((x + sin(x + x)) + sin(x + x)) + ((sqrt(x * (...   
+	15         0.089206  ((((sin(x + x) + -7.326143e-8) + (x + sin(x + ...   
+	16         0.013708  (((((sin(x + x) + -7.326143e-8) + (x + sin(x +...   
 	
 	            loss  complexity  
 	0   1.122179e+01           1  
@@ -792,19 +984,18 @@ Progress: 81 / 100 total iterations (81.355%)
 	2   1.895845e+00           4  
 	3   1.699828e+00           6  
 	4   1.503654e+00           7  
-	5   5.645533e-01           8  
+	5   5.645536e-01           8  
 	6   2.397406e-01           9  
-	7   1.415446e-01          10  
-	8   1.351919e-13          11  
-	9   1.239542e-13          15  
-	10  1.238565e-13          17  
-	11  1.067590e-13          18  
-	12  1.049583e-13          20  
-	13  9.969803e-14          22  
-	14  9.592561e-14          24  
-	15  9.587047e-14          26  
-	16  9.023893e-14          28  
-	17  8.857139e-14          30  
+	7   1.415454e-01          10  
+	8   1.353340e-13          11  
+	9   9.041657e-14          13  
+	10  8.419049e-14          15  
+	11  8.416762e-14          17  
+	12  8.398615e-14          18  
+	13  6.651568e-14          20  
+	14  6.346493e-14          22  
+	15  5.309463e-14          24  
+	16  5.165878e-14          26  
 ]
 </pre></div>
 </div>
@@ -864,119 +1055,112 @@ A big score means “a few extra nodes bought a much better fit”.</p></li>
       <td>3</td>
       <td>2.663568e+00</td>
       <td>0.719096</td>
-      <td>x * 2.01085</td>
+      <td>x / 0.4972789</td>
     </tr>
     <tr>
       <th>2</th>
       <td>4</td>
       <td>1.895845e+00</td>
       <td>0.340002</td>
-      <td>x * sqrt(x)</td>
+      <td>sqrt(x) * x</td>
     </tr>
     <tr>
       <th>3</th>
       <td>6</td>
       <td>1.699828e+00</td>
       <td>0.054569</td>
-      <td>(x - sin(x)) / 0.5329425</td>
+      <td>(x - sin(x)) / 0.53290516</td>
     </tr>
     <tr>
       <th>4</th>
       <td>7</td>
       <td>1.503654e+00</td>
       <td>0.122629</td>
-      <td>((x * 0.4517805) * x) - -1.0580033</td>
+      <td>(x * (x * 0.451786)) + 1.0579236</td>
     </tr>
     <tr>
       <th>5</th>
       <td>8</td>
-      <td>5.645533e-01</td>
-      <td>0.979619</td>
-      <td>(x + sin(x * 1.9338325)) * 1.9143757</td>
+      <td>5.645536e-01</td>
+      <td>0.979618</td>
+      <td>(sin(x / 0.5171119) + x) / 0.52241194</td>
     </tr>
     <tr>
       <th>6</th>
       <td>9</td>
       <td>2.397406e-01</td>
-      <td>0.856477</td>
-      <td>(x + sin(x * 1.9999108)) * sqrt(x)</td>
+      <td>0.856478</td>
+      <td>sqrt(x) * (x + sin(x * 1.9999118))</td>
     </tr>
     <tr>
       <th>7</th>
       <td>10</td>
-      <td>1.415446e-01</td>
-      <td>0.526943</td>
-      <td>((sin(x * 1.9490615) + x) + -0.5681822) * 2.27...</td>
+      <td>1.415454e-01</td>
+      <td>0.526937</td>
+      <td>((sin(x / 0.51308495) + x) + -0.5677878) / 0.4...</td>
     </tr>
     <tr>
       <th>8</th>
       <td>11</td>
-      <td>1.351919e-13</td>
-      <td>27.676941</td>
-      <td>(sin(x / 0.5) / 0.49999997) + (x * sqrt(x))</td>
+      <td>1.353340e-13</td>
+      <td>27.675896</td>
+      <td>(sin(x + x) * 1.9999999) + (x * sqrt(x))</td>
     </tr>
     <tr>
       <th>9</th>
-      <td>15</td>
-      <td>1.239542e-13</td>
-      <td>0.021696</td>
-      <td>(((sin(x / 0.5) / 0.5) + -0.55692655) + (x * s...</td>
+      <td>13</td>
+      <td>9.041657e-14</td>
+      <td>0.201659</td>
+      <td>sqrt(x * (x * x)) + (sin(x + x) * 2.0)</td>
     </tr>
     <tr>
       <th>10</th>
-      <td>17</td>
-      <td>1.238565e-13</td>
-      <td>0.000394</td>
-      <td>(((sqrt(x) * x) + 0.0) + ((sin(x / 0.5) / 0.5)...</td>
+      <td>15</td>
+      <td>8.419049e-14</td>
+      <td>0.035673</td>
+      <td>((sin(x + x) - -1.4952168e-8) * 2.0) + sqrt((x...</td>
     </tr>
     <tr>
       <th>11</th>
-      <td>18</td>
-      <td>1.067590e-13</td>
-      <td>0.148549</td>
-      <td>(x * sqrt(x)) + (sin(x / 0.5) + (x + (sin(x / ...</td>
+      <td>17</td>
+      <td>8.416762e-14</td>
+      <td>0.000136</td>
+      <td>(((sin(x + x) - -1.4944277e-8) * 2.0) + sqrt(x...</td>
     </tr>
     <tr>
       <th>12</th>
-      <td>20</td>
-      <td>1.049583e-13</td>
-      <td>0.008505</td>
-      <td>((sin(x + x) + ((x * sqrt(x)) + (sin(x + x) - ...</td>
+      <td>18</td>
+      <td>8.398615e-14</td>
+      <td>0.002158</td>
+      <td>sqrt((x * x) * x) + (sin(x + x) + (sin(x + x) ...</td>
     </tr>
     <tr>
       <th>13</th>
-      <td>22</td>
-      <td>9.969803e-14</td>
-      <td>0.025709</td>
-      <td>(((sin(x / 0.5) - x) + (sqrt(x) * x)) + ((sin(...</td>
+      <td>20</td>
+      <td>6.651568e-14</td>
+      <td>0.116607</td>
+      <td>(sqrt((x * x) * x) - x) + ((x + sin(x + x)) + ...</td>
     </tr>
     <tr>
       <th>14</th>
-      <td>24</td>
-      <td>9.592561e-14</td>
-      <td>0.019286</td>
-      <td>((x * sqrt(x)) - x) + (((((sin(x / 0.5) - x) +...</td>
+      <td>22</td>
+      <td>6.346493e-14</td>
+      <td>0.023475</td>
+      <td>((x + sin(x + x)) + sin(x + x)) + ((sqrt(x * (...</td>
     </tr>
     <tr>
       <th>15</th>
-      <td>26</td>
-      <td>9.587047e-14</td>
-      <td>0.000287</td>
-      <td>((x * sqrt(x)) - x) + ((x + 1.5308615e-8) + ((...</td>
+      <td>24</td>
+      <td>5.309463e-14</td>
+      <td>0.089206</td>
+      <td>((((sin(x + x) + -7.326143e-8) + (x + sin(x + ...</td>
     </tr>
     <tr>
       <th>16</th>
-      <td>28</td>
-      <td>9.023893e-14</td>
-      <td>0.030269</td>
-      <td>((x * sqrt(x)) - x) + (x + (((((x + (sin(x / 0...</td>
-    </tr>
-    <tr>
-      <th>17</th>
-      <td>30</td>
-      <td>8.857139e-14</td>
-      <td>0.009326</td>
-      <td>((((((x + x) + (sin(x / 0.5) - x)) - x) + sin(...</td>
+      <td>26</td>
+      <td>5.165878e-14</td>
+      <td>0.013708</td>
+      <td>(((((sin(x + x) + -7.326143e-8) + (x + sin(x +...</td>
     </tr>
   </tbody>
 </table>
@@ -1003,7 +1187,7 @@ A big score means “a few extra nodes bought a much better fit”.</p></li>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/99aaf147e0e5ce4b1b0bf9c773881f3b957807fc93b2726c3820452cb27fca1b.png" src="../_images/99aaf147e0e5ce4b1b0bf9c773881f3b957807fc93b2726c3820452cb27fca1b.png" />
+<img alt="../_images/723f15a7b04a52a3e37ae2566ef0c4e8fce432e2629dea33118457088755978c.png" src="../_images/723f15a7b04a52a3e37ae2566ef0c4e8fce432e2629dea33118457088755978c.png" />
 </div>
 </div>
 <p>Look for the <strong>elbow</strong> in the left plot: the point where the loss falls off a cliff and then stays flat.
@@ -1062,10 +1246,10 @@ Formulas after the elbow are bigger but hardly better. The tall bar on the right
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>accuracy     row 17  complexity 30  ((((((x + x) + (sin(x / 0.5) - x)) - x) + sin(x / 0.5)) + 1.5308615e-8) + x) + (((x * sqrt(x)) - x) + -1.3815489e-8)
-score        row  8  complexity 11  (sin(x / 0.5) / 0.49999997) + (x * sqrt(x))
-best         row 11  complexity 18  (x * sqrt(x)) + (sin(x / 0.5) + (x + (sin(x / 0.5) - x)))
-good enough  row  8  complexity 11  (sin(x / 0.5) / 0.49999997) + (x * sqrt(x))
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>accuracy     row 16  complexity 26  (((((sin(x + x) + -7.326143e-8) + (x + sin(x + x))) + -5.1666035e-8) - x) + 4.4617906e-8) + sqrt((x * x) * x)
+score        row  8  complexity 11  (sin(x + x) * 1.9999999) + (x * sqrt(x))
+best         row 13  complexity 20  (sqrt((x * x) * x) - x) + ((x + sin(x + x)) + sin(x + x))
+good enough  row  8  complexity 11  (sin(x + x) * 1.9999999) + (x * sqrt(x))
 </pre></div>
 </div>
 </div>
@@ -1101,7 +1285,7 @@ If no formula reaches the target, the search did not find the exact formula: try
 </div>
 <div class="cell_output docutils container">
 <div class="output text_latex math notranslate nohighlight">
-\[\displaystyle x^{\frac{3}{2}} + 2.00000012000001 \sin{\left(2.0 x \right)}\]</div>
+\[\displaystyle x^{\frac{3}{2}} + 1.9999999 \sin{\left(2 x \right)}\]</div>
 </div>
 </div>
 <div class="cell docutils container">
@@ -1151,7 +1335,7 @@ The legend shows each formula, written in LaTeX with <code class="docutils liter
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/b463a4972c5fdc3c03d21d7d44006143d2282bfbe16ec09216770cb070b36192.png" src="../_images/b463a4972c5fdc3c03d21d7d44006143d2282bfbe16ec09216770cb070b36192.png" />
+<img alt="../_images/fcb4e130415f2cd1c3ef26cff36dfd0f17dc7fc5681d5baf9b4e0bbffb59e506.png" src="../_images/fcb4e130415f2cd1c3ef26cff36dfd0f17dc7fc5681d5baf9b4e0bbffb59e506.png" />
 </div>
 </div>
 <p>Inside the data, the last two curves look <strong>identical</strong>. So how do we tell them apart? Look outside the data.</p>
@@ -1181,7 +1365,7 @@ The legend shows each formula, written in LaTeX with <code class="docutils liter
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/c065d1115d66f747b52a8947e174421c6d06b67808c83edf8dfc71a948918126.png" src="../_images/c065d1115d66f747b52a8947e174421c6d06b67808c83edf8dfc71a948918126.png" />
+<img alt="../_images/89d425a56533acfc34c2f0951dd3b4a6939e3ab8b6f067077e6355e75e7662fb.png" src="../_images/89d425a56533acfc34c2f0951dd3b4a6939e3ab8b6f067077e6355e75e7662fb.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -1195,7 +1379,7 @@ The legend shows each formula, written in LaTeX with <code class="docutils liter
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>true      : 33.448667103139044
-PySR      : 33.448667212692484
+PySR      : 33.44866701184452
 polynomial: 3157.803935588999
 </pre></div>
 </div>
@@ -1366,6 +1550,15 @@ far away, because it captured the <em>rule</em>, not just the shape of the point
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">Discovering formulas with PySR</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="pysr_constraints.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">PySR: rules for the building blocks</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>
