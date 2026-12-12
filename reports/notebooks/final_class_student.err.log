@@ -38,8 +38,9 @@ The message was: Cell execution timed out.
 Here is a preview of the cell contents:
 -------------------
 import numpy as np
-import matplotlib.pyplot as plt
 import sympy as sp
+import matplotlib.pyplot as plt
+from scipy.integrate import solve_ivp
 from pysr import PySRRegressor
 -------------------
 
