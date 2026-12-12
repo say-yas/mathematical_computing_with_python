@@ -63,11 +63,12 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/final_class_student';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/pysr_loss_weights';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/collapsible-captions.js?v=a30ef615"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="PySR: discovering equations of motion (ODEs)" href="pysr_odes.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -168,8 +169,6 @@
     <div class="bd-container__inner bd-page-width">
       
       
-      
-        
       
       <dialog id="pst-primary-sidebar-modal"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
@@ -337,10 +336,14 @@
 <li class="toctree-l1"><a class="reference internal" href="optimization_several_variables.html">Optimization in Several Variables</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Model discovery</span></p>
-<ul class="nav bd-sidenav">
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="pysr_basics.html">Discovering formulas with PySR</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pysr_choosing_models.html">PySR, part 2: choosing a formula and extrapolating</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pysr_constraints.html">PySR: rules for the building blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysr_odes.html">PySR: discovering equations of motion (ODEs)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Final class: discovering equations from data</a></li>
+
+
 </ul>
 
     </div>
@@ -400,7 +403,7 @@
       
       
       
-      <li><a href="https://colab.research.google.com/github/say-yas/mathematical_computing_with_python/blob/main/book/notebooks/final_class_student.ipynb" target="_blank"
+      <li><a href="https://colab.research.google.com/github/say-yas/mathematical_computing_with_python/blob/main/book/notebooks/pysr_loss_weights.ipynb" target="_blank"
    class="btn btn-sm dropdown-item"
    title="Launch on Colab"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -448,7 +451,7 @@
       
       
       
-      <li><a href="https://github.com/say-yas/mathematical_computing_with_python/edit/main/book/notebooks/final_class_student.ipynb" target="_blank"
+      <li><a href="https://github.com/say-yas/mathematical_computing_with_python/edit/main/book/notebooks/pysr_loss_weights.ipynb" target="_blank"
    class="btn btn-sm btn-source-edit-button dropdown-item"
    title="Suggest edit"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -465,7 +468,7 @@
       
       
       
-      <li><a href="https://github.com/say-yas/mathematical_computing_with_python/issues/new?title=Issue%20on%20page%20%2Fnotebooks/final_class_student.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/say-yas/mathematical_computing_with_python/issues/new?title=Issue%20on%20page%20%2Fnotebooks/pysr_loss_weights.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -495,7 +498,7 @@
       
       
       
-      <li><a href="../_sources/notebooks/final_class_student.ipynb" target="_blank"
+      <li><a href="../_sources/notebooks/pysr_loss_weights.ipynb" target="_blank"
    class="btn btn-sm btn-download-source-button dropdown-item"
    title="Download source file"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -626,675 +629,6 @@
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[juliapkg] Found dependencies: /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/juliacall/juliapkg.json
-[juliapkg] Found dependencies: /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/juliapkg/juliapkg.json
-[juliapkg] Found dependencies: /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pysr/juliapkg.json
-[juliapkg] Locating Julia ^1.10.3
-[juliapkg] Querying Julia versions from https://julialang-s3.julialang.org/bin/versions.json
-[juliapkg] WARNING: About to install Julia 1.13.5 to /home/runner/.julia/environments/pyjuliapkg/pyjuliapkg/install.
-[juliapkg]   If you use juliapkg in more than one environment, you are likely to
-[juliapkg]   have Julia installed in multiple locations. It is recommended to
-[juliapkg]   install JuliaUp (https://github.com/JuliaLang/juliaup) or Julia
-[juliapkg]   (https://julialang.org/downloads) yourself.
-[juliapkg] Downloading Julia from https://julialang-s3.julialang.org/bin/linux/x64/1.13/julia-1.13.5-linux-x86_64.tar.gz
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>             download complete
-[juliapkg] Verifying download
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[juliapkg] Installing Julia 1.13.5 to /home/runner/.julia/environments/pyjuliapkg/pyjuliapkg/install
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[juliapkg] Using Julia 1.13.5 at /home/runner/.julia/environments/pyjuliapkg/pyjuliapkg/install/bin/julia
-[juliapkg] Finding libjulia and bindir:
-           | using Libdl
-           | print(abspath(Libdl.dlpath("libjulia")), '\0', Sys.BINDIR)
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[juliapkg] Using Julia project at /home/runner/.julia/environments/pyjuliapkg
-[juliapkg] Writing Project.toml:
-           | [deps]
-           | PythonCall = "6099a3de-0909-46bc-b1f4-468b9a2dfc0d"
-           | OpenSSL_jll = "458c3c95-2e84-50aa-8efc-19380b2a3a95"
-           | SymbolicRegression = "8254be44-1295-4e6a-a16d-46603ac705cb"
-           | Serialization = "9e88b42a-f829-5b0c-bbe9-9e923198166b"
-           | 
-           | [compat]
-           | PythonCall = "=0.9.36"
-           | OpenSSL_jll = "3.0.0 - 3.5"
-           | SymbolicRegression = "~2.7.2"
-           | Serialization = "^1"
-           | 
-           | [preferences.SymbolicRegression]
-           | precompile_float64 = false
-[juliapkg] Installing packages:
-           | import Pkg
-           | Pkg.Registry.update()
-           | Pkg.add([
-           |   Pkg.PackageSpec(name="PythonCall", uuid="6099a3de-0909-46bc-b1f4-468b9a2dfc0d"),
-           |   Pkg.PackageSpec(name="OpenSSL_jll", uuid="458c3c95-2e84-50aa-8efc-19380b2a3a95"),
-           |   Pkg.PackageSpec(name="SymbolicRegression", uuid="8254be44-1295-4e6a-a16d-46603ac705cb"),
-           |   Pkg.PackageSpec(name="Serialization", uuid="9e88b42a-f829-5b0c-bbe9-9e923198166b"),
-           | ])
-           | Pkg.resolve()
-           | Pkg.precompile()
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">  Installing</span> known registries into `~/.julia`
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">       Added</span> `General` registry to ~/.julia/registries
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Resolving</span> package versions...
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ForwardDiff ───────────────── v1.5.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DiffResults ───────────────── v1.1.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Adapt ─────────────────────── v4.8.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> MacroTools ────────────────── v0.5.17
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> FillArrays ────────────────── v1.19.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ConstructionBase ──────────── v1.6.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Tricks ────────────────────── v0.1.13
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DataStructures ────────────── v0.19.7
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> AliasTables ───────────────── v1.1.3
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StatsBase ─────────────────── v0.34.14
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> micromamba_jll ────────────── v2.3.1+0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ArrayInterface ────────────── v7.31.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Compat ────────────────────── v4.18.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> OrderedCollections ────────── v2.0.3
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Optim ─────────────────────── v2.2.2
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> IteratorInterfaceExtensions ─ v1.0.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> PositiveFactorizations ────── v0.2.4
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Statistics ────────────────── v1.11.5
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> UnsafePointers ────────────── v1.0.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> PrecompileTools ───────────── v1.4.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StatsAPI ──────────────────── v1.8.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> CommonSubexpressions ──────── v0.3.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DataValueInterfaces ───────── v1.0.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> CondaPkg ──────────────────── v0.2.38
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DispatchDoctor ────────────── v0.4.29
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DynamicDiff ───────────────── v0.3.2
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> MicroMamba ────────────────── v0.1.15
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StaticArraysCore ──────────── v1.4.5
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DataAPI ───────────────────── v1.16.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StructUtils ───────────────── v2.12.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> IrrationalConstants ───────── v0.2.7
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> NaNMath ───────────────────── v1.1.5
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ChainRulesCore ────────────── v1.26.10
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> SymbolicRegression ────────── v2.7.2
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> OpenSpecFun_jll ───────────── v0.5.6+0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ProgressMeter ─────────────── v1.11.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DiffRules ─────────────────── v1.18.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Parsers ───────────────────── v3.0.6
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> JSON ──────────────────────── v1.13.4
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DynamicQuantities ─────────── v1.14.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> LogExpFunctions ───────────── v1.0.6
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Interfaces ────────────────── v0.3.2
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> FiniteDiff ────────────────── v2.33.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> PtrArrays ─────────────────── v1.4.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> EnumX ─────────────────────── v1.0.7
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> LossFunctions ─────────────── v1.2.2
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> NLSolversBase ─────────────── v8.0.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Tables ────────────────────── v1.14.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Scratch ───────────────────── v1.3.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> SpecialFunctions ──────────── v2.9.2
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Setfield ──────────────────── v1.2.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> InverseFunctions ──────────── v0.1.18
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Reexport ──────────────────── v1.2.2
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Missings ──────────────────── v1.2.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> pixi_jll ──────────────────── v0.84.2+0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> TestItems ─────────────────── v1.1.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ScientificTypesBase ───────── v3.1.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> JLLWrappers ───────────────── v1.8.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> Preferences ───────────────── v1.6.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> TableTraits ───────────────── v1.0.1
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> LineSearches ──────────────── v7.8.2
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> SortingAlgorithms ─────────── v1.2.3
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> ADTypes ───────────────────── v1.25.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> MLJModelInterface ─────────── v1.12.2
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> PythonCall ────────────────── v0.9.36
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DocStringExtensions ───────── v0.10.2
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DifferentiationInterface ──── v0.7.22
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> DynamicExpressions ────────── v2.13.0
-<span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> StatisticalTraits ─────────── v4.0.0
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">  Installing</span> 1 artifacts
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">   Installed</span> artifact OpenSpecFun 105.4 KiB
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green">    Updating</span> `~/.julia/environments/pyjuliapkg/Project.toml`
-<span class=" -Color -Color-Yellow">⌅</span> [6099a3de] + PythonCall v0.9.36
-  [8254be44] + SymbolicRegression v2.7.2
-  [9e88b42a] ~ Serialization ⇒ v1.11.0
-  [458c3c95] ~ OpenSSL_jll ⇒ v3.5.10+0
-<span class=" -Color -Color-Bold -Color-Bold-Green">    Updating</span> `~/.julia/environments/pyjuliapkg/Manifest.toml`
-  [47edcb42] + ADTypes v1.25.0
-  [79e6a3ab] + Adapt v4.8.1
-  [66dad0bd] + AliasTables v1.1.3
-  [4fba245c] + ArrayInterface v7.31.0
-  [d360d2e6] + ChainRulesCore v1.26.10
-  [bbf7d656] + CommonSubexpressions v0.3.1
-  [34da2185] + Compat v4.18.1
-  [992eb4ea] + CondaPkg v0.2.38
-  [187b0558] + ConstructionBase v1.6.1
-  [9a962f9c] + DataAPI v1.16.0
-  [864edb3b] + DataStructures v0.19.7
-  [e2d170a0] + DataValueInterfaces v1.0.0
-  [163ba53b] + DiffResults v1.1.0
-  [b552c78f] + DiffRules v1.18.1
-  [a0c0ee7d] + DifferentiationInterface v0.7.22
-  [8d63f2c5] + DispatchDoctor v0.4.29
-  [ffbed154] + DocStringExtensions v0.10.2
-  [7317a516] + DynamicDiff v0.3.2
-<span class=" -Color -Color-Yellow">⌅</span> [a40a106e] + DynamicExpressions v2.13.0
-  [06fc5a27] + DynamicQuantities v1.14.0
-  [4e289a0a] + EnumX v1.0.7
-  [1a297f60] + FillArrays v1.19.0
-  [6a86dc24] + FiniteDiff v2.33.0
-  [f6369f11] + ForwardDiff v1.5.1
-  [85a1e053] + Interfaces v0.3.2
-  [3587e190] + InverseFunctions v0.1.18
-  [92d709cd] + IrrationalConstants v0.2.7
-  [82899510] + IteratorInterfaceExtensions v1.0.0
-  [692b3bcd] + JLLWrappers v1.8.0
-  [682c06a0] + JSON v1.13.4
-  [d3d80556] + LineSearches v7.8.2
-  [2ab3a3ac] + LogExpFunctions v1.0.6
-  [30fc2ffe] + LossFunctions v1.2.2
-  [e80e1ace] + MLJModelInterface v1.12.2
-  [1914dd2f] + MacroTools v0.5.17
-  [0b3b1443] + MicroMamba v0.1.15
-  [e1d29d7a] + Missings v1.2.1
-  [d41bc354] + NLSolversBase v8.0.1
-  [77ba4419] + NaNMath v1.1.5
-<span class=" -Color -Color-Yellow">⌅</span> [429524aa] + Optim v2.2.2
-  [bac558e1] + OrderedCollections v2.0.3
-  [69de0a69] + Parsers v3.0.6
-  [85a6dd25] + PositiveFactorizations v0.2.4
-  [aea7be01] + PrecompileTools v1.4.0
-  [21216c6a] + Preferences v1.6.1
-<span class=" -Color -Color-Yellow">⌅</span> [92933f4c] + ProgressMeter v1.11.0
-  [43287f4e] + PtrArrays v1.4.0
-<span class=" -Color -Color-Yellow">⌅</span> [6099a3de] + PythonCall v0.9.36
-  [189a3867] + Reexport v1.2.2
-  [30f210dd] + ScientificTypesBase v3.1.0
-  [6c6a2e73] + Scratch v1.3.0
-  [efcf1570] + Setfield v1.2.0
-  [a2af1166] + SortingAlgorithms v1.2.3
-  [276daf66] + SpecialFunctions v2.9.2
-  [1e83bf80] + StaticArraysCore v1.4.5
-  [64bff920] + StatisticalTraits v4.0.0
-  [10745b16] + Statistics v1.11.5
-  [82ae8749] + StatsAPI v1.8.0
-  [2913bbd2] + StatsBase v0.34.14
-  [ec057cc2] + StructUtils v2.12.1
-  [8254be44] + SymbolicRegression v2.7.2
-  [3783bdb8] + TableTraits v1.0.1
-  [bd369af6] + Tables v1.14.0
-  [1c621080] + TestItems v1.1.0
-  [410a4b4d] + Tricks v0.1.13
-  [e17b2a0c] + UnsafePointers v1.0.0
-  [efe28fd5] + OpenSpecFun_jll v0.5.6+0
-  [f8abcde7] + micromamba_jll v2.3.1+0
-  [4d7b5844] + pixi_jll v0.84.2+0
-  [0dad84c5] + ArgTools v1.1.2
-  [56f22d72] + Artifacts v1.11.0
-  [2a0f44e3] + Base64 v1.11.0
-  [ade2ca70] + Dates v1.11.0
-  [8ba89e20] + Distributed v1.11.0
-  [f43a241f] + Downloads v1.7.0
-  [7b1f6079] + FileWatching v1.11.0
-  [9fa8497b] + Future v1.11.0
-  [b77e0a4c] + InteractiveUtils v1.11.0
-  [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
-  [4af54fe1] + LazyArtifacts v1.11.0
-  [b27032c2] + LibCURL v1.0.0
-  [76f85450] + LibGit2 v1.11.0
-  [8f399da3] + Libdl v1.11.0
-  [37e2e46d] + LinearAlgebra v1.13.0
-  [56ddb016] + Logging v1.11.0
-  [d6f4376e] + Markdown v1.11.0
-  [ca575930] + NetworkOptions v1.3.0
-  [44cfe95a] + Pkg v1.13.0
-  [de0858da] + Printf v1.11.0
-  [3fa0cd96] + REPL v1.11.0
-  [9a3f8284] + Random v1.11.0
-  [ea8e919c] + SHA v1.0.0
-  [9e88b42a] ~ Serialization ⇒ v1.11.0
-  [6462fe0b] + Sockets v1.11.0
-  [2f01184e] + SparseArrays v1.13.0
-  [f489334b] + StyledStrings v1.11.0
-  [fa267f1f] + TOML v1.0.3
-  [a4e569a6] + Tar v1.10.0
-  [cf7118a7] + UUIDs v1.11.0
-  [4ec0a83e] + Unicode v1.11.0
-  [e66e0078] + CompilerSupportLibraries_jll v1.5.5+2
-  [deac9b47] + LibCURL_jll v8.23.0+0
-  [e37daf67] + LibGit2_jll v1.9.7+0
-  [29816b5a] + LibSSH2_jll v1.11.104+0
-  [14a3606d] + MozillaCACerts_jll v2026.12.3
-  [4536629a] + OpenBLAS_jll v0.3.30+1
-  [05823500] + OpenLibm_jll v0.8.7+0
-  [458c3c95] ~ OpenSSL_jll ⇒ v3.5.10+0
-  [efcefdf7] + PCRE2_jll v10.49.1+0
-  [bea87d4a] + SuiteSparse_jll v7.10.1+0
-  [83775a58] + Zlib_jll v1.4.0+0
-  [3161d3a3] + Zstd_jll v1.6.0+1
-  [8e850b90] + libblastrampoline_jll v5.15.0+0
-  [8e850ede] + nghttp2_jll v1.70.0+0
-  [3f19e933] + p7zip_jll v17.8.5+0
-<span class=" -Color -Color-Bold -Color-Bold-Cyan">        Info</span> Packages marked with <span class=" -Color -Color-Yellow">⌅</span> have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`
-<span class=" -Color -Color-Bold -Color-Bold-Green">Precompiling</span> packages...
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>TestItems
-   0.6 s<span class=" -Color -Color-Green">  ✓ </span>Interfaces
-   0.7 s<span class=" -Color -Color-Green">  ✓ </span>Reexport
-   0.8 s<span class=" -Color -Color-Green">  ✓ </span>Adapt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>Statistics
-   0.6 s<span class=" -Color -Color-Green">  ✓ </span>DataAPI
-   0.7 s<span class=" -Color -Color-Green">  ✓ </span>PositiveFactorizations
-   0.6 s<span class=" -Color -Color-Green">  ✓ </span>ConstructionBase
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>Tricks
-   0.5 s<span class=" -Color -Color-Green">  ✓ </span>DataValueInterfaces
-   0.6 s<span class=" -Color -Color-Green">  ✓ </span>UnsafePointers
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>StaticArraysCore
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>StatsAPI
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.1 s<span class=" -Color -Color-Green">  ✓ </span>OrderedCollections
-   1.0 s<span class=" -Color -Color-Green">  ✓ </span>InverseFunctions
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.3 s<span class=" -Color -Color-Green">  ✓ </span>IrrationalConstants
-   3.6 s<span class=" -Color -Color-Green">  ✓ </span>MacroTools
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.1 s<span class=" -Color -Color-Green">  ✓ </span>ChainRulesCore
-   0.7 s<span class=" -Color -Color-Green">  ✓ </span>EnumX
-   0.6 s<span class=" -Color -Color-Green">  ✓ </span>PtrArrays
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>IteratorInterfaceExtensions
-   0.5 s<span class=" -Color -Color-Green">  ✓ </span>NaNMath
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.6 s<span class=" -Color -Color-Green">  ✓ </span>DocStringExtensions
-   1.4 s<span class=" -Color -Color-Green">  ✓ </span>FillArrays
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.2 s<span class=" -Color -Color-Green">  ✓ </span>ProgressMeter
-   0.6 s<span class=" -Color -Color-Green">  ✓ </span>Compat
-   1.0 s<span class=" -Color -Color-Green">  ✓ </span>Scratch
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.0 s<span class=" -Color -Color-Green">  ✓ </span>Preferences
-   0.7 s<span class=" -Color -Color-Green">  ✓ </span>ScientificTypesBase
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.1 s<span class=" -Color -Color-Green">  ✓ </span>Adapt → AdaptSparseArraysExt
-   2.1 s<span class=" -Color -Color-Green">  ✓ </span>StructUtils
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>LossFunctions
-   1.0 s<span class=" -Color -Color-Green">  ✓ </span>Statistics → SparseArraysExt
-   0.8 s<span class=" -Color -Color-Green">  ✓ </span>Missings
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>ConstructionBase → ConstructionBaseLinearAlgebraExt
-   0.6 s<span class=" -Color -Color-Green">  ✓ </span>DiffResults
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>InverseFunctions → InverseFunctionsDatesExt
-   0.7 s<span class=" -Color -Color-Green">  ✓ </span>CommonSubexpressions
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>AliasTables
-   0.4 s<span class=" -Color -Color-Green">  ✓ </span>TableTraits
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.2 s<span class=" -Color -Color-Green">  ✓ </span>ChainRulesCore → ChainRulesCoreSparseArraysExt
-   0.7 s
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Green">  ✓ </span>FillArrays → FillArraysStatisticsExt
-   0.9 s<span class=" -Color -Color-Green">  ✓ </span>LogExpFunctions
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.1 s<span class=" -Color -Color-Green">  ✓ </span>FillArrays → FillArraysSparseArraysExt
-   0.7 s<span class=" -Color -Color-Green">  ✓ </span>Compat → CompatLinearAlgebraExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.8 s<span class=" -Color -Color-Green">  ✓ </span>JLLWrappers
-   2.6 s<span class=" -Color -Color-Green">  ✓ </span>DataStructures
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>PrecompileTools
-   0.4 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceFillArraysExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.5 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceChainRulesCoreExt
-   0.9 s<span class=" -Color -Color-Green">  ✓ </span>StatisticalTraits
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceStaticArraysCoreExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceSparseArraysExt
-   0.8 s<span class=" -Color -Color-Green">  ✓ </span>StructUtils → StructUtilsStaticArraysCoreExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.1 s<span class=" -Color -Color-Green">  ✓ </span>Setfield
-   2.3 s<span class=" -Color -Color-Green">  ✓ </span>DispatchDoctor
-   0.6 s<span class=" -Color -Color-Green">  ✓ </span>LogExpFunctions → LogExpFunctionsInverseFunctionsExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.6 s<span class=" -Color -Color-Green">  ✓ </span>Tables
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>SortingAlgorithms
-   1.3 s<span class=" -Color -Color-Green">  ✓ </span>OpenSpecFun_jll
-   1.5 s<span class=" -Color -Color-Green">  ✓ </span>micromamba_jll
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.3 s<span class=" -Color -Color-Green">  ✓ </span>LogExpFunctions → LogExpFunctionsChainRulesCoreExt
-   1.9 s<span class=" -Color -Color-Green">  ✓ </span>pixi_jll
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.2 s<span class=" -Color -Color-Green">  ✓ </span>ADTypes
-   0.6 s<span class=" -Color -Color-Green">  ✓ </span>DispatchDoctor → DispatchDoctorChainRulesCoreExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.3 s<span class=" -Color -Color-Green">  ✓ </span>FiniteDiff
-   1.7 s<span class=" -Color -Color-Green">  ✓ </span>MLJModelInterface
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>StructUtils → StructUtilsTablesExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green"> Downloading</span> artifact: micromamba
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.8 s<span class=" -Color -Color-Green">  ✓ </span>MicroMamba
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3.3 s<span class=" -Color -Color-Green">  ✓ </span>SpecialFunctions
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.4 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface
-   3.8 s<span class=" -Color -Color-Green">  ✓ </span>StatsBase
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>ADTypes → ADTypesConstructionBaseExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.8 s<span class=" -Color -Color-Green">  ✓ </span>ADTypes → ADTypesChainRulesCoreExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.1 s<span class=" -Color -Color-Green">  ✓ </span>FiniteDiff → FiniteDiffSparseArraysExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.9 s<span class=" -Color -Color-Green">  ✓ </span>DiffRules
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.3 s<span class=" -Color -Color-Green">  ✓ </span>SpecialFunctions → SpecialFunctionsChainRulesCoreExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.6 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceSparseArraysExt
-   0.7 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceChainRulesCoreExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.6 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceFiniteDiffExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.4 s<span class=" -Color -Color-Green">  ✓ </span>NLSolversBase
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  10.8 s<span class=" -Color -Color-Green">  ✓ </span>DynamicQuantities
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.2 s<span class=" -Color -Color-Green">  ✓ </span>LineSearches
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.2 s<span class=" -Color -Color-Green">  ✓ </span>DynamicQuantities → DynamicQuantitiesLinearAlgebraExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   5.4 s<span class=" -Color -Color-Green">  ✓ </span>ForwardDiff
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.0 s<span class=" -Color -Color-Green">  ✓ </span>ArrayInterface → ArrayInterfaceForwardDiffExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.3 s<span class=" -Color -Color-Green">  ✓ </span>DifferentiationInterface → DifferentiationInterfaceForwardDiffExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   3.8 s<span class=" -Color -Color-Green">  ✓ </span>Optim
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  25.4 s<span class=" -Color -Color-Green">  ✓ </span>DynamicExpressions
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  31.1 s<span class=" -Color -Color-Green">  ✓ </span>Parsers
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.7 s<span class=" -Color -Color-Green">  ✓ </span>DynamicExpressions → DynamicExpressionsDistributedExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.1 s<span class=" -Color -Color-Green">  ✓ </span>DynamicExpressions → DynamicExpressionsOptimExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   1.9 s<span class=" -Color -Color-Green">  ✓ </span>DynamicDiff
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  14.6 s<span class=" -Color -Color-Green">  ✓ </span>JSON
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   0.4 s<span class=" -Color -Color-Green">  ✓ </span>JSON → JSONSerializationExt
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Green"> Downloading</span> artifact: pixi
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   2.4 s<span class=" -Color -Color-Green">  ✓ </span>CondaPkg
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  14.0 s<span class=" -Color -Color-Green">  ✓ </span>PythonCall
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[2526] signal 15: Terminated
-in expression starting at none:3
-unknown function (ip: 0x7065ae2b4710) at /usr/lib/x86_64-linux-gnu/libc.so.6
-unknown function (ip: 0x7065ae2a827b) at /usr/lib/x86_64-linux-gnu/libc.so.6
-unknown function (ip: 0x7065ae2a8656) at /usr/lib/x86_64-linux-gnu/libc.so.6
-unknown function (ip: 0x7065ae2b4617) at /usr/lib/x86_64-linux-gnu/libc.so.6
-uv__sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:647 [inlined]
-uv_sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:703
-jl_concurrent_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3784
-unknown function (ip: 0x7065ae2abdea) at /usr/lib/x86_64-linux-gnu/libc.so.6
-unknown function (ip: 0x7065ae33f4db) at /usr/lib/x86_64-linux-gnu/libc.so.6
-unknown function (ip: (nil)) at (unknown file)
-unknown function (ip: 0x7065ae2b4710) at /usr/lib/x86_64-linux-gnu/libc.so.6
-unknown function (ip: 0x7065ae2a827b) at /usr/lib/x86_64-linux-gnu/libc.so.6
-unknown function (ip: 0x7065ae2a8656) at /usr/lib/x86_64-linux-gnu/libc.so.6
-pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
-uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
-jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
-unknown function (ip: 0x7065ae2abdea) at /usr/lib/x86_64-linux-gnu/libc.so.6
-unknown function (ip: 0x7065ae33f4db) at /usr/lib/x86_64-linux-gnu/libc.so.6
-unknown function (ip: (nil)) at (unknown file)
-unknown function (ip: 0x7065ae2b4710) at /usr/lib/x86_64-linux-gnu/libc.so.6
-unknown function (ip: 0x7065ae2a827b) at /usr/lib/x86_64-linux-gnu/libc.so.6
-unknown function (ip: 0x7065ae2a8656) at /usr/lib/x86_64-linux-gnu/libc.so.6
-pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
-uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
-ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
-</pre></div>
-</div>
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">KeyboardInterrupt</span><span class="g g-Whitespace">                         </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">line</span> <span class="mi">5</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="g g-Whitespace">      </span><span class="mi">2</span> <span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
-<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span> <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.integrate</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_ivp</span>
-<span class="ne">----&gt; </span><span class="mi">5</span> <span class="kn">from</span><span class="w"> </span><span class="nn">pysr</span><span class="w"> </span><span class="kn">import</span> <span class="n">PySRRegressor</span>
-
-<span class="n">File</span> <span class="o">/</span><span class="n">opt</span><span class="o">/</span><span class="n">hostedtoolcache</span><span class="o">/</span><span class="n">Python</span><span class="o">/</span><span class="mf">3.11.18</span><span class="o">/</span><span class="n">x64</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">python3</span><span class="mf">.11</span><span class="o">/</span><span class="n">site</span><span class="o">-</span><span class="n">packages</span><span class="o">/</span><span class="n">pysr</span><span class="o">/</span><span class="fm">__init__</span><span class="o">.</span><span class="n">py</span><span class="p">:</span><span class="mi">20</span>
-<span class="g g-Whitespace">     </span><span class="mi">15</span>     <span class="n">beartype_this_package</span><span class="p">()</span>
-<span class="g g-Whitespace">     </span><span class="mi">17</span> <span class="c1"># This must be imported as early as possible to prevent</span>
-<span class="g g-Whitespace">     </span><span class="mi">18</span> <span class="c1"># library linking issues caused by numpy/pytorch/etc. importing</span>
-<span class="g g-Whitespace">     </span><span class="mi">19</span> <span class="c1"># old libraries:</span>
-<span class="ne">---&gt; </span><span class="mi">20</span> <span class="kn">from</span><span class="w"> </span><span class="nn">.julia_import</span><span class="w"> </span><span class="kn">import</span> <span class="n">jl</span><span class="p">,</span> <span class="n">SymbolicRegression</span>  <span class="c1"># isort:skip</span>
-<span class="g g-Whitespace">     </span><span class="mi">22</span> <span class="c1"># Get the version using importlib.metadata (Python &gt;= 3.8 is required):</span>
-<span class="g g-Whitespace">     </span><span class="mi">23</span> <span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span>
-
-<span class="n">File</span> <span class="o">/</span><span class="n">opt</span><span class="o">/</span><span class="n">hostedtoolcache</span><span class="o">/</span><span class="n">Python</span><span class="o">/</span><span class="mf">3.11.18</span><span class="o">/</span><span class="n">x64</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">python3</span><span class="mf">.11</span><span class="o">/</span><span class="n">site</span><span class="o">-</span><span class="n">packages</span><span class="o">/</span><span class="n">pysr</span><span class="o">/</span><span class="n">julia_import</span><span class="o">.</span><span class="n">py</span><span class="p">:</span><span class="mi">81</span>
-<span class="g g-Whitespace">     </span><span class="mi">77</span> <span class="k">def</span><span class="w"> </span><span class="nf">_import_juliacall</span><span class="p">():</span>
-<span class="g g-Whitespace">     </span><span class="mi">78</span>     <span class="kn">import</span><span class="w"> </span><span class="nn">juliacall</span>  <span class="c1"># type: ignore</span>
-<span class="ne">---&gt; </span><span class="mi">81</span> <span class="n">try_with_registry_fallback</span><span class="p">(</span><span class="n">_import_juliacall</span><span class="p">)</span>
-<span class="g g-Whitespace">     </span><span class="mi">83</span> <span class="k">if</span> <span class="n">pysr_set_gc_threads</span><span class="p">:</span>
-<span class="g g-Whitespace">     </span><span class="mi">84</span>     <span class="c1"># Julia has read this setting. Let child workers use Julia's own default.</span>
-<span class="g g-Whitespace">     </span><span class="mi">85</span>     <span class="k">del</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"JULIA_NUM_GC_THREADS"</span><span class="p">]</span>
-
-<span class="nn">File /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pysr/julia_registry_helpers.py:23,</span> in <span class="ni">try_with_registry_fallback</span><span class="nt">(f, *args, **kwargs)</span>
-<span class="g g-Whitespace">     </span><span class="mi">16</span><span class="w"> </span><span class="sd">"""Execute function with modified Julia registry preference.</span>
-<span class="g g-Whitespace">     </span><span class="mi">17</span><span class="sd"> </span>
-<span class="g g-Whitespace">     </span><span class="mi">18</span><span class="sd"> First tries with existing registry preference. If that fails with a Julia registry error,</span>
-<span class="g g-Whitespace">     </span><span class="mi">19</span><span class="sd"> temporarily modifies the registry preference to 'eager'. Restores original preference after</span>
-<span class="g g-Whitespace">     </span><span class="mi">20</span><span class="sd"> execution.</span>
-<span class="g g-Whitespace">     </span><span class="mi">21</span><span class="sd"> """</span>
-<span class="g g-Whitespace">     </span><span class="mi">22</span> <span class="k">try</span><span class="p">:</span>
-<span class="ne">---&gt; </span><span class="mi">23</span>     <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-<span class="g g-Whitespace">     </span><span class="mi">24</span> <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">initial_error</span><span class="p">:</span>
-<span class="g g-Whitespace">     </span><span class="mi">25</span>     <span class="c1"># Check if this is a Julia registry error by looking at the error message</span>
-<span class="g g-Whitespace">     </span><span class="mi">26</span>     <span class="k">if</span> <span class="s2">"JuliaError"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span>
-<span class="g g-Whitespace">     </span><span class="mi">27</span>         <span class="nb">type</span><span class="p">(</span><span class="n">initial_error</span><span class="p">)</span>
-<span class="g g-Whitespace">     </span><span class="mi">28</span>     <span class="p">)</span> <span class="ow">or</span> <span class="s2">"Unsatisfiable requirements detected"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">initial_error</span><span class="p">):</span>
-
-<span class="nn">File /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pysr/julia_import.py:78,</span> in <span class="ni">_import_juliacall</span><span class="nt">()</span>
-<span class="g g-Whitespace">     </span><span class="mi">77</span> <span class="k">def</span><span class="w"> </span><span class="nf">_import_juliacall</span><span class="p">():</span>
-<span class="ne">---&gt; </span><span class="mi">78</span>     <span class="kn">import</span><span class="w"> </span><span class="nn">juliacall</span>
-
-<span class="n">File</span> <span class="o">/</span><span class="n">opt</span><span class="o">/</span><span class="n">hostedtoolcache</span><span class="o">/</span><span class="n">Python</span><span class="o">/</span><span class="mf">3.11.18</span><span class="o">/</span><span class="n">x64</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">python3</span><span class="mf">.11</span><span class="o">/</span><span class="n">site</span><span class="o">-</span><span class="n">packages</span><span class="o">/</span><span class="n">juliacall</span><span class="o">/</span><span class="fm">__init__</span><span class="o">.</span><span class="n">py</span><span class="p">:</span><span class="mi">354</span>
-<span class="g g-Whitespace">    </span><span class="mi">351</span>     <span class="kn">import</span><span class="w"> </span><span class="nn">juliacall.ipython</span>
-<span class="g g-Whitespace">    </span><span class="mi">352</span>     <span class="n">juliacall</span><span class="o">.</span><span class="n">ipython</span><span class="o">.</span><span class="n">load_ipython_extension</span><span class="p">(</span><span class="n">ip</span><span class="p">)</span>
-<span class="ne">--&gt; </span><span class="mi">354</span> <span class="n">init</span><span class="p">()</span>
-
-<span class="nn">File /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/juliacall/__init__.py:211,</span> in <span class="ni">init</span><span class="nt">()</span>
-<span class="g g-Whitespace">    </span><span class="mi">201</span> <span class="c1"># Explicitly resolve so we can pass through julia_args. This ensures that any</span>
-<span class="g g-Whitespace">    </span><span class="mi">202</span> <span class="c1"># precompilation done by juliapkg matches how we launch julia, avoiding</span>
-<span class="g g-Whitespace">    </span><span class="mi">203</span> <span class="c1"># cache misses.</span>
-<span class="g g-Whitespace">    </span><span class="mi">204</span> <span class="n">julia_args</span> <span class="o">=</span> <span class="p">[</span>
-<span class="g g-Whitespace">    </span><span class="mi">205</span>     <span class="s2">"--"</span> <span class="o">+</span> <span class="n">opt</span><span class="p">[</span><span class="mi">4</span><span class="p">:]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"="</span> <span class="o">+</span> <span class="n">CONFIG</span><span class="p">[</span><span class="n">opt</span><span class="p">]</span>
-<span class="g g-Whitespace">    </span><span class="mi">206</span>     <span class="k">for</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">[</span>
-   <span class="p">(</span><span class="o">...</span><span class="p">)</span>    <span class="mi">209</span>     <span class="k">if</span> <span class="n">CONFIG</span><span class="p">[</span><span class="n">opt</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
-<span class="g g-Whitespace">    </span><span class="mi">210</span> <span class="p">]</span>
-<span class="ne">--&gt; </span><span class="mi">211</span> <span class="n">juliapkg</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">julia_args</span><span class="o">=</span><span class="n">julia_args</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">213</span> <span class="c1"># Find the Julia executable and project</span>
-<span class="g g-Whitespace">    </span><span class="mi">214</span> <span class="n">CONFIG</span><span class="p">[</span><span class="s1">'exepath'</span><span class="p">]</span> <span class="o">=</span> <span class="n">exepath</span> <span class="o">=</span> <span class="n">juliapkg</span><span class="o">.</span><span class="n">executable</span><span class="p">()</span>
-
-<span class="nn">File /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/juliapkg/deps.py:628,</span> in <span class="ni">resolve</span><span class="nt">(force, dry_run, update, julia_args)</span>
-<span class="g g-Whitespace">    </span><span class="mi">626</span>     <span class="n">script</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Pkg.precompile()"</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">627</span>     <span class="n">log_script</span><span class="p">(</span><span class="n">script</span><span class="p">,</span> <span class="s2">"Installing packages:"</span><span class="p">)</span>
-<span class="ne">--&gt; </span><span class="mi">628</span>     <span class="n">run_script</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">629</span>         <span class="n">script</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">630</span>         <span class="n">executable</span><span class="o">=</span><span class="n">exe</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">631</span>         <span class="n">project</span><span class="o">=</span><span class="n">project</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">632</span>         <span class="n">julia_args</span><span class="o">=</span><span class="n">julia_args</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">633</span>     <span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">634</span> <span class="c1"># record that we resolved</span>
-<span class="g g-Whitespace">    </span><span class="mi">635</span> <span class="c1"># increment META_VERSION when the meta format changes</span>
-<span class="g g-Whitespace">    </span><span class="mi">636</span> <span class="n">save_meta</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">637</span>     <span class="p">{</span>
-<span class="g g-Whitespace">    </span><span class="mi">638</span>         <span class="s2">"meta_version"</span><span class="p">:</span> <span class="n">META_VERSION</span><span class="p">,</span>
-   <span class="p">(</span><span class="o">...</span><span class="p">)</span>    <span class="mi">654</span>     <span class="p">}</span>
-<span class="g g-Whitespace">    </span><span class="mi">655</span> <span class="p">)</span>
-
-<span class="nn">File /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/juliapkg/deps.py:696,</span> in <span class="ni">run_script</span><span class="nt">(script, executable, project, julia_args, **kwargs)</span>
-<span class="g g-Whitespace">    </span><span class="mi">694</span>     <span class="n">env</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"JULIA_PYTHONCALL_EXE"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">695</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"check"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
-<span class="ne">--&gt; </span><span class="mi">696</span> <span class="k">return</span> <span class="n">run</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">697</span>     <span class="p">[</span>
-<span class="g g-Whitespace">    </span><span class="mi">698</span>         <span class="n">executable</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">699</span>         <span class="o">*</span><span class="n">julia_args</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">700</span>         <span class="s2">"--project="</span> <span class="o">+</span> <span class="n">project</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">701</span>         <span class="s2">"--startup-file=no"</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">702</span>         <span class="s2">"-e"</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">703</span>         <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">script</span><span class="p">),</span>
-<span class="g g-Whitespace">    </span><span class="mi">704</span>     <span class="p">],</span>
-<span class="g g-Whitespace">    </span><span class="mi">705</span>     <span class="n">env</span><span class="o">=</span><span class="n">env</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">706</span>     <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">707</span> <span class="p">)</span>
-
-<span class="nn">File /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py:550,</span> in <span class="ni">run</span><span class="nt">(input, capture_output, timeout, check, *popenargs, **kwargs)</span>
-<span class="g g-Whitespace">    </span><span class="mi">548</span> <span class="k">with</span> <span class="n">Popen</span><span class="p">(</span><span class="o">*</span><span class="n">popenargs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="k">as</span> <span class="n">process</span><span class="p">:</span>
-<span class="g g-Whitespace">    </span><span class="mi">549</span>     <span class="k">try</span><span class="p">:</span>
-<span class="ne">--&gt; </span><span class="mi">550</span>         <span class="n">stdout</span><span class="p">,</span> <span class="n">stderr</span> <span class="o">=</span> <span class="n">process</span><span class="o">.</span><span class="n">communicate</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">551</span>     <span class="k">except</span> <span class="n">TimeoutExpired</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-<span class="g g-Whitespace">    </span><span class="mi">552</span>         <span class="n">process</span><span class="o">.</span><span class="n">kill</span><span class="p">()</span>
-
-<span class="nn">File /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py:1201,</span> in <span class="ni">Popen.communicate</span><span class="nt">(self, input, timeout)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1199</span>         <span class="n">stderr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
-<span class="g g-Whitespace">   </span><span class="mi">1200</span>         <span class="bp">self</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-<span class="ne">-&gt; </span><span class="mi">1201</span>     <span class="bp">self</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
-<span class="g g-Whitespace">   </span><span class="mi">1202</span> <span class="k">else</span><span class="p">:</span>
-<span class="g g-Whitespace">   </span><span class="mi">1203</span>     <span class="k">if</span> <span class="n">timeout</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-
-<span class="nn">File /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py:1264,</span> in <span class="ni">Popen.wait</span><span class="nt">(self, timeout)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1262</span>     <span class="n">endtime</span> <span class="o">=</span> <span class="n">_time</span><span class="p">()</span> <span class="o">+</span> <span class="n">timeout</span>
-<span class="g g-Whitespace">   </span><span class="mi">1263</span> <span class="k">try</span><span class="p">:</span>
-<span class="ne">-&gt; </span><span class="mi">1264</span>     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wait</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1265</span> <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
-<span class="g g-Whitespace">   </span><span class="mi">1266</span>     <span class="c1"># https://bugs.python.org/issue25942</span>
-<span class="g g-Whitespace">   </span><span class="mi">1267</span>     <span class="c1"># The first keyboard interrupt waits briefly for the child to</span>
-<span class="g g-Whitespace">   </span><span class="mi">1268</span>     <span class="c1"># exit under the common assumption that it also received the ^C</span>
-<span class="g g-Whitespace">   </span><span class="mi">1269</span>     <span class="c1"># generated SIGINT and will exit rapidly.</span>
-<span class="g g-Whitespace">   </span><span class="mi">1270</span>     <span class="k">if</span> <span class="n">timeout</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-
-<span class="nn">File /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py:2053,</span> in <span class="ni">Popen._wait</span><span class="nt">(self, timeout)</span>
-<span class="g g-Whitespace">   </span><span class="mi">2051</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">returncode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-<span class="g g-Whitespace">   </span><span class="mi">2052</span>     <span class="k">break</span>  <span class="c1"># Another thread waited.</span>
-<span class="ne">-&gt; </span><span class="mi">2053</span> <span class="p">(</span><span class="n">pid</span><span class="p">,</span> <span class="n">sts</span><span class="p">)</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_try_wait</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">2054</span> <span class="c1"># Check the pid and loop as waitpid has been known to</span>
-<span class="g g-Whitespace">   </span><span class="mi">2055</span> <span class="c1"># return 0 even without WNOHANG in odd situations.</span>
-<span class="g g-Whitespace">   </span><span class="mi">2056</span> <span class="c1"># http://bugs.python.org/issue14396.</span>
-<span class="g g-Whitespace">   </span><span class="mi">2057</span> <span class="k">if</span> <span class="n">pid</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">pid</span><span class="p">:</span>
-
-<span class="nn">File /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py:2011,</span> in <span class="ni">Popen._try_wait</span><span class="nt">(self, wait_flags)</span>
-<span class="g g-Whitespace">   </span><span class="mi">2009</span><span class="w"> </span><span class="sd">"""All callers to this function MUST hold self._waitpid_lock."""</span>
-<span class="g g-Whitespace">   </span><span class="mi">2010</span> <span class="k">try</span><span class="p">:</span>
-<span class="ne">-&gt; </span><span class="mi">2011</span>     <span class="p">(</span><span class="n">pid</span><span class="p">,</span> <span class="n">sts</span><span class="p">)</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">waitpid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pid</span><span class="p">,</span> <span class="n">wait_flags</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">2012</span> <span class="k">except</span> <span class="ne">ChildProcessError</span><span class="p">:</span>
-<span class="g g-Whitespace">   </span><span class="mi">2013</span>     <span class="c1"># This happens if SIGCLD is set to be ignored or waiting</span>
-<span class="g g-Whitespace">   </span><span class="mi">2014</span>     <span class="c1"># for child processes has otherwise been disabled for our</span>
-<span class="g g-Whitespace">   </span><span class="mi">2015</span>     <span class="c1"># process.  This child is dead, we can't get the status.</span>
-<span class="g g-Whitespace">   </span><span class="mi">2016</span>     <span class="n">pid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pid</span>
-
-<span class="ne">KeyboardInterrupt</span>: 
-</pre></div>
-</div>
-</div>
 </div>
 </section>
 <hr class="docutils" />
@@ -1335,7 +669,7 @@ We look for <span class="math notranslate nohighlight">\(T = f(a)\)</span>.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/f8b08129bbc62011e416fc7a5eaad0bd3df92857acf5cf33c4c85ae850a6e40a.png" src="../_images/f8b08129bbc62011e416fc7a5eaad0bd3df92857acf5cf33c4c85ae850a6e40a.png" />
+<img alt="../_images/74a19ca33aa42ce62858acc83872881983cf59265793b40d370daa1065e1c555.png" src="../_images/74a19ca33aa42ce62858acc83872881983cf59265793b40d370daa1065e1c555.png" />
 </div>
 </div>
 <p>The points lie on a straight line in the log–log plot, so <span class="math notranslate nohighlight">\(T = C\,a^{k}\)</span> for some constants <span class="math notranslate nohighlight">\(C\)</span> and <span class="math notranslate nohighlight">\(k\)</span>.
@@ -1382,60 +716,43 @@ or larger weights on the part of the data that matters most.</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Compiling Julia backend...
-<span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Started!
-<span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Final population:
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Started!
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Final population:
+<span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Results saved to:
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>───────────────────────────────────────────────────────────────────────────────────────────────────
 <span class=" -Color -Color-Bold">Complexity</span>  <span class=" -Color -Color-Bold">Loss</span>       <span class=" -Color -Color-Bold">Score</span>      <span class=" -Color -Color-Bold">Equation</span>
 1           6.625e+03  0.000e+00  y = a
-3           6.668e-05  9.207e+00  y = a ^ 1.4998
-5           6.652e-05  1.186e-03  y = (a - 8.268e-05) ^ 1.4998
-7           6.640e-05  8.920e-04  y = ((a - 0.00016536) ^ 1.4998) + 0.00016536
-9           5.162e-05  1.259e-01  y = (a ^ 1.4995) + ((a * 0.00017791) * a)
-11          4.785e-05  3.791e-02  y = (a * (a * 0.00032168)) + ((a + 0.0018774) ^ 1.4993)
-13          4.511e-05  2.956e-02  y = ((a / 0.99917) ^ 1.4992) + ((a ^ 1.4992) * (a * 2.8147...
-                                      e-05))
-15          4.471e-05  4.480e-03  y = (((a * 2.8169e-05) * (a ^ 1.4992)) + -0.00067999) + ((...
-                                      a / 0.99917) ^ 1.4992)
-17          4.458e-05  1.440e-03  y = (((((a + a) ^ 1.4993) * 1.0049e-05) * a) + -0.00084891...
-                                      ) + ((a / 0.99913) ^ 1.4992)
-21          3.507e-05  5.994e-02  y = ((a / 0.99917) ^ 1.4992) + (2.8122e-05 * ((a + (a / ((...
-                                      1.2922 ^ a) - a))) * (a ^ 1.4992)))
-23          2.812e-05  1.105e-01  y = ((a / 0.99917) ^ 1.4992) + (((a ^ 1.4992) + ((a * a) /...
-                                       ((1.2922 ^ a) - a))) * (a * 2.8122e-05))
-25          2.558e-05  4.736e-02  y = ((a / 0.99918) ^ 1.4992) + ((((((a * a) / ((1.2922 ^ a...
-                                      ) - a)) + (a ^ 1.4992)) - 0.99917) * a) * 3.2092e-05)
+3           6.666e-05  9.207e+00  y = a ^ 1.4998
+5           6.646e-05  1.488e-03  y = (a + -0.00012591) ^ 1.4998
+7           6.627e-05  1.452e-03  y = ((a + -0.00012591) ^ 1.4998) + 0.00050334
+9           6.432e-05  1.497e-02  y = a * (((a ^ 0.63164) ^ 0.79137) + -0.00051507)
+11          4.915e-05  1.345e-01  y = (((a * 0.0015668) + (a ^ 0.6316)) ^ 0.78934) * a
+13          4.536e-05  4.011e-02  y = a * ((((a * 0.0016523) + (a ^ 0.63168)) ^ 0.78907) + 0...
+                                      .00077458)
+15          4.536e-05  4.619e-06  y = a * (((((a ^ 0.63168) + (a * 0.0016523)) ^ 0.78907) - ...
+                                      -0.0077774) + -0.0070028)
+21          3.769e-05  3.088e-02  y = a * (((a * 0.00026929) * ((a / a) + (a * (0.69658 ^ a)...
+                                      ))) + ((a ^ 0.63247) ^ 0.78957))
+23          3.574e-05  2.648e-02  y = (((a * ((a / a) + (((0.75163 ^ a) * a) * 0.75163))) * ...
+                                      0.00028984) + ((a ^ 0.63239) ^ 0.78962)) * a
+25          3.425e-05  2.141e-02  y = (((a ^ 0.7894) ^ 0.63256) + (((a + a) * ((a / a) + ((0...
+                                      .69658 ^ a) * (a ^ 1.2074)))) * 0.00014789)) * a
+27          3.165e-05  3.935e-02  y = a * (((a ^ 0.78945) ^ 0.63252) + (((a / a) + ((0.69658...
+                                       ^ a) * ((a + a) + -4.9175))) * ((a + a) * 0.00014499)))
+29          3.160e-05  9.001e-04  y = ((((a + 0.00014789) ^ 0.7894) ^ 0.63256) + ((((((a + -...
+                                      4.9174) + a) * (0.69658 ^ a)) + (a / a)) * 0.00014789) * (...
+                                      a + a))) * a
 ───────────────────────────────────────────────────────────────────────────────────────────────────
-  - outputs/20261211_093704_MehDsk/hall_of_fame.csv
+  - outputs/20261212_234011_sRdyoU/hall_of_fame.csv
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Results saved to:
-<span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Started!
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Expressions evaluated per second: 3.290e+04
-Progress: 11 / 30 total iterations (37.849%)
-════════════════════════════════════════════════════════════════════════════════════════════════════
-───────────────────────────────────────────────────────────────────────────────────────────────────
-<span class=" -Color -Color-Bold">Complexity</span>  <span class=" -Color -Color-Bold">Loss</span>       <span class=" -Color -Color-Bold">Score</span>      <span class=" -Color -Color-Bold">Equation</span>
-1           1.574e-01  0.000e+00  y = a
-3           7.069e-08  7.308e+00  y = a ^ 1.4998
-5           3.129e-08  4.075e-01  y = (a ^ 1.4998) + 0.00020101
-11          3.111e-08  9.552e-04  y = ((a * ((a * 0.3391) ^ 0.49984)) - -0.00011839) * 1.717
-19          3.101e-08  4.255e-04  y = ((((((a * 0.99981) ^ 0.52958) ^ 0.053261) * ((a * 0.31...
-                                      622) ^ 0.47165)) * a) - -0.00012554) * 1.7212
-23          3.017e-08  6.815e-03  y = (1.8696 * (((((a + 0.95995) ^ -0.014528) * (a ^ 0.5719...
-                                      )) ^ 0.047682) * (a * ((a * 0.26671) ^ 0.47314)))) - -0.00...
-                                      028476
-25          3.004e-08  2.217e-03  y = ((((((a + (0.95995 ^ 0.5719)) ^ -0.014528) * (a ^ 0.57...
-                                      19)) ^ 0.047682) * (a * 1.8696)) * ((a * 0.26671) ^ 0.4731...
-                                      4)) - -0.00028476
-29          2.810e-08  1.665e-02  y = ((((a * 0.26663) ^ 0.47346) * (a * 1.8694)) - -0.00047...
-                                      182) * (((a ^ 0.5719) * (((((a ^ 0.47314) * a) * 0.26671) ...
-                                      + 0.95995) ^ -0.014518)) ^ 0.047549)
-───────────────────────────────────────────────────────────────────────────────────────────────────
-════════════════════════════════════════════════════════════════════════════════════════════════════
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Started!
 </pre></div>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Final population:
@@ -1446,48 +763,66 @@ Progress: 11 / 30 total iterations (37.849%)
 <span class=" -Color -Color-Bold">Complexity</span>  <span class=" -Color -Color-Bold">Loss</span>       <span class=" -Color -Color-Bold">Score</span>      <span class=" -Color -Color-Bold">Equation</span>
 1           1.574e-01  0.000e+00  y = a
 3           7.068e-08  7.308e+00  y = a ^ 1.4998
-5           3.129e-08  4.075e-01  y = (a ^ 1.4998) + 0.00020105
-7           3.113e-08  2.574e-03  y = ((a ^ 0.49984) * a) - -0.00019585
-9           3.112e-08  1.316e-04  y = (a * ((a ^ 0.66644) ^ 0.75002)) - -0.00020378
-11          3.100e-08  1.850e-03  y = ((((a * 0.3435) ^ 0.49986) * a) - -0.00012561) * 1.705...
+5           3.116e-08  4.096e-01  y = (a ^ 1.4998) - -0.0001954
+7           3.054e-08  9.956e-03  y = ((a ^ 1.71) + 0.00018514) ^ 0.87711
+9           3.040e-08  2.375e-03  y = (((a ^ 1.7435) + 0.00018989) ^ 0.92749) ^ 0.92749
+11          3.014e-08  4.244e-03  y = ((((8.7606e-05 / a) + a) ^ 0.92749) ^ 1.7435) ^ 0.9274...
                                       9
-13          3.019e-08  1.322e-02  y = (((a * 1.7741) - 0.0013745) * ((a * 0.31779) ^ 0.49971...
-                                      )) - -0.00053914
-19          2.783e-08  1.359e-02  y = (((((a + 2.4137) ^ -0.017012) ^ 0.050055) * (a * 2.277...
-                                      5)) * ((a * 0.19339) ^ 0.50049)) - -0.00039081
-21          2.779e-08  7.585e-04  y = ((a * (((a * 0.19339) ^ 0.50049) * 2.2775)) * ((((a * ...
-                                      1.0114) + 2.463) ^ -0.017012) ^ 0.050055)) - -0.00039081
-23          2.766e-08  2.330e-03  y = (((a * (((a + ((a * 0.012042) + 4.0032)) ^ -0.021013) ...
-                                      ^ 0.039404)) * ((a * 0.25286) ^ 0.50039)) * 1.9918) - -0.0...
-                                      0037963
+13          3.014e-08  8.316e-05  y = (((a + (9.3752e-05 / (a / 0.93266))) ^ 0.92749) ^ 1.74...
+                                      35) ^ 0.92749
+15          2.500e-08  9.349e-02  y = (((a ^ 1.7435) + (0.00016348 / ((2.9952 - a) / 2.9952)...
+                                      )) ^ 0.92749) ^ 0.92749
+17          2.226e-08  5.789e-02  y = (0.0001717 / (0.92749 - ((a / 3.2456) / 3.2456))) + ((...
+                                      (a ^ 1.7435) ^ 0.92748) ^ 0.92748)
+19          2.219e-08  1.668e-03  y = (((a + (0.00017405 / (1.1371 - (((a + 0.38991) / 2.670...
+                                      9) / 3.3936)))) ^ 0.92747) ^ 1.7435) ^ 0.92747
+21          2.178e-08  9.240e-03  y = (((a + (0.00017405 / (1.1371 - (((a + (a ^ -0.4184)) /...
+                                       3.3936) / 2.6709)))) ^ 0.92747) ^ 1.7435) ^ 0.92747
+23          1.984e-08  4.676e-02  y = (0.00017405 / (0.92747 - (0.37441 / (2.6709 / (((a * 0...
+                                      .92747) ^ 0.92747) ^ 0.92747))))) + (((a ^ 1.7435) ^ 0.927...
+                                      47) ^ 0.92747)
+25          1.791e-08  5.117e-02  y = (((a ^ 0.92749) ^ 1.7435) ^ 0.92748) + (0.00016344 / (...
+                                      0.92749 - ((((((a ^ 0.92749) ^ 0.92749) + 0.059315) / 2.67...
+                                      09) ^ 0.92749) / 2.6709)))
+27          1.737e-08  1.534e-02  y = (((0.00016375 / (1.1371 - (((((((a ^ 0.92749) / 2.6709...
+                                      ) + 0.36718) ^ 0.92748) + 0.18359) ^ 0.92749) / 2.6709))) ...
+                                      + (a ^ 1.7435)) ^ 0.92748) ^ 0.92748
 ───────────────────────────────────────────────────────────────────────────────────────────────────
-  - outputs/20261211_093714_KAd0yq/hall_of_fame.csv
+  - outputs/20261212_234015_fCVQC3/hall_of_fame.csv
 </pre></div>
 </div>
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PySRRegressor.equations_ = [
-	   pick     score                                           equation  \
-	0        0.000000                                                  a   
-	1  &gt;&gt;&gt;&gt;  7.307922                                       a ^ 1.499827   
-	2        0.407522                    (a ^ 1.4998348) + 0.00020104962   
-	3        0.002574              ((a ^ 0.4998422) * a) - -0.0001958502   
-	4        0.000132  (a * ((a ^ 0.6664424) ^ 0.75001717)) - -0.0002...   
-	5        0.001850  ((((a * 0.34350374) ^ 0.4998556) * a) - -0.000...   
-	6        0.013221  (((a * 1.7740939) - 0.0013744852) * ((a * 0.31...   
-	7        0.013594  (((((a + 2.4136574) ^ -0.017011577) ^ 0.050055...   
-	8        0.000758  ((a * (((a * 0.1933927) ^ 0.5004931) * 2.27750...   
-	9        0.002330  (((a * (((a + ((a * 0.012041815) + 4.0032077))...   
+	    pick     score                                           equation  \
+	0         0.000000                                                  a   
+	1   &gt;&gt;&gt;&gt;  7.307922                                       a ^ 1.499827   
+	2         0.409572                     (a ^ 1.49984) - -0.00019540318   
+	3         0.009956        ((a ^ 1.70999) + 0.00018514009) ^ 0.8771068   
+	4         0.002375  (((a ^ 1.7435298) + 0.00018989392) ^ 0.9274881...   
+	5         0.004244  ((((8.760587e-5 / a) + a) ^ 0.92748785) ^ 1.74...   
+	6         0.000083  (((a + (9.3752205e-5 / (a / 0.93265826))) ^ 0....   
+	7         0.093491  (((a ^ 1.743526) + (0.00016347923 / ((2.995236...   
+	8         0.057892  (0.00017169649 / (0.9274881 - ((a / 3.245633) ...   
+	9         0.001668  (((a + (0.00017405384 / (1.137097 - (((a + 0.3...   
+	10        0.009240  (((a + (0.00017405384 / (1.137097 - (((a + (a ...   
+	11        0.046760  (0.00017405384 / (0.9274745 - (0.37441254 / (2...   
+	12        0.051170  (((a ^ 0.9274851) ^ 1.7435209) ^ 0.9274771) + ...   
+	13        0.015335  (((0.00016375438 / (1.1371008 - (((((((a ^ 0.9...   
 	
-	           loss  complexity  
-	0  1.573646e-01           1  
-	1  7.068494e-08           3  
-	2  3.128658e-08           5  
-	3  3.112594e-08           7  
-	4  3.111775e-08           9  
-	5  3.100281e-08          11  
-	6  3.019378e-08          13  
-	7  2.782882e-08          19  
-	8  2.778664e-08          21  
-	9  2.765746e-08          23  
+	            loss  complexity  
+	0   1.573646e-01           1  
+	1   7.068494e-08           3  
+	2   3.115854e-08           5  
+	3   3.054425e-08           7  
+	4   3.039953e-08           9  
+	5   3.014257e-08          11  
+	6   3.013756e-08          13  
+	7   2.499788e-08          15  
+	8   2.226480e-08          17  
+	9   2.219065e-08          19  
+	10  2.178431e-08          21  
+	11  1.983942e-08          23  
+	12  1.790951e-08          25  
+	13  1.736855e-08          27  
 ]
 </pre></div>
 </div>
@@ -1514,30 +849,35 @@ Progress: 11 / 30 total iterations (37.849%)
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Without weights
 complexity  max rel. err (inner)  max rel. err (all)   equation
          1                 0.606               0.841   a
-         3                 0.001               0.001   a ^ 1.499836
-         5                 0.001               0.001   (a - 8.268003e-5) ^ 1.499836
-         7                 0.001               0.001   ((a - 0.00016536006) ^ 1.499836) + 0.00016536006
-         9                 0.000               0.001   (a ^ 1.4995384) + ((a * 0.0001779115) * a)
-        11                 0.007               0.007   (a * (a * 0.00032167797)) + ((a + 0.0018773965) ^ 1.4992743)
-        13                 0.001               0.001   ((a / 0.99917305) ^ 1.4992056) + ((a ^ 1.4992056) * (a * 2.8146924e-5))
-        15                 0.002               0.002   (((a * 2.8168746e-5) * (a ^ 1.4992279)) + -0.0006799917) + ((a / 0.99917305) ^ 1.4992056)
-        17                 0.002               0.002   (((((a + a) ^ 1.4993261) * 1.0048779e-5) * a) + -0.0008489108) + ((a / 0.99913347) ^ 1.4991875)
-        21                 0.001               0.001   ((a / 0.99917305) ^ 1.4992056) + (2.8122317e-5 * ((a + (a / ((1.2922105 ^ a) - a))) * (a ^ 1.4992056)))
-        23                 0.001               0.001   ((a / 0.99917305) ^ 1.4992056) + (((a ^ 1.4992056) + ((a * a) / ((1.2922105 ^ a) - a))) * (a * 2.8122317e-5))
-        25                 0.001               0.001   ((a / 0.9991751) ^ 1.4991671) + ((((((a * a) / ((1.2922105 ^ a) - a)) + (a ^ 1.4992056)) - 0.999173) * a) * 3.2091913e-5)
+         3                 0.001               0.001   a ^ 1.4998361
+         5                 0.001               0.001   (a + -0.00012590905) ^ 1.4998361
+         7                 0.001               0.001   ((a + -0.00012590905) ^ 1.4998361) + 0.0005033418
+         9                 0.002               0.002   a * (((a ^ 0.6316383) ^ 0.79136616) + -0.0005150735)
+        11                 0.001               0.001   (((a * 0.0015668332) + (a ^ 0.63159776)) ^ 0.7893416) * a
+        13                 0.003               0.003   a * ((((a * 0.0016522832) + (a ^ 0.63168347)) ^ 0.78906685) + 0.0007745838)
+        15                 0.003               0.003   a * (((((a ^ 0.63168347) + (a * 0.0016522832)) ^ 0.78906685) - -0.0077774245) + -0.0070028407)
+        21                 0.001               0.001   a * (((a * 0.00026928683) * ((a / a) + (a * (0.6965806 ^ a)))) + ((a ^ 0.6324716) ^ 0.7895739))
+        23                 0.001               0.001   (((a * ((a / a) + (((0.75163436 ^ a) * a) * 0.75163436))) * 0.00028984417) + ((a ^ 0.6323948) ^ 0.7896153)) * a
+        25                 0.001               0.001   (((a ^ 0.78939956) ^ 0.6325554) + (((a + a) * ((a / a) + ((0.69657856 ^ a) * (a ^ 1.2074344)))) * 0.00014789356)) * a
+        27                 0.001               0.001   a * (((a ^ 0.7894532) ^ 0.6325246) + (((a / a) + ((0.6965783 ^ a) * ((a + a) + -4.917536))) * ((a + a) * 0.00014498668)))
+        29                 0.001               0.001   ((((a + 0.00014789356) ^ 0.78939956) ^ 0.63255537) + ((((((a + -4.917387) + a) * (0.69657856 ^ a)) + (a / a)) * 0.00014789277) * (a + a))) * a
 
 With weights = 1/T^2
 complexity  max rel. err (inner)  max rel. err (all)   equation
          1                 0.606               0.841   a
          3                 0.001               0.001   a ^ 1.499827
-         5                 0.000               0.001   (a ^ 1.4998348) + 0.00020104962
-         7                 0.000               0.001   ((a ^ 0.4998422) * a) - -0.0001958502
-         9                 0.000               0.001   (a * ((a ^ 0.6664424) ^ 0.75001717)) - -0.00020378243
-        11                 0.000               0.001   ((((a * 0.34350374) ^ 0.4998556) * a) - -0.00012560874) * 1.7058977
-        13                 0.000               0.000   (((a * 1.7740939) - 0.0013744852) * ((a * 0.31779423) ^ 0.4997056)) - -0.00053914206
-        19                 0.000               0.000   (((((a + 2.4136574) ^ -0.017011577) ^ 0.050055277) * (a * 2.277502)) * ((a * 0.1933927) ^ 0.5004931)) - -0.0003908113
-        21                 0.000               0.000   ((a * (((a * 0.1933927) ^ 0.5004931) * 2.277502)) * ((((a * 1.0114249) + 2.4629793) ^ -0.017011577) ^ 0.050055277)) - -0.0003908113
-        23                 0.000               0.000   (((a * (((a + ((a * 0.012041815) + 4.0032077)) ^ -0.021012848) ^ 0.03940432)) * ((a * 0.252857) ^ 0.50039136)) * 1.991806) - -0.00037963176
+         5                 0.000               0.001   (a ^ 1.49984) - -0.00019540318
+         7                 0.000               0.001   ((a ^ 1.70999) + 0.00018514009) ^ 0.8771068
+         9                 0.000               0.001   (((a ^ 1.7435298) + 0.00018989392) ^ 0.92748815) ^ 0.92748815
+        11                 0.000               0.001   ((((8.760587e-5 / a) + a) ^ 0.92748785) ^ 1.7435268) ^ 0.92748785
+        13                 0.000               0.001   (((a + (9.3752205e-5 / (a / 0.93265826))) ^ 0.9274881) ^ 1.7435261) ^ 0.9274881
+        15                 0.000               0.001   (((a ^ 1.743526) + (0.00016347923 / ((2.995236 - a) / 2.995236))) ^ 0.92748773) ^ 0.92748773
+        17                 0.000               0.000   (0.00017169649 / (0.9274881 - ((a / 3.245633) / 3.245633))) + (((a ^ 1.7435291) ^ 0.92748004) ^ 0.92748004)
+        19                 0.000               0.000   (((a + (0.00017405384 / (1.137097 - (((a + 0.3899139) / 2.6708508) / 3.3936052)))) ^ 0.9274745) ^ 1.7435261) ^ 0.9274745
+        21                 0.000               0.000   (((a + (0.00017405384 / (1.137097 - (((a + (a ^ -0.4184005)) / 3.3936052) / 2.6708508)))) ^ 0.9274745) ^ 1.7435261) ^ 0.9274745
+        23                 0.000               0.000   (0.00017405384 / (0.9274745 - (0.37441254 / (2.6708508 / (((a * 0.9274745) ^ 0.9274745) ^ 0.9274745))))) + (((a ^ 1.7435261) ^ 0.9274745) ^ 0.9274745)
+        25                 0.000               0.000   (((a ^ 0.9274851) ^ 1.7435209) ^ 0.9274771) + (0.00016344035 / (0.9274877 - ((((((a ^ 0.9274875) ^ 0.92748797) + 0.059315484) / 2.6708508) ^ 0.9274877) / 2.6708508)))
+        27                 0.000               0.000   (((0.00016375438 / (1.1371008 - (((((((a ^ 0.9274881) / 2.6708508) + 0.367181) ^ 0.9274762) + 0.1835905) ^ 0.9274877) / 2.6708524))) + (a ^ 1.7435235)) ^ 0.92748266) ^ 0.92748266
 </pre></div>
 </div>
 </div>
@@ -1870,7 +1210,7 @@ To use a different row <code class="docutils literal notranslate"><span class="p
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/98ff75c510943781ff2125479d3dd6b98c821ea401002a3933ec2170d2389641.png" src="../_images/98ff75c510943781ff2125479d3dd6b98c821ea401002a3933ec2170d2389641.png" />
+<img alt="../_images/0917df9b815391c6d1d4183a76d24c85dd6b403be6576ae7633ec662ca0add9f.png" src="../_images/0917df9b815391c6d1d4183a76d24c85dd6b403be6576ae7633ec662ca0add9f.png" />
 </div>
 </div>
 <p><strong>Step 1.</strong> Create a <code class="docutils literal notranslate"><span class="pre">PySRRegressor</span></code> called <code class="docutils literal notranslate"><span class="pre">model_A</span></code>. Decide on the binary and unary operators, the constraints
@@ -1918,7 +1258,7 @@ For large <span class="math notranslate nohighlight">\(x\)</span>, the values of
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/b53883446537fb65af3401a7fadb822cd17eb8c11d4bb1cab2f54bf141a5119b.png" src="../_images/b53883446537fb65af3401a7fadb822cd17eb8c11d4bb1cab2f54bf141a5119b.png" />
+<img alt="../_images/d1a977dbaae8fe595515cc7706f89854f2f3781bd1a1fa54a56f845bd1c41ca6.png" src="../_images/d1a977dbaae8fe595515cc7706f89854f2f3781bd1a1fa54a56f845bd1c41ca6.png" />
 </div>
 </div>
 <p><strong>Step 1.</strong> Create a <code class="docutils literal notranslate"><span class="pre">PySRRegressor</span></code> called <code class="docutils literal notranslate"><span class="pre">model_B</span></code>. Decide on the operators, the constraints, the number of iterations
@@ -1959,7 +1299,7 @@ Then plot the data and the predictions of <code class="docutils literal notransl
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/dbb0f6de9ed58a708aef5fa97ad633ac5c1b78a90dbc8c81ae194f0ab4674c93.png" src="../_images/dbb0f6de9ed58a708aef5fa97ad633ac5c1b78a90dbc8c81ae194f0ab4674c93.png" />
+<img alt="../_images/02575310ca19317999fdcab319aa715f64f7d354e7869ca84e8d8f0c89b89182.png" src="../_images/02575310ca19317999fdcab319aa715f64f7d354e7869ca84e8d8f0c89b89182.png" />
 </div>
 </div>
 <p><strong>Step 1.</strong> Compute <span class="math notranslate nohighlight">\(dx/dt\)</span> from the data with <code class="docutils literal notranslate"><span class="pre">np.gradient</span></code> and plot <span class="math notranslate nohighlight">\(dx/dt\)</span> against <span class="math notranslate nohighlight">\(x\)</span>.</p>
@@ -2030,6 +1370,15 @@ and plot the solution together with the data. See “Solving <span class="math n
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
+    <a class="left-prev"
+       href="pysr_odes.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">PySR: discovering equations of motion (ODEs)</p>
+      </div>
+    </a>
 </div>
                 </footer>
               

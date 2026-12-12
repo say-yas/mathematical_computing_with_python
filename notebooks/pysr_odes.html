@@ -1,0 +1,1432 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>PySR: discovering equations of motion (ODEs) &#8212; Mathematical Computing with Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/collapsible-captions.css?v=a2f12b8d" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/pysr_odes';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/collapsible-captions.js?v=a30ef615"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Final class: discovering equations from data" href="pysr_loss_weights.html" />
+    <link rel="prev" title="PySR: rules for the building blocks" href="pysr_constraints.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Mathematical Computing with Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Mathematical Computing with Python
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="starting_with_python.html">Using Python in Jupyter Notebooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="starting_with_github.html">Using GitHub: Repositories, Commits, Push/Pull, and Forks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction to Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="intro_pythonI.html">Introduction to Python, Part I</a></li>
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="intro_pythonII.html">Introduction to Python, Part II</a></li>
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="intro_pythonIII.html">Introduction to Python, Part III</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="intro_pythonIV_numpy.html">Introduction to Python, Part IV: NumPy</a></li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="intro_pythonV_matplotlib.html">Introduction to Python, Part V: Plotting with Matplotlib</a></li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Convergence and Symbolic Math</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="bigO_convergence_solved.html">Big-O and Convergence of Algorithms</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="limits_convergence.html">Limits and Convergence of Algorithms</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="sympy_intro.html">Symbolic Computation with SymPy</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Root Finding</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="bracketing_methods_solutions.html">Root Finding I: Bracketing Methods (solutions)</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="newton_method.html">Root Finding II: Newton’s Method</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="scipy_root_finding.html">Root finding with <code class="docutils literal notranslate"><span class="pre">scipy.optimize.root_scalar</span></code></a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Interpolation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="scipy_interpolation.html">Interpolation with <code class="docutils literal notranslate"><span class="pre">scipy.interpolate</span></code> (1-D)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scipy_interpolation_2d.html">Interpolation with <code class="docutils literal notranslate"><span class="pre">scipy.interpolate</span></code> (2-D)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpolation_extrapolation.html">Extrapolation (1-D) and scattered data (2-D) with <code class="docutils literal notranslate"><span class="pre">scipy.interpolate</span></code></a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Differentiation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="symbolic_finite_differences.html">Derivatives on the computer: symbolic differentiation and finite differences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="derivatives_from_data.html">Derivatives from data</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Solving ODEs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="ivp_with_sympy.html">Initial value problems with SymPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solve_ivp_scipy.html">Solving initial value problems numerically with SciPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solve_systems_ivp.html">Systems of differential equations and phase portraits</a></li>
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Integration</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="integration_with_sympy_scipy.html">Integration with SymPy and SciPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="double_integrals_and_monte_carlo.html">Double Integrals and Monte Carlo Integration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Linear algebra</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="decompositions.html">Matrix Decompositions: LU, QR, and SVD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="svd-eigenspaces.html">SVD and Eigenspaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="svd_image_compression.html">Image Compression with the SVD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fast_fourier_transform.html">The Fast Fourier Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fft_2d.html">The 2D Fast Fourier Transform</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">optimization</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="optimization_intro.html">Introduction to Optimization: Max and Min</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimization_several_variables.html">Optimization in Several Variables</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Model discovery</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="pysr_basics.html">Discovering formulas with PySR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysr_choosing_models.html">PySR, part 2: choosing a formula and extrapolating</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysr_constraints.html">PySR: rules for the building blocks</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">PySR: discovering equations of motion (ODEs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysr_loss_weights.html">Final class: discovering equations from data</a></li>
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/say-yas/mathematical_computing_with_python/blob/main/book/notebooks/pysr_odes.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/say-yas/mathematical_computing_with_python" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/say-yas/mathematical_computing_with_python/edit/main/book/notebooks/pysr_odes.ipynb" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/say-yas/mathematical_computing_with_python/issues/new?title=Issue%20on%20page%20%2Fnotebooks/pysr_odes.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/notebooks/pysr_odes.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>PySR: discovering equations of motion (ODEs)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-ode-a-growing-population">1. One ODE: a growing population</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data">Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#find-the-equation-of-motion">Find the equation of motion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-solutions">Compare solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-system-of-odes-a-pendulum-with-big-swings">2. A system of ODEs: a pendulum with big swings</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#find-the-equations-of-motion">Find the equations of motion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Compare solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#help-for-exercise-1">Help for Exercise 1</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-1-the-swing-again">Exercise 1: the swing again</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#help-for-exercise-2">Help for Exercise 2</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-2-rabbits-and-foxes">Exercise 2: rabbits and foxes</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="pysr-discovering-equations-of-motion-odes">
+<h1>PySR: discovering equations of motion (ODEs)<a class="headerlink" href="#pysr-discovering-equations-of-motion-odes" title="Link to this heading">#</a></h1>
+<p><strong>What this notebook is about.</strong> Last time PySR found a <em>formula</em> <span class="math notranslate nohighlight">\(y = f(x)\)</span>. Many laws of nature are written
+instead as a <strong>rule of change</strong>: <em>how fast does something change, given where it is now?</em>
+Such a rule is an ordinary differential equation (ODE), or <strong>equation of motion</strong>.
+For one ODE, and then for a system of two ODEs, we</p>
+<ol class="arabic simple">
+<li><p>make data,</p></li>
+<li><p>let PySR find the equation of motion from the data,</p></li>
+<li><p>solve the found equation and compare its solution with the true one.</p></li>
+</ol>
+<p>Each PySR search takes a few minutes.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">pip</span> install pysr
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: pysr in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (2.7.3)
+Requirement already satisfied: click&lt;9.0.0,&gt;=7.0.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pysr) (8.5.1)
+Requirement already satisfied: juliacall&lt;0.9.37,&gt;=0.9.36 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pysr) (0.9.36)
+Requirement already satisfied: numpy&lt;3.0.0,&gt;=1.13.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pysr) (2.4.6)
+Requirement already satisfied: pandas&lt;4.0.0,&gt;=0.21.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pysr) (3.1.2)
+Requirement already satisfied: scikit-learn&lt;2.0.0,&gt;=1.0.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pysr) (1.9.1)
+Requirement already satisfied: sympy&lt;2.0.0,&gt;=1.14.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pysr) (1.14.0)
+Requirement already satisfied: typing-extensions&lt;5.0.0,&gt;=4.0.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pysr) (4.16.0)
+Requirement already satisfied: juliapkg&lt;0.2,&gt;=0.1.26 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (0.1.28)
+Requirement already satisfied: filelock&lt;5.0,&gt;=3.16 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (4.5.2)
+Requirement already satisfied: semver&lt;4.0,&gt;=3.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (3.2.1)
+Requirement already satisfied: tomli&lt;3.0,&gt;=2.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (2.5.0)
+Requirement already satisfied: tomlkit&lt;0.16,&gt;=0.13.3 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from juliapkg&lt;0.2,&gt;=0.1.26-&gt;juliacall&lt;0.9.37,&gt;=0.9.36-&gt;pysr) (0.15.3)
+Requirement already satisfied: python-dateutil&gt;=2.9.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pandas&lt;4.0.0,&gt;=0.21.0-&gt;pysr) (4.0.0)
+Requirement already satisfied: scipy&gt;=1.10.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from scikit-learn&lt;2.0.0,&gt;=1.0.0-&gt;pysr) (1.17.1)
+Requirement already satisfied: joblib&gt;=1.4.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from scikit-learn&lt;2.0.0,&gt;=1.0.0-&gt;pysr) (1.6.0)
+Requirement already satisfied: narwhals&gt;=2.0.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from scikit-learn&lt;2.0.0,&gt;=1.0.0-&gt;pysr) (2.31.0)
+Requirement already satisfied: threadpoolctl&gt;=3.5.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from scikit-learn&lt;2.0.0,&gt;=1.0.0-&gt;pysr) (3.8.0)
+Requirement already satisfied: mpmath&lt;1.4,&gt;=1.1.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from sympy&lt;2.0.0,&gt;=1.14.0-&gt;pysr) (1.3.0)
+Requirement already satisfied: cloudpickle&gt;=3.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from joblib&gt;=1.4.0-&gt;scikit-learn&lt;2.0.0,&gt;=1.0.0-&gt;pysr) (3.1.3)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from python-dateutil&gt;=2.9.0-&gt;pandas&lt;4.0.0,&gt;=0.21.0-&gt;pysr) (2026.6)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold">[</span><span class=" -Color -Color-Blue">notice</span><span class=" -Color -Color-Bold">]</span> A new release of pip is available: <span class=" -Color -Color-Red">26.3</span> -&gt; <span class=" -Color -Color-Green">26.3.1</span>
+<span class=" -Color -Color-Bold">[</span><span class=" -Color -Color-Blue">notice</span><span class=" -Color -Color-Bold">]</span> To update, run: <span class=" -Color -Color-Green">pip install --upgrade pip</span>
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Note: you may need to restart the kernel to use updated packages.
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.integrate</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_ivp</span>        <span class="c1"># solves an ODE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysr</span><span class="w"> </span><span class="kn">import</span> <span class="n">PySRRegressor</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="one-ode-a-growing-population">
+<h2>1. One ODE: a growing population<a class="headerlink" href="#one-ode-a-growing-population" title="Link to this heading">#</a></h2>
+<p>A population <span class="math notranslate nohighlight">\(p\)</span> grows fast while it is small, then levels off at 10 (there is only so much food):</p>
+<div class="math notranslate nohighlight">
+\[\frac{dp}{dt} = 0.5\, p \left(1 - \frac{p}{10}\right)\]</div>
+<section id="data">
+<h3>Data<a class="headerlink" href="#data" title="Link to this heading">#</a></h3>
+<p>We pretend to measure <span class="math notranslate nohighlight">\(p\)</span> at 200 times. To make the data we solve the ODE with <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>argument</p></th>
+<th class="head"><p>meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rule(t,</span> <span class="pre">p)</span></code></p></td>
+<td><p>function that returns <span class="math notranslate nohighlight">\(dp/dt\)</span>. It gets <code class="docutils literal notranslate"><span class="pre">t</span></code> too, even if it does not use it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">20)</span></code></p></td>
+<td><p>from <span class="math notranslate nohighlight">\(t = 0\)</span> to <span class="math notranslate nohighlight">\(t = 20\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">[0.5]</span></code></p></td>
+<td><p>starting value <span class="math notranslate nohighlight">\(p(0) = 0.5\)</span> (a list: one number per quantity)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">t_eval=...</span></code></p></td>
+<td><p>the times where we want the answer</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The answer <code class="docutils literal notranslate"><span class="pre">sol</span></code> holds the times in <code class="docutils literal notranslate"><span class="pre">sol.t</span></code> and the values in <code class="docutils literal notranslate"><span class="pre">sol.y[0]</span></code> (row 0 = the first quantity).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">rule_true</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+    <span class="s2">"The hidden equation of motion: dp/dt."</span>
+    <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">p</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span> <span class="o">/</span> <span class="mi">10</span><span class="p">)</span>
+
+<span class="n">sol</span> <span class="o">=</span> <span class="n">solve_ivp</span><span class="p">(</span><span class="n">rule_true</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">],</span> <span class="n">t_eval</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">200</span><span class="p">),</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">sol</span><span class="o">.</span><span class="n">t</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">sol</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"k."</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"t"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"p"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Data"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/c067a537885bd9015d1c528bbd080754272877719ecf2d63ec2c04862643b176.png" src="../_images/c067a537885bd9015d1c528bbd080754272877719ecf2d63ec2c04862643b176.png" />
+</div>
+</div>
+</section>
+<section id="find-the-equation-of-motion">
+<h3>Find the equation of motion<a class="headerlink" href="#find-the-equation-of-motion" title="Link to this heading">#</a></h3>
+<p><strong>The trick:</strong> we ask PySR for the rate of change instead of the curve.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>last time</p></th>
+<th class="head"><p>today</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>input <code class="docutils literal notranslate"><span class="pre">X</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(x\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(p\)</span> (the state now)</p></td>
+</tr>
+<tr class="row-odd"><td><p>output <code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(y\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(dp/dt\)</span> (how fast <span class="math notranslate nohighlight">\(p\)</span> changes now)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Time <span class="math notranslate nohighlight">\(t\)</span> is <strong>not</strong> an input: the rule only looks at the current state.
+Nobody measures <span class="math notranslate nohighlight">\(dp/dt\)</span>, so we estimate it from the data: <code class="docutils literal notranslate"><span class="pre">np.gradient(p,</span> <span class="pre">t)</span></code> takes the slope between
+the two neighbours of each point.</p>
+<p>One <code class="docutils literal notranslate"><span class="pre">settings</span></code> dictionary for the whole notebook:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>setting</p></th>
+<th class="head"><p>meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">binary_operators</span></code>, <code class="docutils literal notranslate"><span class="pre">unary_operators</span></code></p></td>
+<td><p>the blocks: <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">-</span> <span class="pre">*</span> <span class="pre">/</span></code> and <code class="docutils literal notranslate"><span class="pre">sin</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nested_constraints={&quot;sin&quot;:</span> <span class="pre">{&quot;sin&quot;:</span> <span class="pre">0}}</span></code></p></td>
+<td><p>no <code class="docutils literal notranslate"><span class="pre">sin</span></code> inside a <code class="docutils literal notranslate"><span class="pre">sin</span></code> (as last time)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model_selection=&quot;score&quot;</span></code></p></td>
+<td><p>choose the row with the highest score; <code class="docutils literal notranslate"><span class="pre">model.sympy()</span></code> and <code class="docutils literal notranslate"><span class="pre">model.predict(...)</span></code> use it</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+    <span class="n">binary_operators</span><span class="o">=</span><span class="p">[</span><span class="s2">"+"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="s2">"*"</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">],</span>
+    <span class="n">unary_operators</span><span class="o">=</span><span class="p">[</span><span class="s2">"sin"</span><span class="p">],</span>
+    <span class="n">nested_constraints</span><span class="o">=</span><span class="p">{</span><span class="s2">"sin"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sin"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}},</span>
+    <span class="n">model_selection</span><span class="o">=</span><span class="s2">"score"</span><span class="p">,</span>
+    <span class="n">niterations</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">dpdt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+
+<span class="n">P</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>                          <span class="c1"># one column per variable: (200,) -&gt; (200, 1)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">dpdt</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">PySRRegressor</span><span class="p">(</span><span class="o">**</span><span class="n">settings</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">variable_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"p"</span><span class="p">])</span>
+<span class="n">model</span><span class="o">.</span><span class="n">sympy</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Compiling Julia backend...
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Started!
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Final population:
+<span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Results saved to:
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>───────────────────────────────────────────────────────────────────────────────────────────────────
+<span class=" -Color -Color-Bold">Complexity</span>  <span class=" -Color -Color-Bold">Loss</span>       <span class=" -Color -Color-Bold">Score</span>      <span class=" -Color -Color-Bold">Equation</span>
+1           1.881e-01  0.000e+00  y = 0.47281
+4           2.167e-02  7.204e-01  y = sin(p * 0.30865)
+6           7.986e-04  1.650e+00  y = sin(p * 0.31283) * 1.2995
+7           1.554e-07  8.545e+00  y = (0.49996 - (p * 0.049995)) * p
+9           1.401e-07  5.183e-02  y = (((p * -0.049982) + 0.49978) * p) + 0.00044066
+11          1.401e-07  2.018e-05  y = ((((p * 0.10001) * p) + -0.00088239) - p) * -0.49978
+15          8.306e-08  1.306e-01  y = (((p * 0.099999) * p) - (p - (-0.00028427 / (p + -0.44...
+                                      129)))) * -0.49991
+19          4.511e-08  1.526e-01  y = ((((p * -0.091695) - (0.00020409 / (p - 0.47788))) + (...
+                                      (p * 0.10917) * p)) - p) * -0.45794
+21          1.402e-08  5.842e-01  y = ((p * (p * 0.10917)) + (((p * -0.091695) - (0.00017216...
+                                       / ((p + p) - 0.98448))) - p)) * -0.45794
+22          1.136e-08  2.105e-01  y = ((((p * -0.091684) - (0.00013537 / (p - sin(1.0099 - p...
+                                      )))) + (p * (p * 0.10917))) - p) * -0.45795
+24          1.012e-08  5.795e-02  y = (((((p * p) * 0.10917) + (p * -0.091684)) - (0.0001230...
+                                      3 / ((p - sin(1.0099 - p)) - 0.0013114))) - p) * -0.45795
+26          7.716e-09  1.355e-01  y = ((((0.10917 * p) * p) + ((p * -0.091687) - p)) - (0.00...
+                                      013921 / (((p + p) * p) - sin(1.0099 - p)))) * -0.45795
+27          5.803e-09  2.849e-01  y = (((p * -0.091688) - (-6.1622e-06 / ((((p / p) - -0.346...
+                                      94) - p) - (p - -0.34746)))) + ((p * (p * 0.10917)) - p)) ...
+                                      * -0.45796
+───────────────────────────────────────────────────────────────────────────────────────────────────
+  - outputs/20261212_234027_jm7g89/hall_of_fame.csv
+</pre></div>
+</div>
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle p \left(0.49995577 - p 0.049995158\right)\]</div>
+</div>
+</div>
+<p>The true equation is <span class="math notranslate nohighlight">\(0.5p - 0.05p^2\)</span>. PySR’s numbers are close but not exact (e.g. <span class="math notranslate nohighlight">\(0.4998\)</span>),
+because the rates from <code class="docutils literal notranslate"><span class="pre">np.gradient</span></code> are estimates.</p>
+</section>
+<section id="compare-solutions">
+<h3>Compare solutions<a class="headerlink" href="#compare-solutions" title="Link to this heading">#</a></h3>
+<p>To solve the found equation, <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> needs a function <code class="docutils literal notranslate"><span class="pre">rule(t,</span> <span class="pre">state)</span></code> that returns <span class="math notranslate nohighlight">\(dp/dt\)</span>.
+<code class="docutils literal notranslate"><span class="pre">model.predict</span></code> is that function: it takes the state as one row, <code class="docutils literal notranslate"><span class="pre">state.reshape(1,</span> <span class="pre">-1)</span></code>.
+Both equations start from the first data point <code class="docutils literal notranslate"><span class="pre">p[0]</span></code>, and we go up to <span class="math notranslate nohighlight">\(t = 30\)</span>, longer than we measured.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">rule_found</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+
+<span class="n">sol_true</span> <span class="o">=</span> <span class="n">solve_ivp</span><span class="p">(</span><span class="n">rule_true</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="p">[</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">t_eval</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">300</span><span class="p">),</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span>
+<span class="n">sol_found</span> <span class="o">=</span> <span class="n">solve_ivp</span><span class="p">(</span><span class="n">rule_found</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="p">[</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">t_eval</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">300</span><span class="p">),</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.9"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"measured time range"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"k."</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"data"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">sol_true</span><span class="o">.</span><span class="n">t</span><span class="p">,</span> <span class="n">sol_true</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"k-"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"true equation"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">sol_found</span><span class="o">.</span><span class="n">t</span><span class="p">,</span> <span class="n">sol_found</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"found equation"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"t"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"p"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/48b893be8db5ac007869c4a59b6fb1cde86c2324dfed1cf6f3dac37503f3d6db.png" src="../_images/48b893be8db5ac007869c4a59b6fb1cde86c2324dfed1cf6f3dac37503f3d6db.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="a-system-of-odes-a-pendulum-with-big-swings">
+<h2>2. A system of ODEs: a pendulum with big swings<a class="headerlink" href="#a-system-of-odes-a-pendulum-with-big-swings" title="Link to this heading">#</a></h2>
+<p>A pendulum is pulled far out (2.5 rad, about 143°) and let go. A sensor measures two numbers:
+the angle <span class="math notranslate nohighlight">\(\theta\)</span> and the angular speed <span class="math notranslate nohighlight">\(v\)</span> (how fast the angle changes, in rad/s). The equations of motion are</p>
+<div class="math notranslate nohighlight">
+\[\frac{d\theta}{dt} = v \qquad\qquad \frac{dv}{dt} = -4 \sin\theta - 0.2\, v\]</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>term</p></th>
+<th class="head"><p>meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\frac{d\theta}{dt} = v\)</span></p></td>
+<td><p>the angle changes with the speed (that is what speed means)</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(-4 \sin\theta\)</span></p></td>
+<td><p>gravity pulls the pendulum back to the bottom</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(-0.2\, v\)</span></p></td>
+<td><p>friction slows it down</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For big swings <span class="math notranslate nohighlight">\(\sin\theta\)</span> is not close to <span class="math notranslate nohighlight">\(\theta\)</span>, so PySR needs the block <code class="docutils literal notranslate"><span class="pre">sin</span></code>.</p>
+<p>The state is now <strong>two</strong> numbers: <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> gets two starting values, the rule returns two rates,
+and <code class="docutils literal notranslate"><span class="pre">sol.y[0]</span></code> is <span class="math notranslate nohighlight">\(\theta\)</span>, <code class="docutils literal notranslate"><span class="pre">sol.y[1]</span></code> is <span class="math notranslate nohighlight">\(v\)</span>.</p>
+<section id="id1">
+<h3>Data<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">pendulum_true</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+    <span class="n">theta</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">state</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">v</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">v</span><span class="p">]</span>
+
+<span class="n">sol</span> <span class="o">=</span> <span class="n">solve_ivp</span><span class="p">(</span><span class="n">pendulum_true</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">t_eval</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">400</span><span class="p">),</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">sol</span><span class="o">.</span><span class="n">t</span>
+<span class="n">theta</span> <span class="o">=</span> <span class="n">sol</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">v</span> <span class="o">=</span> <span class="n">sol</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">theta</span><span class="p">,</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"angle theta"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"speed v"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"t"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Data"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/3789bfed10b60f268f7ff3e686e6a36356352ef53e6b6318dbfbebcc230b006d.png" src="../_images/3789bfed10b60f268f7ff3e686e6a36356352ef53e6b6318dbfbebcc230b006d.png" />
+</div>
+</div>
+</section>
+<section id="find-the-equations-of-motion">
+<h3>Find the equations of motion<a class="headerlink" href="#find-the-equations-of-motion" title="Link to this heading">#</a></h3>
+<p>Each rate may depend on both <span class="math notranslate nohighlight">\(\theta\)</span> and <span class="math notranslate nohighlight">\(v\)</span>, so the input has <strong>two columns</strong>.
+We run PySR <strong>once per equation</strong>: once with output <span class="math notranslate nohighlight">\(d\theta/dt\)</span>, once with output <span class="math notranslate nohighlight">\(dv/dt\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">theta</span><span class="p">,</span> <span class="n">v</span><span class="p">])</span>               <span class="c1"># shape (400, 2): one column per variable</span>
+<span class="n">y_theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<span class="n">y_v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+
+<span class="n">model_theta</span> <span class="o">=</span> <span class="n">PySRRegressor</span><span class="p">(</span><span class="o">**</span><span class="n">settings</span><span class="p">)</span>
+<span class="n">model_theta</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y_theta</span><span class="p">,</span> <span class="n">variable_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"theta"</span><span class="p">,</span> <span class="s2">"v"</span><span class="p">])</span>
+
+<span class="n">model_v</span> <span class="o">=</span> <span class="n">PySRRegressor</span><span class="p">(</span><span class="o">**</span><span class="n">settings</span><span class="p">)</span>
+<span class="n">model_v</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y_v</span><span class="p">,</span> <span class="n">variable_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"theta"</span><span class="p">,</span> <span class="s2">"v"</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"dtheta/dt ="</span><span class="p">,</span> <span class="n">model_theta</span><span class="o">.</span><span class="n">sympy</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"dv/dt     ="</span><span class="p">,</span> <span class="n">model_v</span><span class="o">.</span><span class="n">sympy</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Started!
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Final population:
+<span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Results saved to:
+<span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Started!
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>───────────────────────────────────────────────────────────────────────────────────────────────────
+<span class=" -Color -Color-Bold">Complexity</span>  <span class=" -Color -Color-Bold">Loss</span>       <span class=" -Color -Color-Bold">Score</span>      <span class=" -Color -Color-Bold">Equation</span>
+1           1.261e-05  0.000e+00  y = v
+3           1.002e-05  1.152e-01  y = v * 0.99878
+5           9.969e-06  2.438e-03  y = (v + -0.00022188) * 0.99877
+7           3.661e-06  5.009e-01  y = v + (-2.7696e-08 / (v + 4.6273e-07))
+9           1.066e-06  6.168e-01  y = (-7.5549e-13 / (v + 1.2626e-11)) + (v * 0.99878)
+11          1.061e-06  2.350e-03  y = ((v + -7.0823e-05) + (-7.5549e-13 / (1.2626e-11 - v)))...
+                                       * 0.99878
+13          1.045e-06  7.623e-03  y = (-7.5549e-13 / (v + 1.2847e-11)) + (v * ((theta * 0.00...
+                                      014676) + 0.99878))
+15          9.656e-07  3.958e-02  y = (((-7.5549e-13 / (v + 1.2847e-11)) + v) * 0.99875) + (...
+                                      (theta * -0.00023217) * theta)
+16          9.656e-07  4.661e-05  y = (((-7.5549e-13 / (v + 1.2847e-11)) + v) * 0.99875) + s...
+                                      in((theta * theta) * -0.00023718)
+17          5.808e-07  5.083e-01  y = (-7.5549e-13 / (v + 1.2626e-11)) + (((theta * (theta *...
+                                       v)) * 0.00057471) + (v * 0.99842))
+18          5.808e-07  1.192e-07  y = (v * sin(theta * (0.00057471 * theta))) + ((-7.5549e-1...
+                                      3 / (v + 1.2626e-11)) + (v * 0.99842))
+19          5.377e-07  7.724e-02  y = (-7.5549e-13 / (v + 1.2626e-11)) + ((v + ((0.00027148 ...
+                                      - (v * (theta * -0.00064727))) * theta)) * 0.9984)
+21          5.376e-07  6.229e-06  y = (-7.5549e-13 / (v + 1.2626e-11)) + ((v + ((0.00027148 ...
+                                      - ((0.00027148 + v) * (-0.00064727 * theta))) * theta)) * ...
+                                      0.9984)
+22          5.376e-07  3.517e-06  y = ((v + ((0.00027163 - (v * ((sin(-0.000647) + theta) * ...
+                                      -0.000647))) * theta)) * 0.9984) + (-7.5549e-13 / (v + 1.2...
+                                      626e-11))
+23          5.376e-07  8.583e-06  y = (-7.5549e-13 / (v + 1.2626e-11)) + ((v + ((0.00027148 ...
+                                      - (((0.00027148 + 0.00026881) + v) * (-0.00064727 * theta)...
+                                      )) * theta)) * 0.9984)
+25          5.370e-07  6.138e-04  y = ((v * 0.9984) + (theta * (0.00027163 - (((-7.5549e-13 ...
+                                      / (v + 1.2626e-11)) + v) * (theta * -0.000647))))) + (-7.5...
+                                      549e-13 / (v + 1.2626e-11))
+──────────────────────────────────��────────────────────────────────────────────────────────────────
+  - outputs/20261212_234034_hhV0MD/hall_of_fame.csv
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>───────────────────────────────────────────────────────────────────────────────────────────────────
+<span class=" -Color -Color-Bold">Complexity</span>  <span class=" -Color -Color-Bold">Loss</span>       <span class=" -Color -Color-Bold">Score</span>      <span class=" -Color -Color-Bold">Equation</span>
+1           5.123e+00  0.000e+00  y = 0.021191
+3           7.229e-01  9.791e-01  y = theta * -2.4996
+4           6.912e-02  2.347e+00  y = sin(theta) * -3.9393
+6           6.855e-02  4.068e-03  y = (sin(theta) * -3.9393) + 0.023665
+8           1.382e-05  4.255e+00  y = (v * -0.19964) + (sin(theta) * -3.994)
+10          1.146e-05  9.330e-02  y = (sin(theta * 0.99909) * -3.9954) - (v * 0.19974)
+13          1.146e-05  6.857e-05  y = (sin(theta * 1.0036) + (sin(theta) * -4.9953)) - (v * ...
+                                      0.19974)
+14          8.129e-06  3.436e-01  y = ((((v * 0.0017863) * v) + -3.9973) * sin(theta)) - (v ...
+                                      * 0.19934)
+16          8.050e-06  4.849e-03  y = (sin(theta) * ((((v * 0.0018597) + 0.00038474) * v) + ...
+                                      -3.9973)) - (v * 0.19934)
+17          8.050e-06  1.192e-07  y = (((v * ((sin(0.0018597) * v) + 0.00038474)) + -3.9973)...
+                                       * sin(theta)) - (v * 0.19934)
+18          8.036e-06  1.698e-03  y = (sin(theta) * ((v * ((v * 0.0018615) + 0.00040335)) + ...
+                                      -3.9973)) - ((v * 0.19933) + -0.00011818)
+20          7.168e-06  5.718e-02  y = ((sin(theta) * (((v * v) * 0.0019967) + -3.9923)) + (t...
+                                      heta * 0.9966)) - (theta + (v * 0.19946))
+21          6.804e-06  5.204e-02  y = ((sin(theta) * -3.9924) - (v * 0.19941)) + (((theta + ...
+                                      theta) - (v * (sin(theta) * v))) * -0.0017356)
+23          6.760e-06  3.311e-03  y = (sin(theta) * -3.9924) - (((0.10746 - ((theta + theta)...
+                                       - ((v * v) * sin(theta)))) * -0.0017315) + (v * 0.19939))
+25          6.611e-06  1.109e-02  y = ((sin(theta) * ((sin(theta) * ((v * v) * (0.0019941 / ...
+                                      theta))) + -3.9923)) + (theta * 0.9966)) - ((v * 0.19947) ...
+                                      + theta)
+26          6.611e-06  2.980e-07  y = ((theta * -0.0033999) + (((((v / theta) * (v * 0.00199...
+                                      47)) * sin(theta)) + -2.9923) * sin(theta))) - ((v * 0.199...
+                                      47) + sin(theta))
+27          6.588e-06  3.500e-03  y = ((sin(theta) * (((((v * sin(theta)) * v) + 0.045615) *...
+                                       (0.0019967 / theta)) + -3.9923)) - ((v * 0.19946) + theta...
+                                      )) + (theta * 0.9966)
+28          6.560e-06  4.264e-03  y = ((((sin(theta) * (((v * (v / theta)) + 0.19947) * 0.00...
+                                      19915)) + -2.9922) * sin(theta)) + (theta * -0.0034588)) -...
+                                       ((v * 0.19945) + sin(theta))
+29          6.552e-06  1.287e-03  y = (((theta + (theta * -0.0035106)) - -0.00024719) + (sin...
+                                      (theta) * ((sin(theta) * ((v * (v * 0.0019875)) / theta)) ...
+                                      + -3.9921))) - ((v * 0.19945) + theta)
+30          6.103e-06  7.094e-02  y = (sin(theta) * -3.9928) - ((v * 0.19942) + ((sin(theta ...
+                                      + (theta * -4.1247)) - (((theta - (v * (sin(theta) * v))) ...
+                                      + theta) * -1.9838)) * 0.00088686))
+───────────────────────────────────────────────────────────────────────────────────────────────────
+  - outputs/20261212_234037_seusLt/hall_of_fame.csv
+dtheta/dt = v*0.99878496 - 7.5549007e-13/(v + 1.2625661e-11)
+dv/dt     = v*(-0.19964121) + sin(theta)*(-3.9940038)
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Final population:
+<span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Results saved to:
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id2">
+<h3>Compare solutions<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p>The found rule returns both rates. Both systems start from the first data point <code class="docutils literal notranslate"><span class="pre">[theta[0],</span> <span class="pre">v[0]]</span></code>,
+and we go up to <span class="math notranslate nohighlight">\(t = 40\)</span>, twice as long as we measured.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">pendulum_found</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+    <span class="n">X_now</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">model_theta</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_now</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="n">model_v</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_now</span><span class="p">)[</span><span class="mi">0</span><span class="p">]]</span>
+
+<span class="n">sol_true</span> <span class="o">=</span> <span class="n">solve_ivp</span><span class="p">(</span><span class="n">pendulum_true</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="p">[</span><span class="n">theta</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">t_eval</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">800</span><span class="p">),</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span>
+<span class="n">sol_found</span> <span class="o">=</span> <span class="n">solve_ivp</span><span class="p">(</span><span class="n">pendulum_found</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="p">[</span><span class="n">theta</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">t_eval</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">800</span><span class="p">),</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.9"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"measured time range"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">sol_true</span><span class="o">.</span><span class="n">t</span><span class="p">,</span> <span class="n">sol_true</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"k-"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"true equations"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">sol_found</span><span class="o">.</span><span class="n">t</span><span class="p">,</span> <span class="n">sol_found</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"found equations"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"t"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"theta"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/d564d7b047bfc225d576b6ef543531c55f0e197bea9feea66b712212fe1dc848.png" src="../_images/d564d7b047bfc225d576b6ef543531c55f0e197bea9feea66b712212fe1dc848.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>task</p></th>
+<th class="head"><p>code</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>solve an ODE</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sol</span> <span class="pre">=</span> <span class="pre">solve_ivp(rule,</span> <span class="pre">(0,</span> <span class="pre">20),</span> <span class="pre">[0.5],</span> <span class="pre">t_eval=np.linspace(0,</span> <span class="pre">20,</span> <span class="pre">200))</span></code>, then <code class="docutils literal notranslate"><span class="pre">sol.t</span></code>, <code class="docutils literal notranslate"><span class="pre">sol.y[0]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>system of ODEs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rule(t,</span> <span class="pre">state)</span></code> returns a list of rates; <code class="docutils literal notranslate"><span class="pre">sol.y[0]</span></code>, <code class="docutils literal notranslate"><span class="pre">sol.y[1]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>rate from data</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">np.gradient(p,</span> <span class="pre">t)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>PySR input and output</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P</span> <span class="pre">=</span> <span class="pre">p.reshape(-1,</span> <span class="pre">1)</span></code> or <code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">=</span> <span class="pre">np.column_stack([theta,</span> <span class="pre">v])</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code> = rate</p></td>
+</tr>
+<tr class="row-even"><td><p>found equation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model.sympy()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>found equation as a rule</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">rule_found(t,</span> <span class="pre">state):</span> <span class="pre">return</span> <span class="pre">model.predict(state.reshape(1,</span> <span class="pre">-1))</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>start from the data</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[p[0]]</span></code>, <code class="docutils literal notranslate"><span class="pre">[theta[0],</span> <span class="pre">v[0]]</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="help-for-exercise-1">
+<h2>Help for Exercise 1<a class="headerlink" href="#help-for-exercise-1" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>task</p></th>
+<th class="head"><p>code</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>data</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">=</span> <span class="pre">400</span></code>, <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">np.linspace(0,</span> <span class="pre">20,</span> <span class="pre">N)</span></code>, <code class="docutils literal notranslate"><span class="pre">theta</span> <span class="pre">=</span> <span class="pre">20</span> <span class="pre">*</span> <span class="pre">np.exp(-0.1</span> <span class="pre">*</span> <span class="pre">t)</span> <span class="pre">*</span> <span class="pre">np.sin(1.5</span> <span class="pre">*</span> <span class="pre">t)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>speed and acceleration</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">np.gradient(theta,</span> <span class="pre">t)</span></code>, <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">np.gradient(v,</span> <span class="pre">t)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>input and output</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">=</span> <span class="pre">np.column_stack([theta,</span> <span class="pre">v])</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">a</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>run</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model</span> <span class="pre">=</span> <span class="pre">PySRRegressor(**settings)</span></code>, <code class="docutils literal notranslate"><span class="pre">model.fit(X,</span> <span class="pre">y,</span> <span class="pre">variable_names=[&quot;theta&quot;,</span> <span class="pre">&quot;v&quot;])</span></code>, <code class="docutils literal notranslate"><span class="pre">model.sympy()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>found rule</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">swing(t,</span> <span class="pre">state):</span> <span class="pre">return</span> <span class="pre">[state[1],</span> <span class="pre">model.predict(state.reshape(1,</span> <span class="pre">-1))[0]]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>solve</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sol</span> <span class="pre">=</span> <span class="pre">solve_ivp(swing,</span> <span class="pre">(0,</span> <span class="pre">40),</span> <span class="pre">[theta[0],</span> <span class="pre">v[0]],</span> <span class="pre">t_eval=np.linspace(0,</span> <span class="pre">40,</span> <span class="pre">400))</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>true curve</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">20</span> <span class="pre">*</span> <span class="pre">np.exp(-0.1</span> <span class="pre">*</span> <span class="pre">sol.t)</span> <span class="pre">*</span> <span class="pre">np.sin(1.5</span> <span class="pre">*</span> <span class="pre">sol.t)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>angle at 30 s</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">np.interp(30,</span> <span class="pre">sol.t,</span> <span class="pre">sol.y[0])</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>fewer points</p></td>
+<td><p>change <code class="docutils literal notranslate"><span class="pre">N</span></code> (200, 100, 50) and run everything again</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="exercise-1-the-swing-again">
+<h2>Exercise 1: the swing again<a class="headerlink" href="#exercise-1-the-swing-again" title="Link to this heading">#</a></h2>
+<p>Last time PySR had to find the swing’s <strong>curve</strong></p>
+<div class="math notranslate nohighlight">
+\[\theta(t) = 20\, e^{-0.1 t} \sin(1.5 t)\]</div>
+<p>This time, find its <strong>equation of motion</strong>. Three quantities describe the motion:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>symbol</p></th>
+<th class="head"><p>name</p></th>
+<th class="head"><p>meaning</p></th>
+<th class="head"><p>unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\theta\)</span></p></td>
+<td><p>angle</p></td>
+<td><p>how far the swing is from the bottom</p></td>
+<td><p>degrees</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(v = \dfrac{d\theta}{dt}\)</span></p></td>
+<td><p>angular speed</p></td>
+<td><p>how fast the angle changes right now (positive: moving forward)</p></td>
+<td><p>degrees/s</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(a = \dfrac{dv}{dt} = \dfrac{d^2\theta}{dt^2}\)</span></p></td>
+<td><p>angular acceleration</p></td>
+<td><p>how fast the speed changes right now</p></td>
+<td><p>degrees/s²</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Newton’s law says the forces decide the <strong>acceleration</strong>, and the forces depend on where the swing is (<span class="math notranslate nohighlight">\(\theta\)</span>)
+and how fast it moves (<span class="math notranslate nohighlight">\(v\)</span>, friction). So the equation we look for is <span class="math notranslate nohighlight">\(a = f(\theta, v)\)</span>.
+Unlike the pendulum in Section 2, we only measured <span class="math notranslate nohighlight">\(\theta\)</span>: we get <span class="math notranslate nohighlight">\(v\)</span> and <span class="math notranslate nohighlight">\(a\)</span> by using <code class="docutils literal notranslate"><span class="pre">np.gradient</span></code> twice.
+As a system for <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code>: the state is <span class="math notranslate nohighlight">\([\theta, v]\)</span>, and the rule returns <span class="math notranslate nohighlight">\([v, a]\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Make the data with <span class="math notranslate nohighlight">\(N = 400\)</span> points in 20 seconds. Compute <span class="math notranslate nohighlight">\(v\)</span> and <span class="math notranslate nohighlight">\(a\)</span>.
+Run PySR with input <span class="math notranslate nohighlight">\((\theta, v)\)</span> and output <span class="math notranslate nohighlight">\(a\)</span>. How big is the equation compared with the formula you found last time?</p></li>
+<li><p>Solve your equation with <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> from the first data point up to <span class="math notranslate nohighlight">\(t = 40\)</span> s and plot it with the true curve.
+What angle does it predict at <span class="math notranslate nohighlight">\(t = 30\)</span> s?</p></li>
+<li><p>Run everything again with <strong>fewer points</strong>: <span class="math notranslate nohighlight">\(N = 200\)</span>, 100, then 50, in the same 20 seconds.
+Watch the number in front of <code class="docutils literal notranslate"><span class="pre">theta</span></code>. Why does it change?
+(Hint: compare <code class="docutils literal notranslate"><span class="pre">np.gradient(np.sin(t),</span> <span class="pre">t)</span></code> with <code class="docutils literal notranslate"><span class="pre">np.cos(t)</span></code> when the points are far apart.)</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Your solution: Exercise 1</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="help-for-exercise-2">
+<h2>Help for Exercise 2<a class="headerlink" href="#help-for-exercise-2" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>task</p></th>
+<th class="head"><p>code</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>true rule</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">lv_true(t,</span> <span class="pre">state):</span> <span class="pre">R,</span> <span class="pre">F</span> <span class="pre">=</span> <span class="pre">state;</span> <span class="pre">return</span> <span class="pre">[1.0</span> <span class="pre">*</span> <span class="pre">R</span> <span class="pre">-</span> <span class="pre">0.5</span> <span class="pre">*</span> <span class="pre">R</span> <span class="pre">*</span> <span class="pre">F,</span> <span class="pre">0.2</span> <span class="pre">*</span> <span class="pre">R</span> <span class="pre">*</span> <span class="pre">F</span> <span class="pre">-</span> <span class="pre">0.6</span> <span class="pre">*</span> <span class="pre">F]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>data</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sol</span> <span class="pre">=</span> <span class="pre">solve_ivp(lv_true,</span> <span class="pre">(0,</span> <span class="pre">20),</span> <span class="pre">[5,</span> <span class="pre">1],</span> <span class="pre">t_eval=np.linspace(0,</span> <span class="pre">20,</span> <span class="pre">200),</span> <span class="pre">rtol=1e-8)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">sol.t</span></code>, <code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">=</span> <span class="pre">sol.y[0]</span></code>, <code class="docutils literal notranslate"><span class="pre">F</span> <span class="pre">=</span> <span class="pre">sol.y[1]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>input and outputs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">=</span> <span class="pre">np.column_stack([R,</span> <span class="pre">F])</span></code>, <code class="docutils literal notranslate"><span class="pre">y_R</span> <span class="pre">=</span> <span class="pre">np.gradient(R,</span> <span class="pre">t)</span></code>, <code class="docutils literal notranslate"><span class="pre">y_F</span> <span class="pre">=</span> <span class="pre">np.gradient(F,</span> <span class="pre">t)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>run</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model_R</span> <span class="pre">=</span> <span class="pre">PySRRegressor(**settings)</span></code>, <code class="docutils literal notranslate"><span class="pre">model_R.fit(X,</span> <span class="pre">y_R,</span> <span class="pre">variable_names=[&quot;R&quot;,</span> <span class="pre">&quot;F&quot;])</span></code>, the same for <code class="docutils literal notranslate"><span class="pre">model_F</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>found rule</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">lv_found(t,</span> <span class="pre">state):</span> <span class="pre">X_now</span> <span class="pre">=</span> <span class="pre">state.reshape(1,</span> <span class="pre">-1);</span> <span class="pre">return</span> <span class="pre">[model_R.predict(X_now)[0],</span> <span class="pre">model_F.predict(X_now)[0]]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>solve</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">solve_ivp(lv_found,</span> <span class="pre">(0,</span> <span class="pre">60),</span> <span class="pre">[R[0],</span> <span class="pre">F[0]],</span> <span class="pre">t_eval=np.linspace(0,</span> <span class="pre">60,</span> <span class="pre">600),</span> <span class="pre">rtol=1e-8)</span></code>, the same with <code class="docutils literal notranslate"><span class="pre">lv_true</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>shorter time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">t_eval=np.linspace(0,</span> <span class="pre">10,</span> <span class="pre">100)</span></code> with <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">10)</span></code>, then <code class="docutils literal notranslate"><span class="pre">np.linspace(0,</span> <span class="pre">5,</span> <span class="pre">50)</span></code> with <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">5)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="exercise-2-rabbits-and-foxes">
+<h2>Exercise 2: rabbits and foxes<a class="headerlink" href="#exercise-2-rabbits-and-foxes" title="Link to this heading">#</a></h2>
+<p>Rabbits <span class="math notranslate nohighlight">\(R\)</span> eat grass, foxes <span class="math notranslate nohighlight">\(F\)</span> eat rabbits (numbers in hundreds). The Lotka–Volterra equations are</p>
+<div class="math notranslate nohighlight">
+\[\frac{dR}{dt} = 1.0\,R - 0.5\,R F \qquad\qquad \frac{dF}{dt} = 0.2\,R F - 0.6\,F\]</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>term</p></th>
+<th class="head"><p>meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(1.0\,R\)</span></p></td>
+<td><p>rabbits have babies</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(-0.5\,RF\)</span></p></td>
+<td><p>foxes meet and eat rabbits</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(0.2\,RF\)</span></p></td>
+<td><p>well-fed foxes have babies</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(-0.6\,F\)</span></p></td>
+<td><p>foxes die</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol class="arabic simple">
+<li><p>Make the data: start <span class="math notranslate nohighlight">\(R = 5\)</span>, <span class="math notranslate nohighlight">\(F = 1\)</span>, 200 points in 20 time units. Plot <span class="math notranslate nohighlight">\(R\)</span> and <span class="math notranslate nohighlight">\(F\)</span> against <span class="math notranslate nohighlight">\(t\)</span>.</p></li>
+<li><p>Estimate <span class="math notranslate nohighlight">\(dR/dt\)</span> and <span class="math notranslate nohighlight">\(dF/dt\)</span> with <code class="docutils literal notranslate"><span class="pre">np.gradient</span></code>. Run PySR once per equation, with input <span class="math notranslate nohighlight">\((R, F)\)</span>.
+Did it find the equations above?</p></li>
+<li><p>Solve the found system from the first data point up to <span class="math notranslate nohighlight">\(t = 60\)</span> and compare with the true one.</p></li>
+<li><p>Measure for a shorter time: 10, then 5 time units, with the same 10 points per time unit.
+Does PySR still find the equations? Plot <span class="math notranslate nohighlight">\(F\)</span> against <span class="math notranslate nohighlight">\(R\)</span> for the data you gave it: can you see why?</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Your solution: Exercise 2</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="pysr_constraints.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">PySR: rules for the building blocks</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="pysr_loss_weights.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Final class: discovering equations from data</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-ode-a-growing-population">1. One ODE: a growing population</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data">Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#find-the-equation-of-motion">Find the equation of motion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-solutions">Compare solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-system-of-odes-a-pendulum-with-big-swings">2. A system of ODEs: a pendulum with big swings</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#find-the-equations-of-motion">Find the equations of motion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Compare solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#help-for-exercise-1">Help for Exercise 1</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-1-the-swing-again">Exercise 1: the swing again</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#help-for-exercise-2">Help for Exercise 2</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-2-rabbits-and-foxes">Exercise 2: rabbits and foxes</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Sharareh Sayyad
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

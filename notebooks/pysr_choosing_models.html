@@ -341,6 +341,10 @@
 <li class="toctree-l1"><a class="reference internal" href="pysr_basics.html">Discovering formulas with PySR</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">PySR, part 2: choosing a formula and extrapolating</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pysr_constraints.html">PySR: rules for the building blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysr_odes.html">PySR: discovering equations of motion (ODEs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysr_loss_weights.html">Final class: discovering equations from data</a></li>
+
+
 </ul>
 
     </div>
@@ -629,9 +633,7 @@ Requirement already satisfied: joblib&gt;=1.4.0 in /opt/hostedtoolcache/Python/3
 Requirement already satisfied: narwhals&gt;=2.0.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from scikit-learn&lt;2.0.0,&gt;=1.0.0-&gt;pysr) (2.31.0)
 Requirement already satisfied: threadpoolctl&gt;=3.5.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from scikit-learn&lt;2.0.0,&gt;=1.0.0-&gt;pysr) (3.8.0)
 Requirement already satisfied: mpmath&lt;1.4,&gt;=1.1.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from sympy&lt;2.0.0,&gt;=1.14.0-&gt;pysr) (1.3.0)
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: cloudpickle&gt;=3.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from joblib&gt;=1.4.0-&gt;scikit-learn&lt;2.0.0,&gt;=1.0.0-&gt;pysr) (3.1.3)
+Requirement already satisfied: cloudpickle&gt;=3.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from joblib&gt;=1.4.0-&gt;scikit-learn&lt;2.0.0,&gt;=1.0.0-&gt;pysr) (3.1.3)
 Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from python-dateutil&gt;=2.9.0-&gt;pandas&lt;4.0.0,&gt;=0.21.0-&gt;pysr) (2026.6)
 </pre></div>
 </div>
@@ -704,40 +706,38 @@ PySR has no “power 1.5” block, but <span class="math notranslate nohighlight
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Cyan">[ Info: </span>Started!
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Expressions evaluated per second: 2.960e+05
-Progress: 50 / 100 total iterations (50.968%)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Expressions evaluated per second: 4.630e+05
+Progress: 81 / 100 total iterations (81.548%)
 ════════════════════════════════════════════════════════════════════════════════════════════════════
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>───────────────────────────────────────────────────────────────────────────────────────────────────
+───────────────────────────────────────────────────────────────────────────────────────────────────
 <span class=" -Color -Color-Bold">Complexity</span>  <span class=" -Color -Color-Bold">Loss</span>       <span class=" -Color -Color-Bold">Score</span>      <span class=" -Color -Color-Bold">Equation</span>
 1           1.122e+01  0.000e+00  y = x
-3           2.664e+00  7.191e-01  y = x * 2.0109
-4           1.896e+00  3.400e-01  y = x * sqrt(x)
-6           1.456e+00  1.318e-01  y = (1.5683 - sin(x)) * x
+3           2.664e+00  7.191e-01  y = x * 2.0108
+4           1.896e+00  3.400e-01  y = sqrt(x) * x
+6           1.456e+00  1.318e-01  y = x * (1.5683 - sin(x))
 7           1.128e+00  2.553e-01  y = x * (1.6281 - sin(sin(x)))
-8           5.646e-01  6.924e-01  y = (sin(x * -1.9338) - x) * -1.9144
-9           2.397e-01  8.565e-01  y = (x - sin(x * -1.9999)) * sqrt(x)
-10          1.415e-01  5.269e-01  y = ((sin(x * -1.9491) - x) * -2.2752) + -1.2928
-11          1.353e-13  2.768e+01  y = (sqrt(x) * x) - (sin(x + x) * -2)
-13          1.269e-13  3.201e-02  y = (1.7075e-08 - (sin(x + x) * -2)) + (sqrt(x) * x)
-15          1.086e-13  7.800e-02  y = (((x - sin(x + x)) - x) * -2) + (sqrt(x) * x)
-22          1.051e-13  4.691e-03  y = (x * sqrt(x)) - (sin(x + x) * ((sin(x + 0.55786) * -9....
-                                      682e-08) + ((x * -9.682e-08) + -2)))
-23          1.047e-13  3.725e-03  y = (x * sqrt(x)) - (sin(x + x) * (((x * -9.682e-08) + -2)...
-                                       + (sin(x + sqrt(x)) * -9.682e-08)))
-24          1.004e-13  4.157e-02  y = (x * sqrt(x)) - ((((sin(x + 0.55786) * -9.682e-08) + (...
-                                      (x * -9.682e-08) + -2)) + 9.602e-08) * sin(x + x))
-25          9.711e-14  3.379e-02  y = ((((((x + x) * sin(x * sin(x))) + x) * 2.9004e-08) - -...
-                                      2) * sin(x + x)) + (x * sqrt(x))
-28          9.654e-14  1.957e-03  y = ((((((sin(x * sin(x)) * (x + x)) + x) + sin(x)) * 2.90...
-                                      04e-08) - -2) * sin(x + x)) + (x * sqrt(x))
-29          9.625e-14  2.948e-03  y = (x * sqrt(x)) - ((((sin(x + 0.69964) * -9.682e-08) + (...
-                                      (x * -9.682e-08) + -2)) + (sin(x + 0.55786) * -9.682e-08))...
-                                       * sin(x + x))
-30          9.554e-14  7.409e-03  y = (x * sqrt(x)) - ((((sin(x + sqrt(1.769)) * -9.682e-08)...
-                                       + ((-9.682e-08 * x) + -2)) + (-9.682e-08 * sin(x + 0.5578...
-                                      6))) * sin(x + x))
+8           5.646e-01  6.924e-01  y = (x + sin(x * 1.9338)) * 1.9144
+9           2.397e-01  8.565e-01  y = sqrt(x) * (sin(x * 1.9999) + x)
+10          1.415e-01  5.269e-01  y = ((x + sin(x * 1.9491)) * 2.2752) + -1.2927
+11          1.440e-13  2.761e+01  y = (x * sqrt(x)) + (sin(x + x) * 2)
+13          9.042e-14  2.327e-01  y = sqrt(x * (x * x)) + (sin(x + x) * 2)
+15          8.418e-14  3.573e-02  y = ((sin(x + x) * 2) - -2.5873e-08) + sqrt(x * (x * x))
+17          6.484e-14  1.305e-01  y = ((sin(x + x) * 2) + (sqrt(x * (x * x)) + -0.70514)) - ...
+                                      -0.70514
+19          6.378e-14  8.218e-03  y = ((((sin(x + x) * 2) + -0.32144) - 0.3837) + sqrt((x * ...
+                                      x) * x)) - -0.70514
+22          6.346e-14  1.651e-03  y = ((sqrt(x * (x * x)) - x) - -6.3331e-08) + ((x + sin(x ...
+                                      + x)) + sin(x + x))
+24          5.337e-14  8.659e-02  y = ((((sin(x + x) - 5.5493e-08) + (x + sin(x + x))) - x) ...
+                                      - -6.0522e-08) + sqrt((x * x) * x)
+26          5.218e-14  1.130e-02  y = sqrt(((x * x) - -5.9772e-08) * x) + ((((sin(x + x) - 1...
+                                      .0193e-07) + (x + sin(x + x))) - x) - -5.9772e-08)
+28          5.211e-14  6.676e-04  y = ((((sin(x + x) + -8.2513e-08) + ((x - 1.0709e-07) + si...
+                                      n(x + x))) - x) - -8.2513e-08) + sqrt(((x - -8.2513e-08) *...
+                                       x) * x)
+30          5.177e-14  3.303e-03  y = ((((sin(x + x) + -8.6249e-08) + ((x - 1.0193e-07) + si...
+                                      n((x + x) - -8.6249e-08))) - x) - -8.6249e-08) + sqrt((x -...
+                                       -8.6249e-08) * (x * x))
 ───────────────────────────────────────────────────────────────────────────────────────────────────
 ════════════════════════════════════════════════════════════════════════════════════════════════════
 </pre></div>
@@ -749,45 +749,56 @@ Progress: 50 / 100 total iterations (50.968%)
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>───────────────────────────────────────────────────────────────────────────────────────────────────
 <span class=" -Color -Color-Bold">Complexity</span>  <span class=" -Color -Color-Bold">Loss</span>       <span class=" -Color -Color-Bold">Score</span>      <span class=" -Color -Color-Bold">Equation</span>
 1           1.122e+01  0.000e+00  y = x
-3           2.664e+00  7.191e-01  y = x * 2.0109
-4           1.896e+00  3.400e-01  y = x * sqrt(x)
-6           1.456e+00  1.318e-01  y = (1.5683 - sin(x)) * x
+3           2.664e+00  7.191e-01  y = x * 2.0108
+4           1.896e+00  3.400e-01  y = sqrt(x) * x
+6           1.456e+00  1.318e-01  y = x * (1.5683 - sin(x))
 7           1.128e+00  2.553e-01  y = x * (1.6281 - sin(sin(x)))
-8           5.646e-01  6.924e-01  y = (sin(x * -1.9338) - x) * -1.9144
-9           2.397e-01  8.565e-01  y = (x - sin(x * -1.9999)) * sqrt(x)
-10          1.415e-01  5.269e-01  y = ((sin(x * -1.9491) - x) * -2.2752) + -1.2927
-11          1.353e-13  2.768e+01  y = (sqrt(x) * x) - (sin(x + x) * -2)
-13          1.269e-13  3.201e-02  y = (x * sqrt(x)) + ((-7.8478e-09 - sin(x + x)) * -2)
-15          1.086e-13  7.800e-02  y = (((x - sin(x + x)) - x) * -2) + (sqrt(x) * x)
-17          9.867e-14  4.798e-02  y = (sqrt(x) * x) - (sin(x + x) * ((x - (x + 0.66164)) + -...
-                                      1.3384))
-19          9.082e-14  4.147e-02  y = (sqrt(x) * x) - (sin(x + x) * ((x + (-2 - (x + -1.9364...
-                                      e-07))) + -2.9046e-07))
-21          9.042e-14  2.205e-03  y = (x * sqrt(x)) - (((((-2 - (x + -1.9364e-07)) + -1.9364...
-                                      e-07) + x) + -2.9046e-07) * sin(x + x))
-23          7.912e-14  6.672e-02  y = (sqrt(x) * x) - (sin(x + x) * ((x * -9.682e-08) + (x +...
-                                       ((-2 - (x + -1.9364e-07)) + -1.9364e-07))))
-──────────────────────────────────────────────────────────────────��────────────────────────────────
-  - outputs/20261212_182958_Bd5FBl/hall_of_fame.csv
+8           5.646e-01  6.924e-01  y = (x + sin(x * 1.9338)) * 1.9144
+9           2.397e-01  8.565e-01  y = sqrt(x) * (sin(x * 1.9999) + x)
+10          1.415e-01  5.269e-01  y = ((x + sin(x * 1.9491)) * 2.2752) + -1.2927
+11          1.440e-13  2.761e+01  y = (x * sqrt(x)) + (sin(x + x) * 2)
+13          9.042e-14  2.327e-01  y = sqrt(x * (x * x)) + (sin(x + x) * 2)
+15          8.418e-14  3.573e-02  y = ((sin(x + x) * 2) - -2.5873e-08) + sqrt(x * (x * x))
+17          6.452e-14  1.330e-01  y = (((sin(x + x) - 0.40402) * 2) + sqrt(x * (x * x))) - -...
+                                      0.80804
+19          6.378e-14  5.746e-03  y = ((((sin(x + x) * 2) + -0.32144) - 0.3837) + sqrt((x * ...
+                                      x) * x)) - -0.70514
+22          6.346e-14  1.651e-03  y = ((sqrt(x * (x * x)) - x) - -6.3331e-08) + ((x + sin(x ...
+                                      + x)) + sin(x + x))
+24          5.337e-14  8.659e-02  y = ((((sin(x + x) - 5.5493e-08) + (x + sin(x + x))) - x) ...
+                                      - -6.0522e-08) + sqrt((x * x) * x)
+26          5.218e-14  1.130e-02  y = sqrt(((x * x) - -5.9772e-08) * x) + ((((sin(x + x) - 1...
+                                      .0193e-07) + (x + sin(x + x))) - x) - -5.9772e-08)
+28          5.211e-14  6.676e-04  y = ((((sin(x + x) + -8.2513e-08) + ((x - 1.0709e-07) + si...
+                                      n(x + x))) - x) - -8.2513e-08) + sqrt(((x - -8.2513e-08) *...
+                                       x) * x)
+30          5.162e-14  4.719e-03  y = ((((sin(x + x) + -9.3916e-08) + ((x - 1.0925e-07) + si...
+                                      n((x + x) - -9.8133e-08))) - x) - -9.8133e-08) + sqrt((x -...
+                                       -9.3935e-08) * (x * x))
+───────────────────────────────────────────────────────────────────────────────────────────────────
+  - outputs/20261212_233935_M4tU5C/hall_of_fame.csv
 </pre></div>
 </div>
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PySRRegressor.equations_ = [
 	    pick      score                                           equation  \
 	0          0.000000                                                  x   
-	1          0.719096                                      x * 2.0108798   
-	2          0.340002                                        x * sqrt(x)   
-	3          0.131850                           (1.5683138 - sin(x)) * x   
+	1          0.719096                                        x * 2.01085   
+	2          0.340002                                        sqrt(x) * x   
+	3          0.131850                           x * (1.5683157 - sin(x))   
 	4          0.255285                       x * (1.628091 - sin(sin(x)))   
-	5          0.692401              (sin(x * -1.933832) - x) * -1.9143728   
-	6          0.856477                (x - sin(x * -1.9999098)) * sqrt(x)   
-	7          0.526943  ((sin(x * -1.9490609) - x) * -2.2752106) + -1....   
-	8         27.675890          (sqrt(x) * x) - (sin(x + x) * -1.9999999)   
-	9          0.032012  (x * sqrt(x)) + ((-7.8478175e-9 - sin(x + x)) ...   
-	10  &gt;&gt;&gt;&gt;   0.077995    (((x - sin(x + x)) - x) * -2.0) + (sqrt(x) * x)   
-	11         0.047975  (sqrt(x) * x) - (sin(x + x) * ((x - (x + 0.661...   
-	12         0.041471  (sqrt(x) * x) - (sin(x + x) * ((x + (-1.999999...   
-	13         0.002205  (x * sqrt(x)) - (((((-1.9999998 - (x + -1.9364...   
-	14         0.066724  (sqrt(x) * x) - (sin(x + x) * ((x * -9.682009e...   
+	5          0.692401               (x + sin(x * 1.9338329)) * 1.9143821   
+	6          0.856477                 sqrt(x) * (sin(x * 1.9999108) + x)   
+	7          0.526943  ((x + sin(x * 1.9490609)) * 2.2752094) + -1.29...   
+	8         27.613882                 (x * sqrt(x)) + (sin(x + x) * 2.0)   
+	9          0.232663             sqrt(x * (x * x)) + (sin(x + x) * 2.0)   
+	10         0.035726  ((sin(x + x) * 2.0) - -2.5873192e-8) + sqrt(x ...   
+	11  &gt;&gt;&gt;&gt;   0.133022  (((sin(x + x) - 0.4040208) * 2.0) + sqrt(x * (...   
+	12         0.005746  ((((sin(x + x) * 2.0) + -0.32144114) - 0.38370...   
+	13         0.001651  ((sqrt(x * (x * x)) - x) - -6.333143e-8) + ((x...   
+	14         0.086590  ((((sin(x + x) - 5.549311e-8) + (x + sin(x + x...   
+	15         0.011299  sqrt(((x * x) - -5.977196e-8) * x) + ((((sin(x...   
+	16         0.000668  ((((sin(x + x) + -8.251268e-8) + ((x - 1.07088...   
+	17         0.004719  ((((sin(x + x) + -9.3916036e-8) + ((x - 1.0925...   
 	
 	            loss  complexity  
 	0   1.122179e+01           1  
@@ -795,16 +806,19 @@ Progress: 50 / 100 total iterations (50.968%)
 	2   1.895845e+00           4  
 	3   1.456397e+00           6  
 	4   1.128264e+00           7  
-	5   5.645533e-01           8  
+	5   5.645532e-01           8  
 	6   2.397406e-01           9  
 	7   1.415446e-01          10  
-	8   1.353340e-13          11  
-	9   1.269409e-13          13  
-	10  1.086065e-13          15  
-	11  9.866996e-14          17  
-	12  9.081624e-14          19  
-	13  9.041657e-14          21  
-	14  7.912115e-14          23  
+	8   1.439915e-13          11  
+	9   9.041657e-14          13  
+	10  8.418158e-14          15  
+	11  6.451728e-14          17  
+	12  6.378009e-14          19  
+	13  6.346493e-14          22  
+	14  5.337311e-14          24  
+	15  5.218049e-14          26  
+	16  5.211087e-14          28  
+	17  5.162141e-14          30  
 ]
 </pre></div>
 </div>
@@ -864,21 +878,21 @@ A big score means “a few extra nodes bought a much better fit”.</p></li>
       <td>3</td>
       <td>2.663568e+00</td>
       <td>0.719096</td>
-      <td>x * 2.0108798</td>
+      <td>x * 2.01085</td>
     </tr>
     <tr>
       <th>2</th>
       <td>4</td>
       <td>1.895845e+00</td>
       <td>0.340002</td>
-      <td>x * sqrt(x)</td>
+      <td>sqrt(x) * x</td>
     </tr>
     <tr>
       <th>3</th>
       <td>6</td>
       <td>1.456397e+00</td>
       <td>0.131850</td>
-      <td>(1.5683138 - sin(x)) * x</td>
+      <td>x * (1.5683157 - sin(x))</td>
     </tr>
     <tr>
       <th>4</th>
@@ -890,72 +904,93 @@ A big score means “a few extra nodes bought a much better fit”.</p></li>
     <tr>
       <th>5</th>
       <td>8</td>
-      <td>5.645533e-01</td>
+      <td>5.645532e-01</td>
       <td>0.692401</td>
-      <td>(sin(x * -1.933832) - x) * -1.9143728</td>
+      <td>(x + sin(x * 1.9338329)) * 1.9143821</td>
     </tr>
     <tr>
       <th>6</th>
       <td>9</td>
       <td>2.397406e-01</td>
       <td>0.856477</td>
-      <td>(x - sin(x * -1.9999098)) * sqrt(x)</td>
+      <td>sqrt(x) * (sin(x * 1.9999108) + x)</td>
     </tr>
     <tr>
       <th>7</th>
       <td>10</td>
       <td>1.415446e-01</td>
       <td>0.526943</td>
-      <td>((sin(x * -1.9490609) - x) * -2.2752106) + -1....</td>
+      <td>((x + sin(x * 1.9490609)) * 2.2752094) + -1.29...</td>
     </tr>
     <tr>
       <th>8</th>
       <td>11</td>
-      <td>1.353340e-13</td>
-      <td>27.675890</td>
-      <td>(sqrt(x) * x) - (sin(x + x) * -1.9999999)</td>
+      <td>1.439915e-13</td>
+      <td>27.613882</td>
+      <td>(x * sqrt(x)) + (sin(x + x) * 2.0)</td>
     </tr>
     <tr>
       <th>9</th>
       <td>13</td>
-      <td>1.269409e-13</td>
-      <td>0.032012</td>
-      <td>(x * sqrt(x)) + ((-7.8478175e-9 - sin(x + x)) ...</td>
+      <td>9.041657e-14</td>
+      <td>0.232663</td>
+      <td>sqrt(x * (x * x)) + (sin(x + x) * 2.0)</td>
     </tr>
     <tr>
       <th>10</th>
       <td>15</td>
-      <td>1.086065e-13</td>
-      <td>0.077995</td>
-      <td>(((x - sin(x + x)) - x) * -2.0) + (sqrt(x) * x)</td>
+      <td>8.418158e-14</td>
+      <td>0.035726</td>
+      <td>((sin(x + x) * 2.0) - -2.5873192e-8) + sqrt(x ...</td>
     </tr>
     <tr>
       <th>11</th>
       <td>17</td>
-      <td>9.866996e-14</td>
-      <td>0.047975</td>
-      <td>(sqrt(x) * x) - (sin(x + x) * ((x - (x + 0.661...</td>
+      <td>6.451728e-14</td>
+      <td>0.133022</td>
+      <td>(((sin(x + x) - 0.4040208) * 2.0) + sqrt(x * (...</td>
     </tr>
     <tr>
       <th>12</th>
       <td>19</td>
-      <td>9.081624e-14</td>
-      <td>0.041471</td>
-      <td>(sqrt(x) * x) - (sin(x + x) * ((x + (-1.999999...</td>
+      <td>6.378009e-14</td>
+      <td>0.005746</td>
+      <td>((((sin(x + x) * 2.0) + -0.32144114) - 0.38370...</td>
     </tr>
     <tr>
       <th>13</th>
-      <td>21</td>
-      <td>9.041657e-14</td>
-      <td>0.002205</td>
-      <td>(x * sqrt(x)) - (((((-1.9999998 - (x + -1.9364...</td>
+      <td>22</td>
+      <td>6.346493e-14</td>
+      <td>0.001651</td>
+      <td>((sqrt(x * (x * x)) - x) - -6.333143e-8) + ((x...</td>
     </tr>
     <tr>
       <th>14</th>
-      <td>23</td>
-      <td>7.912115e-14</td>
-      <td>0.066724</td>
-      <td>(sqrt(x) * x) - (sin(x + x) * ((x * -9.682009e...</td>
+      <td>24</td>
+      <td>5.337311e-14</td>
+      <td>0.086590</td>
+      <td>((((sin(x + x) - 5.549311e-8) + (x + sin(x + x...</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>26</td>
+      <td>5.218049e-14</td>
+      <td>0.011299</td>
+      <td>sqrt(((x * x) - -5.977196e-8) * x) + ((((sin(x...</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>28</td>
+      <td>5.211087e-14</td>
+      <td>0.000668</td>
+      <td>((((sin(x + x) + -8.251268e-8) + ((x - 1.07088...</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>30</td>
+      <td>5.162141e-14</td>
+      <td>0.004719</td>
+      <td>((((sin(x + x) + -9.3916036e-8) + ((x - 1.0925...</td>
     </tr>
   </tbody>
 </table>
@@ -982,7 +1017,7 @@ A big score means “a few extra nodes bought a much better fit”.</p></li>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/23fc641bcab4ff05072ff81c2f928b1005eed0ed1460f3265f193dc12f451951.png" src="../_images/23fc641bcab4ff05072ff81c2f928b1005eed0ed1460f3265f193dc12f451951.png" />
+<img alt="../_images/bbe6f7c3d89a1675c8dee3376269acce5f2485ac2450c0372a413f936bb26fc1.png" src="../_images/bbe6f7c3d89a1675c8dee3376269acce5f2485ac2450c0372a413f936bb26fc1.png" />
 </div>
 </div>
 <p>Look for the <strong>elbow</strong> in the left plot: the point where the loss falls off a cliff and then stays flat.
@@ -1041,10 +1076,10 @@ Formulas after the elbow are bigger but hardly better. The tall bar on the right
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>accuracy     row 14  complexity 23  (sqrt(x) * x) - (sin(x + x) * ((x * -9.682009e-8) + (x + ((-1.9999998 - (x + -1.9364018e-7)) + -1.9364018e-7))))
-score        row  8  complexity 11  (sqrt(x) * x) - (sin(x + x) * -1.9999999)
-best         row 10  complexity 15  (((x - sin(x + x)) - x) * -2.0) + (sqrt(x) * x)
-good enough  row  8  complexity 11  (sqrt(x) * x) - (sin(x + x) * -1.9999999)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>accuracy     row 17  complexity 30  ((((sin(x + x) + -9.3916036e-8) + ((x - 1.09253534e-7) + sin((x + x) - -9.813321e-8))) - x) - -9.813321e-8) + sqrt((x - -9.393535e-8) * (x * x))
+score        row  8  complexity 11  (x * sqrt(x)) + (sin(x + x) * 2.0)
+best         row 11  complexity 17  (((sin(x + x) - 0.4040208) * 2.0) + sqrt(x * (x * x))) - -0.8080415
+good enough  row  8  complexity 11  (x * sqrt(x)) + (sin(x + x) * 2.0)
 </pre></div>
 </div>
 </div>
@@ -1080,7 +1115,7 @@ If no formula reaches the target, the search did not find the exact formula: try
 </div>
 <div class="cell_output docutils container">
 <div class="output text_latex math notranslate nohighlight">
-\[\displaystyle x^{\frac{3}{2}} + 1.9999999 \sin{\left(2 x \right)}\]</div>
+\[\displaystyle x^{\frac{3}{2}} + 2.0 \sin{\left(2 x \right)}\]</div>
 </div>
 </div>
 <div class="cell docutils container">
@@ -1130,7 +1165,7 @@ The legend shows each formula, written in LaTeX with <code class="docutils liter
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/2cc1f2f35fb8972c2544a3aa85cd9aebe20ce454a24e09f329f2bf11afa0b3d7.png" src="../_images/2cc1f2f35fb8972c2544a3aa85cd9aebe20ce454a24e09f329f2bf11afa0b3d7.png" />
+<img alt="../_images/7453d285a68b2bc8a8951bec4a0bd3ee93895b9db2142a62f5403fdfd69e41a5.png" src="../_images/7453d285a68b2bc8a8951bec4a0bd3ee93895b9db2142a62f5403fdfd69e41a5.png" />
 </div>
 </div>
 <p>Inside the data, the last two curves look <strong>identical</strong>. So how do we tell them apart? Look outside the data.</p>
@@ -1160,7 +1195,7 @@ The legend shows each formula, written in LaTeX with <code class="docutils liter
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/e41a5fad5634f0c5935d1d28bef01d84154083f55cb41d1f5b6f4542b2e022b6.png" src="../_images/e41a5fad5634f0c5935d1d28bef01d84154083f55cb41d1f5b6f4542b2e022b6.png" />
+<img alt="../_images/d3c07711bcb6dd01694cf0d4530a01cabcd259ca885fdb6458cb08ba58f213e0.png" src="../_images/d3c07711bcb6dd01694cf0d4530a01cabcd259ca885fdb6458cb08ba58f213e0.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -1174,7 +1209,7 @@ The legend shows each formula, written in LaTeX with <code class="docutils liter
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>true      : 33.448667103139044
-PySR      : 33.44866701184452
+PySR      : 33.448667103139044
 polynomial: 3157.803935588999
 </pre></div>
 </div>
